@@ -214,7 +214,7 @@ const starsIn = (sid, g) => { let got = 0, max = 0; for (const t of topicsFor(si
 function home() {
   const m = mission(), done = missionsDone(), all = MISSIONS().length;
   V.innerHTML = `
-  <section class="hero">${ART.hero(S.pet, S.care.wear)}
+  <section class="hero"><img class="hero-img" src="img/scene-meadow.webp" alt="เพื่อนๆ กระต่าย หมี แมว ลูกเจี๊ยบ และจิ้งจอก โบกมือทักทายหน้าโรงเรียนปราสาท" width="1280" height="960">
     <div class="hi"><div class="wrap"><div class="bubble"><h1>สวัสดี ${esc(S.name)}! ${ic('rainbow', 'ico big')}</h1><p>วันนี้เราจะไปผจญภัยที่ไหนกันดี?</p></div></div></div>
   </section>
   <div class="wrap">
@@ -224,7 +224,7 @@ function home() {
       <div class="mlist">${MISSIONS().map(([e, t, goal, f]) => { const v = Math.min(goal, f(m)); return `<div class="mitem ${v >= goal ? 'done' : ''}"><span class="tick">${ic(v >= goal ? 'check' : e)}</span>${t}<span class="n">${v}/${goal}</span></div>`; }).join('')}</div>
       ${done === all && !m.claimed ? `<button class="btn chestbtn" id="chest">${ic('chest', 'ico big')} เปิดหีบสมบัติ!</button>` : m.claimed ? `<p class="mute">เปิดหีบสมบัติวันนี้แล้ว พรุ่งนี้มาใหม่นะ ✨</p>` : `<p class="mute row">${ic('chest', 'ico big')} ทำอีก ${all - done} ภารกิจ รับหีบสมบัติ!</p>`}
     </div></section>
-    <section class="sec"><h2>เลือกโลกที่อยากสำรวจ</h2>
+    <section class="sec"><h2>เลือกโลกที่อยากสำรวจ</h2><img class="banner map" src="img/scene-map.webp" alt="แผนที่เกาะลอยฟ้าแห่งการเรียนรู้" width="1280" height="960" loading="lazy">
       <div class="worlds">${SUBJ.map(s => { const [got, max] = starsIn(s.id, S.grade); return `<a class="world w-${s.id}" href="#${s.id}"><span class="wpic">${islandMini(s)}<span class="wm">${ART.critter(MASCOT[s.id])}</span></span><b>${s.name}</b><small>${s.sub}</small><span class="pp">⭐ ${got}/${max}</span></a>`; }).join('')}</div>
     </section>
     <section class="sec"><h2>สถานที่พิเศษ</h2>
@@ -649,8 +649,8 @@ function pet() {
 /* ---------- rewards ---------- */
 function rewards() {
   const got = BADGES.filter(b => b[3]()).length;
-  V.innerHTML = `<section class="wband" style="background:var(--math)"><div class="wrap"><h1 style="color:var(--math-i)">รางวัลของฉัน</h1>
-    <div class="tally" style="justify-content:flex-start;margin-top:12px"><div><b>${ic('star')} ${S.stars}</b>ดาว</div><div><b>${ic('coin')} ${S.coins}</b>เหรียญ</div><div><b>📒 ${S.stickers.length}/${STICKERS.length}</b>สติกเกอร์</div><div><b>🏅 ${got}/${BADGES.length}</b>เหรียญตรา</div></div></div></section>
+  V.innerHTML = `<section class="wband" style="background:var(--math)"><div class="wrap"><img class="banner" src="img/scene-reward.webp" alt="เพื่อนๆ ฉลองรับถ้วยรางวัล เหรียญ และหีบสมบัติ" width="1280" height="960"><h1 style="color:var(--math-i)">รางวัลของฉัน</h1>
+    <div class="tally" style="justify-content:flex-start;margin-top:12px"><div><b>${ic('star')} ${S.stars}</b>ดาว</div><div><b>${ic('coin')} ${S.coins}</b>เหรียญ</div><div><b>${ic('book')} ${S.stickers.length}/${STICKERS.length}</b>สติกเกอร์</div><div><b>🏅 ${got}/${BADGES.length}</b>เหรียญตรา</div></div></div></section>
   <div class="wrap">
     <section class="sec"><h2>สมุดสะสมสติกเกอร์</h2><p class="mute" style="margin-bottom:12px">ได้สติกเกอร์เมื่อทำด่านได้ 3 ดาวครั้งแรก และเมื่อเปิดหีบสมบัติภารกิจรายวัน</p>
       <div class="album">${STICKERS.map(([e, n]) => S.stickers.includes(e) ? `<div class="stk"><div>${e}<small>${n}</small></div></div>` : `<div class="stk off"><div>❔<small>ยังไม่ได้</small></div></div>`).join('')}</div></section>
@@ -700,76 +700,157 @@ if (canSay) try { speechSynthesis.addEventListener('voiceschanged', () => { if (
 
 /* ---------- art room ---------- */
 function art() {
-  const COLS = ['#e5484d', '#ff7a59', '#ffb800', '#ffe14d', '#8fd694', '#2fa866', '#7cc4ff', '#2f6fd1', '#c8b6ff', '#8e44ad', '#ff8fa3', '#8d5a3b', '#ffffff', '#c9c4d3', '#3a2f4f', '#f6d3a8', '#b6f0e6', '#000000'];
+  /* paint mixing on the painter's colour wheel (red-yellow-blue), so blue + yellow = green like real paint */
+  const hex2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const HUE = [[0, 0], [30, 60], [60, 120], [120, 180], [240, 240], [300, 300], [360, 360]];
+  const remap = (h, a, b) => { for (let i = 1; i < HUE.length; i++) if (h <= HUE[i][a]) { const [p, q] = [HUE[i - 1], HUE[i]]; return p[b] + (h - p[a]) / (q[a] - p[a] || 1) * (q[b] - p[b]); } return h; };
+  function hsl(hx) { const [r, g, b] = hex2(hx), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (!d) return [0, 0, l]; const s2 = d / (1 - Math.abs(2 * l - 1));
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; return [h, s2, l]; }
+  function fromHsl(h, s2, l) { const c = (1 - Math.abs(2 * l - 1)) * s2, X = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+    const [r, g, b] = h < 60 ? [c, X, 0] : h < 120 ? [X, c, 0] : h < 180 ? [0, c, X] : h < 240 ? [0, X, c] : h < 300 ? [X, 0, c] : [c, 0, X];
+    return '#' + [r, g, b].map(v => Math.round(Math.max(0, Math.min(1, v + m)) * 255).toString(16).padStart(2, '0')).join(''); }
+  const mix = drops => {
+    if (!drops.length) return null;
+    let vx = 0, vy = 0, S2 = 0, L = 0, k = 0;
+    for (const d of drops) { const [h, s2, l] = hsl(d); L += l; if (s2 < .08) continue; k++; const a = remap(h, 0, 1) * Math.PI / 180; vx += Math.cos(a) * s2; vy += Math.sin(a) * s2; S2 += s2; }
+    const n = drops.length; if (!k) return fromHsl(0, 0, L / n);
+    const avgS = S2 / k, r = Math.hypot(vx, vy) / k / avgS;
+    const h = remap(((Math.atan2(vy, vx) * 180 / Math.PI) + 360) % 360, 1, 0);
+    let out = hex2(fromHsl(h, Math.min(1, avgS * Math.sqrt(r) * Math.pow(k / n, .35)), L / n));
+    const mud = Math.max(0, 1 - r * 1.7) ** 2, brown = hex2('#8a6a4a').map(v => v * (.6 + L / n * .6));
+    out = out.map((v, i) => v * (1 - mud) + brown[i] * mud);
+    return '#' + out.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+  };
+  const COLS = ['#e5484d', '#ff6b6b', '#ff8fa3', '#ffc2d1', '#ff7a1a', '#ffa94d', '#ffd8a8', '#ffb800',
+    '#ffe14d', '#fff3a3', '#b5e550', '#6cc97a', '#2fa866', '#1b7a4b', '#b6f0e6', '#33c3c3',
+    '#7cc4ff', '#2f8fe0', '#2f4fd1', '#1d2f7a', '#c8b6ff', '#9b7be8', '#7a3fd1', '#e07ad8',
+    '#f6d3a8', '#d9a066', '#a0663a', '#6b4226', '#ffffff', '#c9c4d3', '#8a8394', '#2b2233'];
   const STAMPS = ['⭐', '🌸', '❤️', '🌈', '🐱', '🦋', '🍓', '☁️'];
-  let tool = 'brush', col = COLS[0], size = 14, stamp = STAMPS[0], tpl = null;
-  V.innerHTML = `<div class="wrap sec"><div class="row" style="margin-bottom:12px"><h1 style="flex:1">ห้องศิลปะ</h1><button class="btn sm" id="asave">${ic('save')} เก็บภาพ</button></div>
-    <div class="art"><div class="canvas"><canvas id="cv" width="800" height="600" aria-label="กระดานวาดภาพ"></canvas></div>
+  const PAGES = [['chick', 'ลูกเจี๊ยบ'], ['cat', 'แมวน้อย'], ['bear', 'หมีอ่านหนังสือ'], ['bunny', 'กระต่าย'], ['fox', 'จิ้งจอก']];
+  const BR = { water: ['สีน้ำ', 'drop'], crayon: ['สีเทียน', 'pencil'], pencil: ['ดินสอสี', 'pencil'], marker: ['เมจิก', 'brush'], erase: ['ยางลบ', 'eraser'], stamp: ['ตัวปั๊ม', 'stamp'] };
+  S.mixes = S.mixes || [];
+  let tool = 'water', col = COLS[17], size = 26, flow = 4, stamp = STAMPS[0], page = '', inside = true, mixOn = false, drops = [];
+  const W = 1000, H = 750;
+  V.innerHTML = `<div class="wrap sec"><img class="banner" src="img/scene-art.webp" alt="เพื่อนๆ ช่วยกันวาดรูประบายสีในห้องศิลปะ" width="1280" height="960">
+    <div class="row" style="margin-bottom:12px"><h1 style="flex:1">ห้องศิลปะ</h1><button class="btn sm" id="asave">${ic('save')} เก็บภาพ</button></div>
+    <div class="pages" id="tpl"><button data-t="" class="on"><span class="blank">${ic('paper')}</span>กระดาษเปล่า</button>${PAGES.map(([k, n]) => `<button data-t="${k}"><img src="img/color-${k}.png" alt="" loading="lazy">${n}</button>`).join('')}${Object.keys(ART.TEMPLATES).map(k => `<button data-t="svg:${k}">${ART.TEMPLATES[k]()}ภาพง่ายๆ</button>`).join('')}</div>
+    <div class="art"><div class="canvas" id="cvw"><canvas id="cv" width="${W}" height="${H}" aria-label="กระดานระบายสี"></canvas><canvas id="lines" width="${W}" height="${H}" aria-hidden="true"></canvas></div>
     <div class="panel card">
-      <div><b>ภาพระบายสี</b><div class="tpl" id="tpl"><button data-t="" aria-label="กระดาษเปล่า">${ic('paper')}</button>${Object.keys(ART.TEMPLATES).map(k => `<button data-t="${k}" aria-label="${k}">${ART.TEMPLATES[k]()}</button>`).join('')}</div></div>
-      <div class="toolset" id="tools"><button data-tool="brush" class="on" aria-label="พู่กัน">${ic('brush')}</button><button data-tool="fill" aria-label="เทสี">${ic('bucket')}</button><button data-tool="stamp" aria-label="ตัวปั๊ม">${ic('stamp')}</button><button data-tool="erase" aria-label="ยางลบ">${ic('eraser')}</button></div>
-      <div class="colors" id="cols">${COLS.map((c, i) => `<button style="--c:${c}" data-c="${c}" class="${i ? '' : 'on'}" aria-label="สี ${c}"></button>`).join('')}</div>
-      <div class="toolset" id="sizes">${[6, 14, 28, 48].map(s => `<button data-s="${s}" class="${s === 14 ? 'on' : ''}" aria-label="ขนาด ${s}"><span style="display:inline-block;width:${Math.max(6, s / 2)}px;height:${Math.max(6, s / 2)}px;border-radius:50%;background:currentColor"></span></button>`).join('')}</div>
+      <div><b>พู่กัน</b><div class="brushes" id="tools">${Object.entries(BR).map(([k, [n, i]]) => `<button data-tool="${k}" class="${k === tool ? 'on' : ''}">${ic(i)}<small>${n}</small></button>`).join('')}</div></div>
+      <label class="row" style="gap:8px"><input type="checkbox" id="inside" checked> ระบายไม่เลอะขอบ</label>
+      <label>ขนาดพู่กัน<input type="range" id="size" min="4" max="80" value="${size}"></label>
+      <label>ความเข้มสี (ระบายซ้ำ = สีเข้มขึ้น)<input type="range" id="flow" min="1" max="10" value="4"></label>
+      <div><div class="row"><b style="flex:1">จานสี</b><span class="now" id="now" style="--c:${col}"></span></div><div class="colors" id="cols">${COLS.map(c => `<button style="--c:${c}" data-c="${c}" class="${c === col ? 'on' : ''}" aria-label="สี ${c}"></button>`).join('')}</div></div>
+      <div class="mixer"><div class="row"><b style="flex:1">${ic('palette')} ผสมสีเอง</b><button class="btn sm ${mixOn ? '' : 'alt'}" id="mixon">หยดสี</button></div>
+        <p class="mute" id="mixhelp" style="font-size:14px">กด “หยดสี” แล้วแตะสีในจานสีเพื่อหยดลงถ้วย</p>
+        <div class="bowl" id="bowl"><span class="paint" id="paint"></span><span class="drops" id="drops"></span></div>
+        <div class="row"><button class="btn sm" id="useMix" style="flex:1">ใช้สีนี้</button><button class="btn sm alt" id="emptyMix">เทออก</button></div>
+        <div><b style="font-size:15px">สีที่ผสมไว้</b><div class="colors" id="mine"></div></div></div>
       <div class="toolset" id="stamps" style="grid-template-columns:repeat(4,1fr)">${STAMPS.map((s, i) => `<button data-st="${s}" class="${i ? '' : 'on'}">${s}</button>`).join('')}</div>
       <div class="row"><button class="btn alt sm" id="undo" style="flex:1">${ic('undo')} ย้อน</button><button class="btn alt sm" id="clr" style="flex:1">${ic('trash')} ล้าง</button></div>
     </div></div>
     <section class="sec"><h2>แกลเลอรี</h2><div class="gal" id="gal"></div></section></div>`;
-  const cv = $('#cv'), x = cv.getContext('2d', { willReadFrequently: true });
-  const hist = [];
-  const snap = () => { hist.push(x.getImageData(0, 0, 800, 600)); if (hist.length > 20) hist.shift(); };
-  const blank = () => { x.fillStyle = '#fff'; x.fillRect(0, 0, 800, 600); };
-  const drawTpl = k => new Promise(res => {
-    blank(); if (!k) return res();
-    const svg = ART.TEMPLATES[k]().replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="540"').replace(/stroke-width="3"/g, 'stroke-width="3.5"');
-    const img = new Image(); img.onload = () => { x.drawImage(img, 130, 30, 540, 540); res(); }; img.onerror = res;
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  });
+  const cv = $('#cv'), x = cv.getContext('2d', { willReadFrequently: true }), lc = $('#lines'), lx = lc.getContext('2d', { willReadFrequently: true });
+  const blank = () => { x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); };
   blank();
-  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 800 / r.width, (e.clientY - r.top) * 600 / r.height]; };
-  let down = false, lp = null;
+  const hist = [];
+  const snap = () => { hist.push(x.getImageData(0, 0, W, H)); if (hist.length > 12) hist.shift(); };
+  let walls = null;
+  const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  async function setPage(k) {
+    page = k; lx.clearRect(0, 0, W, H); walls = null;
+    if (k.startsWith('svg:')) {
+      const svg = ART.TEMPLATES[k.slice(4)]().replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"').replace(/stroke-width="3"/g, 'stroke-width="3.5"').replace(/fill="#fff"/g, 'fill="none"');
+      const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); if (im && page === k) lx.drawImage(im, 150, 25, 700, 700);
+    } else if (k) { const im = await loadImg(`img/color-${k}.png`); if (im && page === k) lx.drawImage(im, 0, 0, W, H); }
+    if (k && page === k) { const d = lx.getImageData(0, 0, W, H).data; walls = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) walls[i] = d[i * 4 + 3] > 90 ? 1 : 0; }
+  }
+  /* the area a stroke may paint: the shape under the first touch, grown a little to tuck under its outline */
+  const mcv = document.createElement('canvas'); mcv.width = W; mcv.height = H; const mx = mcv.getContext('2d');
+  let mask = false;
+  function region(px, py) {
+    mask = false; if (!inside || !walls) return;
+    px = Math.round(px); py = Math.round(py); if (px < 0 || py < 0 || px >= W || py >= H || walls[py * W + px]) return;
+    const seen = new Uint8Array(W * H), st = [py * W + px]; seen[st[0]] = 1; let n = 0;
+    while (st.length) { const i = st.pop(); n++; const cx = i % W;
+      if (cx > 0 && !seen[i - 1] && !walls[i - 1]) { seen[i - 1] = 1; st.push(i - 1); }
+      if (cx < W - 1 && !seen[i + 1] && !walls[i + 1]) { seen[i + 1] = 1; st.push(i + 1); }
+      if (i >= W && !seen[i - W] && !walls[i - W]) { seen[i - W] = 1; st.push(i - W); }
+      if (i < W * (H - 1) && !seen[i + W] && !walls[i + W]) { seen[i + W] = 1; st.push(i + W); } }
+    if (n > W * H * .9) return;
+    const im = mx.createImageData(W, H), d = im.data;
+    for (let i = 0; i < W * H; i++) if (seen[i]) { d[i * 4 + 3] = 255; }
+    mx.putImageData(im, 0, 0);
+    mx.globalCompositeOperation = 'source-over';
+    for (const [dx, dy] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) mx.drawImage(mcv, dx, dy);
+    mask = true;
+  }
+  /* paper grain for crayon and pencil */
+  const grain = document.createElement('canvas'); grain.width = grain.height = 96;
+  { const g = grain.getContext('2d'), id = g.createImageData(96, 96); for (let i = 0; i < id.data.length; i += 4) { id.data[i + 3] = Math.random() < .62 ? 255 : Math.random() * 90; } g.putImageData(id, 0, 0); }
+  const dc = document.createElement('canvas'), dx = dc.getContext('2d');
+  function dab(px, py) {
+    const r = tool === 'pencil' ? Math.max(2, size * .35) : size / 2, D = Math.ceil(r * 2 + 4), ox = px - D / 2, oy = py - D / 2;
+    if (dc.width !== D) { dc.width = dc.height = D; } else dx.clearRect(0, 0, D, D);
+    dx.globalCompositeOperation = 'source-over'; dx.globalAlpha = 1;
+    const c = tool === 'erase' ? '#ffffff' : col;
+    if (tool === 'water' || tool === 'erase') {
+      const g = dx.createRadialGradient(D / 2, D / 2, 0, D / 2, D / 2, r); g.addColorStop(0, c); g.addColorStop(.55, c); g.addColorStop(1, c + '00');
+      dx.fillStyle = g; dx.fillRect(0, 0, D, D);
+    } else {
+      dx.fillStyle = c; dx.beginPath(); dx.arc(D / 2, D / 2, r, 0, 7); dx.fill();
+      if (tool !== 'marker') { dx.globalCompositeOperation = 'destination-in'; dx.fillStyle = dx.createPattern(grain, 'repeat'); dx.save(); dx.translate(-ox % 96, -oy % 96); dx.fillRect(-96, -96, D + 192, D + 192); dx.restore(); }
+    }
+    if (mask) { dx.globalCompositeOperation = 'destination-in'; dx.drawImage(mcv, ox, oy, D, D, 0, 0, D, D); }
+    const f = flow / 4;
+    x.globalAlpha = Math.min(1, { water: .09, crayon: .3, pencil: .4, marker: .55, erase: .35 }[tool] * f);
+    x.globalCompositeOperation = tool === 'water' || tool === 'marker' ? 'multiply' : 'source-over';
+    x.drawImage(dc, ox, oy);
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  let down = false, lp = null, carry = 0;
   cv.onpointerdown = e => {
     e.preventDefault(); cv.setPointerCapture(e.pointerId); const [px, py] = pos(e); snap();
-    if (tool === 'fill') { fill(Math.round(px), Math.round(py), col); SFX.pop(); return; }
-    if (tool === 'stamp') { x.font = `${size * 3 + 30}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(stamp, px, py); SFX.pop(); return; }
-    down = true; lp = [px, py]; line(px, py, px + .1, py + .1);
+    if (tool === 'stamp') { x.font = `${size * 2 + 40}px "Noto Color Emoji",serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(stamp, px, py); SFX.pop(); return; }
+    region(px, py); down = true; lp = [px, py]; carry = 0; dab(px, py);
   };
-  cv.onpointermove = e => { if (!down) return; const [px, py] = pos(e); line(lp[0], lp[1], px, py); lp = [px, py]; };
-  cv.onpointerup = cv.onpointercancel = () => { down = false; };
-  const line = (a, b, c, d) => { x.strokeStyle = tool === 'erase' ? '#fff' : col; x.lineWidth = size; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
-  function fill(sx, sy, hex) {
-    const im = x.getImageData(0, 0, 800, 600), d = im.data, W = 800, H = 600;
-    const i0 = (sy * W + sx) * 4, t = [d[i0], d[i0 + 1], d[i0 + 2]];
-    const f = [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
-    if (Math.abs(t[0] - f[0]) + Math.abs(t[1] - f[1]) + Math.abs(t[2] - f[2]) < 8) return;
-    const near = i => Math.abs(d[i] - t[0]) + Math.abs(d[i + 1] - t[1]) + Math.abs(d[i + 2] - t[2]) < 110;
-    const seen = new Uint8Array(W * H), st = [[sx, sy]];
-    while (st.length) {
-      let [cx, cy] = st.pop(); let i = cy * W + cx;
-      while (cx >= 0 && !seen[i] && near(i * 4)) { cx--; i--; }
-      cx++; i++; let up = false, dn = false;
-      while (cx < W && !seen[i] && near(i * 4)) {
-        seen[i] = 1; d[i * 4] = f[0]; d[i * 4 + 1] = f[1]; d[i * 4 + 2] = f[2]; d[i * 4 + 3] = 255;
-        if (cy > 0) { const j = i - W; if (!seen[j] && near(j * 4)) { if (!up) { st.push([cx, cy - 1]); up = true; } } else up = false; }
-        if (cy < H - 1) { const j = i + W; if (!seen[j] && near(j * 4)) { if (!dn) { st.push([cx, cy + 1]); dn = true; } } else dn = false; }
-        cx++; i++;
-      }
+  cv.onpointermove = e => {
+    if (!down) return;
+    for (const ev of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) {
+      const [px, py] = pos(ev), dxp = px - lp[0], dyp = py - lp[1], dist = Math.hypot(dxp, dyp), step = Math.max(1.5, (tool === 'pencil' ? size * .35 : size / 2) * .3);
+      let t = step - carry;
+      while (t <= dist) { dab(lp[0] + dxp * t / dist, lp[1] + dyp * t / dist); t += step; }
+      carry = dist - (t - step); lp = [px, py];
     }
-    x.putImageData(im, 0, 0);
-  }
-  const pickIn = (id, attr, fn) => { $(id).onclick = e => { const b = e.target.closest(`[${attr}]`); if (!b) return; $(id).querySelectorAll('button').forEach(z => z.classList.remove('on')); b.classList.add('on'); fn(b.getAttribute(attr)); SFX.tap(); }; };
-  pickIn('#tools', 'data-tool', v => tool = v);
-  pickIn('#cols', 'data-c', v => { col = v; if (tool === 'erase') { tool = 'brush'; $('#tools').querySelectorAll('button').forEach(z => z.classList.toggle('on', z.dataset.tool === 'brush')); } });
-  pickIn('#sizes', 'data-s', v => size = +v);
-  pickIn('#stamps', 'data-st', v => { stamp = v; tool = 'stamp'; $('#tools').querySelectorAll('button').forEach(z => z.classList.toggle('on', z.dataset.tool === 'stamp')); });
-  $('#tpl').onclick = async e => { const b = e.target.closest('[data-t]'); if (!b) return; snap(); tpl = b.dataset.t; await drawTpl(tpl); if (tpl) { tool = 'fill'; $('#tools').querySelectorAll('button').forEach(z => z.classList.toggle('on', z.dataset.tool === 'fill')); } };
+  };
+  cv.onpointerup = cv.onpointercancel = () => { down = false; mask = false; };
+  const setTool = v => { tool = v; $('#tools').querySelectorAll('button').forEach(z => z.classList.toggle('on', z.dataset.tool === v)); };
+  $('#tools').onclick = e => { const b = e.target.closest('[data-tool]'); if (b) { setTool(b.dataset.tool); SFX.tap(); } };
+  $('#inside').onchange = e => inside = e.target.checked;
+  $('#size').oninput = e => size = +e.target.value;
+  $('#flow').oninput = e => flow = +e.target.value;
+  const setCol = c => { col = c; $('#now').style.setProperty('--c', c); document.querySelectorAll('#cols button,#mine button').forEach(z => z.classList.toggle('on', z.dataset.c === c)); if (tool === 'erase' || tool === 'stamp') setTool('water'); };
+  const bowl = () => { const m = mix(drops); $('#paint').style.background = m || 'transparent'; $('#drops').innerHTML = drops.map(d => `<i style="background:${d}"></i>`).join(''); $('#useMix').disabled = !m; };
+  const mine = () => { $('#mine').innerHTML = S.mixes.length ? S.mixes.map(c => `<button style="--c:${c}" data-c="${c}" class="${c === col ? 'on' : ''}" aria-label="สีผสม ${c}"></button>`).join('') : '<span class="mute" style="grid-column:1/-1;font-size:14px">ยังไม่มี ลองผสมดูนะ</span>'; };
+  bowl(); mine();
+  $('#cols').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; SFX.tap();
+    if (mixOn) { if (drops.length < 12) drops.push(b.dataset.c); bowl(); SFX.pop(); } else setCol(b.dataset.c); };
+  $('#mine').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { setCol(b.dataset.c); SFX.tap(); } };
+  $('#mixon').onclick = () => { mixOn = !mixOn; $('#mixon').classList.toggle('alt', !mixOn); $('#mixhelp').textContent = mixOn ? 'แตะสีในจานสีเพื่อหยดลงถ้วย หยดสีเดิมหลายครั้ง = สีนั้นเยอะขึ้น' : 'กด “หยดสี” แล้วแตะสีในจานสีเพื่อหยดลงถ้วย'; };
+  $('#useMix').onclick = () => { const m = mix(drops); if (!m) return; S.mixes = [m, ...S.mixes.filter(c => c !== m)].slice(0, 12); save(); mine(); setCol(m); mixOn = false; $('#mixon').classList.add('alt'); SFX.ok(); toast('ได้สีใหม่แล้ว!', 'palette'); };
+  $('#emptyMix').onclick = () => { drops = []; bowl(); };
+  $('#stamps').onclick = e => { const b = e.target.closest('[data-st]'); if (!b) return; stamp = b.dataset.st; $('#stamps').querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); setTool('stamp'); SFX.tap(); };
+  $('#tpl').onclick = async e => { const b = e.target.closest('[data-t]'); if (!b) return; SFX.tap(); $('#tpl').querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); snap(); blank(); await setPage(b.dataset.t); };
   $('#undo').onclick = () => { const h = hist.pop(); if (h) x.putImageData(h, 0, 0); };
-  $('#clr').onclick = async () => { snap(); await drawTpl(tpl); };
+  $('#clr').onclick = () => { snap(); blank(); };
   const gal = () => { $('#gal').innerHTML = S.gallery.length ? S.gallery.map((g, i) => `<figure><img src="${g.img}" alt="ภาพวาดที่ ${i + 1}"><button data-del="${i}" aria-label="ลบภาพ">✕</button></figure>`).join('') : '<p class="mute">กด “เก็บภาพ” เพื่อเก็บผลงานไว้ที่นี่ (เก็บได้ 12 ภาพ)</p>'; };
   gal();
   $('#gal').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; S.gallery.splice(+b.dataset.del, 1); save(); gal(); };
   $('#asave').onclick = () => {
-    const t = document.createElement('canvas'); t.width = 320; t.height = 240; t.getContext('2d').drawImage(cv, 0, 0, 320, 240);
-    S.gallery.unshift({ img: t.toDataURL('image/jpeg', .7), d: dkey() }); S.gallery = S.gallery.slice(0, 12); save(); gal(); SFX.win(); confetti(30); toast('เก็บภาพลงแกลเลอรีแล้ว!', 'palette'); checkBadges();
+    const t = document.createElement('canvas'); t.width = 400; t.height = 300; const tx = t.getContext('2d'); tx.drawImage(cv, 0, 0, 400, 300); tx.drawImage(lc, 0, 0, 400, 300);
+    S.gallery.unshift({ img: t.toDataURL('image/jpeg', .75), d: dkey() }); S.gallery = S.gallery.slice(0, 12); save(); gal(); SFX.win(); confetti(30); toast('เก็บภาพลงแกลเลอรีแล้ว!', 'palette'); checkBadges();
   };
 }
 

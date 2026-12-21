@@ -62,7 +62,22 @@ const ART = (() => {
   }
 
   /* kind: pet key; o: {mood, acc:[], line:bool} */
+  /* painted mascots (img/<kind>.webp); head anchors in fractions of the picture so accessories sit on the head */
+  const PIC = { bunny: { w: 207, h: 360, cx: .57, ey: .43, hw: .74 }, bear: { w: 228, h: 360, cx: .51, ey: .30, hw: .86 },
+    cat: { w: 214, h: 360, cx: .51, ey: .37, hw: .9 }, chick: { w: 260, h: 297, cx: .50, ey: .40, hw: .66 }, fox: { w: 251, h: 360, cx: .41, ey: .37, hw: .74 } };
+  function picCritter(kind, o) {
+    const m = PIC[kind], p = PETS[kind], mood = o.mood || 'happy', w = m.w * 132 / m.h, x0 = -2 + (124 - w) / 2;
+    const X = x0 + m.cx * w, Y = -4 + m.ey * 132, k = m.hw * w / 76;
+    const accs = (o.acc || []).filter(a => a !== 'pbow');
+    const f = n => +n.toFixed(2);
+    const extra = mood === 'sad' ? `<path d="M${f(X + 22 * k)} ${f(Y + 6)} q4 7 0 10 q-4 -3 0 -10Z" fill="#7cc4ff" stroke="${OL}" stroke-width="1.5"/>`
+      : mood === 'joy' ? sparkle(f(X - 44 * k), f(Y - 30 * k), 5, '#ffd84d') + sparkle(f(X + 46 * k), f(Y - 36 * k), 4, '#ff9cc0') : '';
+    return `<svg viewBox="-2 -4 124 132" class="critter cimg m-${mood}" role="img" aria-label="${p.name}">
+      <image href="img/${kind}.webp" x="${f(x0)}" y="-4" width="${f(w)}" height="132"/>
+      ${accs.length ? `<g transform="translate(${f(X - 60 * k)} ${f(Y - 64 * k)}) scale(${f(k)})">${acc(accs)}</g>` : ''}${extra}</svg>`;
+  }
   function critter(kind, o = {}) {
+    if (PIC[kind] && !o.line && !o.svg) return picCritter(kind, o);
     const p = PETS[kind] || PETS.fox, line = !!o.line, mood = o.mood || 'happy';
     const st = `stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
     const fb = line ? '#fff' : p.body, fl = line ? '#fff' : p.belly;
