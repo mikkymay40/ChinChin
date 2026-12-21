@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemo Sheet — บันทึกการฟอกเลือด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1d2430; --muted:#6b7585; --line:#dfe3ea;
+  --pri:#0f6b8f; --pri-ink:#fff; --pri-soft:#e3f1f6; --ok:#1f8a4c; --warn:#b4570b; --bad:#c0392b;
+  --val:#123c9c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Sarabun,Tahoma,"Leelawadee UI","Noto Sans Thai",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pri)}
+header.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;box-shadow:0 1px 4px #0002}
+header.top .brand{font-weight:700;font-size:17px;text-decoration:none;color:#fff;white-space:nowrap}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{color:#fff;text-decoration:none;padding:5px 10px;border-radius:6px;opacity:.9}
+header.top nav a.on,header.top nav a:hover{background:#ffffff26;opacity:1}
+header.top .spacer{flex:1}
+#status{font-size:13px;opacity:.95;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--pri);display:flex;align-items:center;gap:8px}
+.card h2 .sub{font-weight:400;color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fld>span{font-size:12.5px;color:var(--muted)}
+.fld input,.fld select,.fld textarea{border:1px solid #cdd3dc;border-radius:7px;padding:6px 8px;background:#fff;min-height:36px;width:100%}
+.fld textarea{min-height:60px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus,table.vt input:focus{outline:2px solid #0f6b8f55;border-color:var(--pri)}
+.fld input.auto{background:#f1f6f2;border-style:dashed}
+.fld input.auto.manual{background:#fff8ec}
+.w1{width:80px}.w2{width:120px}.w3{width:170px}.w4{width:240px}.w5{width:340px}.wf{flex:1 1 260px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fafbfc;cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;margin:0;accent-color:var(--pri)}
+.chk:has(input:checked){background:var(--pri-soft);border-color:#9fcadb}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid #c9d0da;background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.btn:hover{background:#f2f5f8}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{color:var(--bad);border-color:#e6b3ad}
+.btn.sm{padding:4px 9px;font-size:13.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar h1{font-size:20px;margin:0 8px 0 0}
+.toolbar .spacer{flex:1}
+table.list{width:100%;border-collapse:collapse;font-size:14.5px}
+table.list th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;border-bottom:2px solid var(--line);padding:6px 8px;white-space:nowrap}
+table.list td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+table.list tr:hover td{background:#fafcfd}
+table.list td.act{white-space:nowrap;text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12.5px;font-weight:600}
+.tag.wait{background:#eef1f5;color:#56606f}.tag.run{background:#fff1dd;color:var(--warn)}.tag.done{background:#e1f4e8;color:var(--ok)}
+.empty{color:var(--muted);padding:14px 4px;text-align:center}
+.scroll{overflow-x:auto}
+table.vt{border-collapse:collapse;width:100%;min-width:980px}
+table.vt th{font-size:12.5px;color:var(--muted);font-weight:600;padding:4px 3px;border-bottom:2px solid var(--line);white-space:nowrap}
+table.vt td{padding:2px}
+table.vt input{width:100%;border:1px solid #d4d9e1;border-radius:6px;padding:5px 5px;min-height:34px;text-align:center}
+table.vt input.l{text-align:left}
+table.vt input.alert{border-color:var(--bad);color:var(--bad);font-weight:700;background:#fdf0ee}
+.yn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.yn-item{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px dashed #e7eaef;padding:3px 0}
+.yn-item .lbl{display:flex;align-items:center;gap:6px}
+.yn-item .lbl input{width:64px;border:1px solid #cdd3dc;border-radius:6px;padding:3px 5px}
+.yn{display:inline-flex;border:1px solid #c9d0da;border-radius:7px;overflow:hidden}
+.yn button{border:0;background:#fff;padding:4px 12px;cursor:pointer;font-weight:600;color:#7a8494}
+.yn button+button{border-left:1px solid #c9d0da}
+.yn button.on[data-v=Y]{background:#fbe3df;color:var(--bad)}
+.yn button.on[data-v=N]{background:#e1f4e8;color:var(--ok)}
+.note{font-size:13px;color:var(--muted)}
+.banner{background:#fff8e6;border:1px solid #f0d9a0;color:#6d5208;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.ok{background:#eef8f1;border-color:#bfe2cb;color:#205c36}
+.pt-head{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.pt-head .nm{font-size:20px;font-weight:700}
+.pt-head .meta{color:var(--muted);font-size:14px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.kpi div{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-width:110px}
+.kpi b{display:block;font-size:18px}
+.kpi span{font-size:12px;color:var(--muted)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2430;color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:99}
+#toast.show{opacity:1}
+
+/* ============ PRINT SHEET ============ */
+.print-wrap{background:#7d8590;padding:20px 0;min-height:calc(100vh - 50px)}
+.print-bar{position:sticky;top:50px;z-index:10;display:flex;gap:8px;justify-content:center;padding:8px;background:#5d6470}
+.sheet{width:210mm;height:296mm;padding:7mm 8mm;margin:0 auto 18px;background:#fff;box-shadow:0 4px 18px #0005;
+  font-family:Sarabun,Tahoma,sans-serif;font-size:8.4pt;line-height:1.22;color:#000;display:flex;flex-direction:column;overflow:hidden}
+.sheet .v{color:var(--val);font-weight:600}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td,.sheet th{border:.6pt solid #000;padding:.45mm 1.2mm;vertical-align:middle;font-weight:400;text-align:left}
+.sheet th{font-weight:700;text-align:center}
+.sheet .hdr{display:flex;align-items:baseline;gap:4mm;margin-bottom:1.5mm}
+.sheet .hdr .t{font-weight:700;font-size:11.5pt}
+.sheet .hdr .c{font-weight:600;font-size:10pt}
+.sheet .hdr .d{margin-left:auto;font-size:9.5pt}
+.sheet .noB td{border-top:0;border-bottom:0}
+.sheet .sec{font-weight:700;text-align:center}
+.sheet .bx{font-family:"DejaVu Sans","Segoe UI Symbol",sans-serif;font-size:8.6pt}
+.sheet .circ{border:.8pt solid var(--val);border-radius:50%;padding:0 1mm;color:var(--val);font-weight:700}
+.sheet .dot{display:inline-block;min-width:12mm;border-bottom:.5pt dotted #000;text-align:center}
+.sheet .dot.l{text-align:left}
+.sheet table.vit td{height:5.6mm;text-align:center;padding:0 .6mm}
+.sheet table.vit td.sym{text-align:left}
+.sheet table.vit th{font-weight:400;font-size:8pt;line-height:1.1}
+.sheet .cols3{columns:3;column-gap:3mm}
+.sheet .cols2{columns:2;column-gap:3mm}
+.sheet .ln{min-height:4.3mm;border-bottom:.5pt dotted #000}
+.sheet .foot{display:flex;gap:4mm;font-size:8pt;margin-top:auto;padding-top:1mm}
+.sheet .flex1{flex:1}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff}
+  .noprint,header.top,.print-bar,#toast{display:none!important}
+  main{max-width:none;padding:0;margin:0}
+  .print-wrap{background:#fff;padding:0}
+  .sheet{box-shadow:none;margin:0;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .sheet .v{color:#000}
+  .sheet.color .v{color:var(--val)}
+}
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <a class="brand" href="#/">🩸 Hemo Sheet</a>
+  <nav>
+    <a href="#/" data-nav="home">วันนี้</a>
+    <a href="#/patients" data-nav="patients">ผู้ป่วย</a>
+    <a href="#/reports" data-nav="reports">รายงาน</a>
+    <a href="#/settings" data-nav="settings">ตั้งค่า / สำรองข้อมูล</a>
+  </nav>
+  <span class="spacer"></span>
+  <span id="status"></span>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* ================= utilities ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)?n:null};
+const fmt=n=>n==null||!Number.isFinite(n)?'':String(Math.round(n*100)/100);
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+function setPath(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]=/^\d+$/.test(ks[i+1])?[]:{};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const pad=n=>String(n).padStart(2,'0');
+const isoOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayISO=()=>isoOf(new Date());
+const nowHM=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const toMin=t=>{const m=/^(\d{1,2})[:.](\d{2})$/.exec(String(t||'').trim());return m?(+m[1])*60+(+m[2]):null};
+const fromMin=m=>`${pad(Math.floor(((m%1440)+1440)%1440/60))}:${pad(((m%60)+60)%60)}`;
+const TH_DAY=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function parseISO(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function thDate(s){const d=parseISO(s);if(!d)return{dow:'',d:'',m:'',y:'',short:''};
+  const r={dow:TH_DAY[d.getDay()],d:d.getDate(),m:TH_MON[d.getMonth()],y:d.getFullYear()+543};r.short=`${r.d} ${r.m} ${r.y}`;return r}
+function ageAt(dob,at){const b=parseISO(dob),a=parseISO(at)||new Date();if(!b)return'';let y=a.getFullYear()-b.getFullYear();
+  if(a.getMonth()<b.getMonth()||(a.getMonth()===b.getMonth()&&a.getDate()<b.getDate()))y--;return y}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function setStatus(s){$('#status').textContent=s||''}
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ================= database (IndexedDB, local to this browser) ================= */
+const DB={
+  db:null,
+  open(){return new Promise((res,rej)=>{const r=indexedDB.open('hemo-sheet-db',1);
+    r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('patients',{keyPath:'id'});
+      const s=d.createObjectStore('sessions',{keyPath:'id'});s.createIndex('patientId','patientId');s.createIndex('date','date');
+      d.createObjectStore('meta',{keyPath:'key'})};
+    r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+  tx(store,mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const req=fn(t.objectStore(store));
+    t.oncomplete=()=>res(req&&req.result);t.onerror=()=>rej(t.error)})},
+  all(s){return this.tx(s,'readonly',st=>st.getAll())},
+  get(s,id){return this.tx(s,'readonly',st=>st.get(id))},
+  put(s,o){return this.tx(s,'readwrite',st=>st.put(o))},
+  del(s,id){return this.tx(s,'readwrite',st=>st.delete(id))},
+  clear(s){return this.tx(s,'readwrite',st=>st.clear())},
+  by(s,idx,v){return this.tx(s,'readonly',st=>st.index(idx).getAll(v))},
+};
+const DEFAULT_SETTINGS={clinicName:'คลินิกไตเทียม',formCode:'FM-HD-03',nephrologist:'',printRows:15,colorPrint:false,lastBackup:0,
+  rxDefaults:{machineNo:'',dialyzer:'',K:'2',Ca:'2.5',Na:'138',HCO3:'32',temp:'36.5',conductivity:'14.0',qd:'500',duration:'4',heparin:'',loading:'',maintenance:'',naVariation:false,ufProfile:false,noHeparin:false,nssFlush:'',medication:'',epo:''}};
+let SETTINGS=clone(DEFAULT_SETTINGS);
+async function loadSettings(){const m=await DB.get('meta','settings');SETTINGS=Object.assign(clone(DEFAULT_SETTINGS),m?.value||{});SETTINGS.rxDefaults=Object.assign(clone(DEFAULT_SETTINGS.rxDefaults),SETTINGS.rxDefaults||{})}
+async function saveSettings(){await DB.put('meta',{key:'settings',value:SETTINGS})}
+
+/* ================= vocab ================= */
+const ASSESS=[['crepitation','Crepitation'],['pale','Pale'],['orthopnea','Orthopnea'],['fever','Fever','°C'],['edema','Edema','+'],['headache','Headache'],
+  ['dyspnea','Dyspnea'],['itching','Itching'],['bleeding','Bleeding'],['nv','N/V'],['ascites','Ascites'],['anxiety','Anxiety'],['neckVein','Neck vein engorged']];
+const NDX=[['risk','มีโอกาสเกิด complication ระหว่าง HD'],['overload','มีภาวะของเสียและน้ำคั่งจากไตเสื่อมหน้าที่']];
+const NMG=[['assess','ประเมินผู้ป่วยก่อน HD'],['vs','Monitor V/S, Neuro sign'],['plan','Set HD ตามแผนการรักษา'],
+  ['watch','เฝ้าระวัง complication ระหว่าง HD'],['hypertonic','Hypertonic solution'],['trend','Trendelenburg position'],
+  ['o2','Oxygen therapy'],['pauseUF','Pause/Decrease UF'],['ekg','Monitor EKG'],['psycho','Psycho support']];
+const HED=[['nutrition','Nutrition'],['fluid','Fluid control'],['medication','Medication'],['access','Vascular access care'],['hygiene','Personal hygiene'],['exercise','Exercise']];
+const COMP=[['none','No complication'],['hypotension','Hypotension'],['hypertension','Hypertension'],['cramp','Muscle cramp'],['chill','Chill/Fever'],['dds','DDS'],
+  ['arrhythmia','Arrhythmia'],['chest','Chest pain'],['bleeding','Bleeding'],['allergy','ปฏิกิริยาแพ้'],['headache','Headache'],['nv','N/V']];
+const TECH=[['machine','Machine problem'],['bloodline','Clotted blood line'],['dialyzer','Clotted dialyzer'],['bloodleak','Blood leak']];
+const RX_KEYS=Object.keys(DEFAULT_SETTINGS.rxDefaults);
+const AUTO={weightGain:1,desiredLoss:1,weightLoss:1,timeOff:1,totalUF:1,netBalance:1};
+
+/* ================= form building helpers ================= */
+function F(k,label,o={}){const t=o.type||'text';const cls=[o.auto?'auto':''].join(' ');
+  const attrs=`data-k="${k}" ${o.auto?'data-auto="1"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.step?`step="${o.step}"`:''} ${o.list?`list="${o.list}"`:''} ${o.ro?'readonly':''}`;
+  let inp;
+  if(t==='select')inp=`<select ${attrs}>${o.opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;
+  else if(t==='area')inp=`<textarea ${attrs} rows="${o.rows||2}"></textarea>`;
+  else inp=`<input type="${t}" ${t==='number'?'inputmode="decimal"':''} class="${cls}" ${attrs}>`;
+  return `<label class="fld ${o.w||'w2'}"><span>${label}</span>${inp}</label>`}
+const C=(k,label)=>`<label class="chk"><input type="checkbox" data-k="${k}">${label}</label>`;
+const S=(k,list)=>`<div class="chips">${list.map(([v,l])=>`<label class="chk"><input type="checkbox" data-set="${k}" value="${v}">${l}</label>`).join('')}</div>`;
+function fill(root,obj){
+  $$('[data-k]',root).forEach(el=>{const v=getPath(obj,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??'';
+    if(el.dataset.auto)el.classList.toggle('manual',(obj._manual||[]).includes(el.dataset.k))});
+  $$('[data-set]',root).forEach(el=>{el.checked=(getPath(obj,el.dataset.set)||[]).includes(el.value)});
+  $$('[data-yn]',root).forEach(el=>{const v=getPath(obj,el.dataset.yn);$$('button',el).forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
+}
+function bind(root,obj,onChange){
+  root.addEventListener('input',e=>{const el=e.target;
+    if(el.dataset.k){setPath(obj,el.dataset.k,el.type==='checkbox'?el.checked:el.value);
+      if(el.dataset.auto){obj._manual=obj._manual||[];const k=el.dataset.k;
+        if(el.value===''){obj._manual=obj._manual.filter(x=>x!==k)}else if(!obj._manual.includes(k))obj._manual.push(k);
+        el.classList.toggle('manual',obj._manual.includes(k))}
+      onChange(el)}
+    else if(el.dataset.set){const k=el.dataset.set;let a=getPath(obj,k)||[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);
+      if(k==='complications'&&el.checked){a=el.value==='none'?['none']:a.filter(x=>x!=='none');}
+      setPath(obj,k,a);fill(root.querySelector(`[data-set="${k}"]`)?.closest('.card')||root,obj);onChange(el)}});
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-yn] button');if(!b)return;const g=b.parentElement;const k=g.dataset.yn;
+    setPath(obj,k,getPath(obj,k)===b.dataset.v?'':b.dataset.v);$$('button',g).forEach(x=>x.classList.toggle('on',x.dataset.v===getPath(obj,k)));onChange(b)});
+}
+function rxFields(prefix){const p=prefix?prefix+'.':'';return `
+  <div class="row">
+    ${F(p+'machineNo','เครื่อง Nikkiso No.',{w:'w2'})}
+    ${F(p+'dialyzer','Dialyzer',{w:'w3',list:'dlzList',ph:'เช่น FDX-15'})}
+    ${F(p+'K','K',{w:'w1',type:'number',step:'0.5'})}${F(p+'Ca','Ca',{w:'w1',type:'number',step:'0.25'})}
+    ${F(p+'Na','Na',{w:'w1',type:'number'})}${F(p+'HCO3','HCO3',{w:'w1',type:'number'})}
+    ${F(p+'temp','Dialysate Temp °C',{w:'w2',type:'number',step:'0.5'})}${F(p+'conductivity','Conductivity ms/cm',{w:'w2',type:'number',step:'0.1'})}
+    ${F(p+'qd','Dialysate flow ml/min',{w:'w2',type:'select',opts:['300','500','700','800']})}
+    ${F(p+'duration','Duration (hrs)',{w:'w1',type:'number',step:'0.5'})}
+  </div>
+  <div class="row" style="margin-top:8px">${C(p+'naVariation','Na variation')}${C(p+'ufProfile','UF profile')}${C(p+'noHeparin','No heparin')}</div>
+  <div class="row" style="margin-top:8px">
+    ${F(p+'heparin','Heparin (unit)',{w:'w2',type:'number'})}${F(p+'loading','Loading (unit)',{w:'w2',type:'number'})}
+    ${F(p+'maintenance','Maintenance (unit/hr)',{w:'w2',type:'number'})}${F(p+'nssFlush','NSS flush ml q 1 hr',{w:'w2',type:'number'})}
+    ${F(p+'epo','EPO (ชื่อยา/ขนาด)',{w:'w3',ph:'เช่น Hema-Plus 4000'})}
+  </div>
+  <div class="row" style="margin-top:8px">${F(p+'medication','Medication (ยาระหว่างฟอก / ยากลับบ้าน)',{w:'wf',type:'area'})}</div>
+  <datalist id="dlzList"><option>FDX-15</option><option>FDX-18</option><option>FX-60</option><option>FX-80</option><option>Elisio-15H</option><option>Elisio-17H</option><option>Rexeed-15</option></datalist>`}
+
+/* ================= router ================= */
+let CUR=null;          // object being edited
+let saveTimer=null, savePending=null;
+async function flushSave(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;await savePending?.()}}
+function queueSave(fn){setStatus('กำลังบันทึก…');savePending=fn;clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{saveTimer=null;await fn();setStatus('บันทึกอัตโนมัติแล้ว ✓')},450)}
+window.addEventListener('beforeunload',e=>{if(saveTimer){savePending?.();e.preventDefault();e.returnValue=''}});
+window.addEventListener('hashchange',route);
+async function route(){
+  await flushSave();setStatus('');CUR=null;
+  const h=location.hash.slice(1)||'/';const [path,qs]=h.split('?');const q=new URLSearchParams(qs||'');const p=path.split('/').filter(Boolean);
+  $$('header.top nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===(p[0]||'home')||(a.dataset.nav==='patients'&&p[0]==='patient')));
+  const app=$('#app');window.scrollTo(0,0);
+  try{
+    if(!p.length)return viewHome(app,q.get('d')||todayISO());
+    if(p[0]==='patients')return viewPatients(app);
+    if(p[0]==='patient')return viewPatient(app,p[1]);
+    if(p[0]==='session')return viewSession(app,p[1]);
+    if(p[0]==='print')return viewPrint(app,[p[1]]);
+    if(p[0]==='printday')return viewPrintDay(app,p[1]);
+    if(p[0]==='blank')return viewBlank(app,p[1]);
+    if(p[0]==='reports')return viewReports(app,q);
+    if(p[0]==='settings')return viewSettings(app);
+    app.innerHTML='<div class="card empty">ไม่พบหน้านี้</div>';
+  }catch(err){console.error(err);app.innerHTML=`<div class="card">เกิดข้อผิดพลาด: ${esc(err.message)}</div>`}
+}
+
+/* ================= data helpers ================= */
+async function patientsMap(){const m={};(await DB.all('patients')).forEach(p=>m[p.id]=p);return m}
+async function sessionsOf(pid){return (await DB.by('sessions','patientId',pid)).sort((a,b)=>(a.date+(a.timeStart||'')).localeCompare(b.date+(b.timeStart||'')))}
+function statusOf(s){if(num(s.postWeight)!=null)return['done','เสร็จสิ้น'];if((s.vitals||[]).some(v=>v.bfr||v.bp)&&s.timeStart)return['run','กำลังฟอก'];return['wait','รอฟอก']}
+function newSession(p,last,date){
+  const s={id:uid(),patientId:p.id,date,created:Date.now(),_manual:[],...clone(Object.assign({},SETTINGS.rxDefaults,p.rx||{})),
+    dryWeight:p.dryWeight||'',accessSide:p.accessSide||'',accessType:p.accessType||'',needleNo:p.needleNo||'',dlcDate:p.dlcDate||'',
+    assess:{},nursingDx:['risk','overload'],nursingMgmt:['assess','vs','plan','watch'],
+    vitals:[{symptom:'Pre HD'},{symptom:'Start HD'}],healthEd:[],complications:[],technical:[],
+    nephrologist:p.rx?.nephrologist||SETTINGS.nephrologist||'',hdNo:p.hdNoStart||''};
+  delete s.nephrologistDefault;
+  if(last){
+    if(num(last.postWeight)!=null)s.prevWeight=last.postWeight;
+    if(last.dialyzer&&last.dialyzer===s.dialyzer&&num(last.useNo)!=null)s.useNo=String(num(last.useNo)+1);
+    if(num(last.hdNo)!=null)s.hdNo=String(num(last.hdNo)+1);
+    if(last.machineNo&&!p.rx?.machineNo)s.machineNo=last.machineNo;
+    if(last.weightSetExtra)s.weightSetExtra=last.weightSetExtra;
+  }
+  return s}
+async function openToday(pid,date){
+  date=date||todayISO();const all=await sessionsOf(pid);const ex=all.find(s=>s.date===date);
+  if(ex){location.hash='#/session/'+ex.id;return}
+  const p=await DB.get('patients',pid);const last=all.filter(s=>s.date<date).pop();
+  const s=newSession(p,last,date);recompute(s,p);await DB.put('sessions',s);location.hash='#/session/'+s.id}
+
+/* auto calculations: this is what keeps the sheet filled in for you */
+function recompute(s,p){
+  const pre=num(s.preWeight),prev=num(s.prevWeight),dry=num(s.dryWeight),post=num(s.postWeight);
+  const lastVol=[...(s.vitals||[])].reverse().map(v=>num(v.vol)).find(v=>v!=null);
+  const st=toMin(s.timeStart),dur=num(s.duration);
+  const calc={
+    weightGain:pre!=null&&prev!=null?fmt(pre-prev):'',
+    desiredLoss:pre!=null&&dry!=null?fmt(pre-dry):'',
+    weightLoss:pre!=null&&post!=null?fmt(pre-post):'',
+    timeOff:st!=null&&dur!=null?fromMin(st+Math.round(dur*60)):'',
+    totalUF:lastVol!=null?fmt(lastVol):'',
+  };
+  const m=s._manual||[];
+  for(const k in calc)if(!m.includes(k))s[k]=calc[k];
+  const intake=(num(s.nss)||0)+(num(s.glucose)||0)+(num(s.extraFluid)||0);
+  if(!m.includes('netBalance'))s.netBalance=num(s.totalUF)!=null?fmt(intake-num(s.totalUF)):'';
+  if(p)s.age=ageAt(p.dob,s.date);
+}
+function bpAlert(bp){const m=/^(\d{2,3})\s*\/\s*(\d{2,3})/.exec(bp||'');if(!m)return false;const sb=+m[1];return sb>=180||sb<90}
+
+/* ================= views ================= */
+async function viewHome(app,date){
+  const pm=await patientsMap();const ss=(await DB.by('sessions','date',date)).sort((a,b)=>(num(a.hdNo)||0)-(num(b.hdNo)||0)).sort((a,b)=>(a.timeStart||'99').localeCompare(b.timeStart||'99'));
+  const ids=new Set(ss.map(s=>s.patientId));const active=Object.values(pm).filter(p=>!p.inactive&&!ids.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name,'th'));
+  const th=thDate(date);const backupDays=SETTINGS.lastBackup?Math.floor((Date.now()-SETTINGS.lastBackup)/864e5):null;
+  app.innerHTML=`
+  ${Object.keys(pm).length&&(backupDays==null||backupDays>=7)?`<div class="banner noprint">⚠️ ข้อมูลเก็บอยู่ในเครื่อง/เบราว์เซอร์นี้เท่านั้น ${backupDays==null?'ยังไม่เคยสำรองข้อมูล':`สำรองล่าสุด ${backupDays} วันก่อน`} — <a class="btn sm" href="#/settings">สำรองข้อมูลตอนนี้</a></div>`:''}
+  <div class="toolbar"><h1>รอบฟอก วัน${th.dow} ${th.short}</h1>
+    <input type="date" id="dpick" value="${date}" class="btn">
+    <button class="btn sm" id="dprev">◀</button><button class="btn sm" id="dnext">▶</button><button class="btn sm" id="dtoday">วันนี้</button>
+    <span class="spacer"></span>
+    ${ss.length?`<a class="btn" href="#/printday/${date}">🖨️ พิมพ์ทุกใบของวันนี้ (${ss.length})</a>`:''}
+    <a class="btn pri" href="#/patient/new">+ เพิ่มผู้ป่วยใหม่</a></div>
+  <div class="card"><h2>ใบฟอกของวันนี้ <span class="sub">${ss.length} ราย</span></h2>
+   ${ss.length?`<div class="scroll"><table class="list"><thead><tr><th>HD No.</th><th>ผู้ป่วย</th><th>HN</th><th>เครื่อง</th><th>เวลา</th><th>Pre / Post BW</th><th>UF</th><th>สถานะ</th><th></th></tr></thead><tbody>
+   ${ss.map(s=>{const p=pm[s.patientId]||{};const [c,t]=statusOf(s);return `<tr><td>${esc(s.hdNo)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.hn)}</td><td>${esc(s.machineNo)}</td>
+     <td>${esc(s.timeStart||'-')}${s.timeOff?' – '+esc(s.timeOff):''}</td><td>${esc(s.preWeight||'-')} / ${esc(s.postWeight||'-')}</td><td>${esc(s.totalUF||'-')}</td>
+     <td><span class="tag ${c}">${t}</span></td><td class="act"><a class="btn sm pri" href="#/session/${s.id}">เปิดบันทึก</a> <a class="btn sm" href="#/print/${s.id}">🖨️</a></td></tr>`}).join('')}
+   </tbody></table></div>`:`<div class="empty">ยังไม่มีใบฟอกวันนี้ — กด “เริ่มฟอก” ที่รายชื่อผู้ป่วยด้านล่าง</div>`}</div>
+  <div class="card"><h2>เริ่มฟอกให้ผู้ป่วย <span class="sub">ระบบจะสร้างใบใหม่โดยดึง prescription, dry weight, น้ำหนักครั้งก่อน, เลข HD/Use No. ให้อัตโนมัติ</span></h2>
+   <div class="toolbar"><input id="q" class="btn" style="min-width:260px;cursor:text" placeholder="🔍 ค้นหาชื่อ / HN / PID"></div>
+   <div id="plist"></div></div>`;
+  const renderList=()=>{const q=$('#q').value.trim().toLowerCase();const L=active.filter(p=>!q||[p.name,p.hn,p.pid].join(' ').toLowerCase().includes(q));
+    $('#plist').innerHTML=L.length?`<div class="scroll"><table class="list"><tbody>${L.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>HN ${esc(p.hn)}</td><td>${esc(p.dx)}</td><td>DW ${esc(p.dryWeight||'-')}</td>
+      <td class="act"><button class="btn sm ok" data-start="${p.id}">▶ เริ่มฟอก</button> <a class="btn sm" href="#/blank/${p.id}?d=${date}">🖨️ ใบเปล่า</a> <a class="btn sm" href="#/patient/${p.id}">ข้อมูล</a></td></tr>`).join('')}</tbody></table></div>`
+      :`<div class="empty">${Object.keys(pm).length?'ไม่พบ / ทุกคนมีใบของวันนี้แล้ว':'ยังไม่มีผู้ป่วย — กด “+ เพิ่มผู้ป่วยใหม่” หรือไปที่ ตั้งค่า → สร้างข้อมูลตัวอย่าง'}</div>`};
+  renderList();$('#q').oninput=renderList;
+  $('#plist').onclick=e=>{const b=e.target.closest('[data-start]');if(b)openToday(b.dataset.start,date)};
+  const go=d=>location.hash='#/?d='+d;const shift=n=>{const d=parseISO(date);d.setDate(d.getDate()+n);go(isoOf(d))};
+  $('#dpick').onchange=e=>e.target.value&&go(e.target.value);$('#dprev').onclick=()=>shift(-1);$('#dnext').onclick=()=>shift(1);$('#dtoday').onclick=()=>go(todayISO());
+}
+
+async function viewPatients(app){
+  const ps=(await DB.all('patients')).sort((a,b)=>a.name.localeCompare(b.name,'th'));const ss=await DB.all('sessions');
+  const last={};ss.forEach(s=>{if(!last[s.patientId]||last[s.patientId]<s.date)last[s.patientId]=s.date});
+  app.innerHTML=`<div class="toolbar"><h1>ผู้ป่วยทั้งหมด</h1><input id="q" class="btn" style="min-width:260px;cursor:text" placeholder="🔍 ค้นหา"><label class="chk"><input type="checkbox" id="showIn">แสดงที่ยุติการรักษา</label><span class="spacer"></span><a class="btn pri" href="#/patient/new">+ เพิ่มผู้ป่วยใหม่</a></div>
+   <div class="card"><div id="tbl"></div></div>`;
+  const r=()=>{const q=$('#q').value.trim().toLowerCase();const L=ps.filter(p=>($('#showIn').checked||!p.inactive)&&(!q||[p.name,p.hn,p.pid,p.dx].join(' ').toLowerCase().includes(q)));
+    $('#tbl').innerHTML=L.length?`<div class="scroll"><table class="list"><thead><tr><th>ชื่อ</th><th>HN</th><th>อายุ</th><th>Dx</th><th>Dry wt.</th><th>Access</th><th>ฟอกล่าสุด</th><th></th></tr></thead><tbody>${L.map(p=>`<tr>
+      <td><b>${esc(p.name)}</b>${p.inactive?' <span class="tag wait">ยุติ</span>':''}</td><td>${esc(p.hn)}</td><td>${esc(ageAt(p.dob))}</td><td>${esc(p.dx)}</td><td>${esc(p.dryWeight)}</td><td>${esc([p.accessSide,p.accessType].filter(Boolean).join(' '))}</td>
+      <td>${last[p.id]?thDate(last[p.id]).short:'-'}</td><td class="act"><button class="btn sm ok" data-start="${p.id}">▶ ฟอกวันนี้</button> <a class="btn sm" href="#/patient/${p.id}">ข้อมูล/ประวัติ</a></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">ไม่พบผู้ป่วย</div>'};
+  r();$('#q').oninput=r;$('#showIn').onchange=r;$('#tbl').onclick=e=>{const b=e.target.closest('[data-start]');if(b)openToday(b.dataset.start)};
+}
+
+async function viewPatient(app,id){
+  const isNew=id==='new';
+  const p=isNew?{id:uid(),name:'',rx:clone(SETTINGS.rxDefaults),created:Date.now()}:await DB.get('patients',id);
+  if(!p){app.innerHTML='<div class="card empty">ไม่พบผู้ป่วย</div>';return}
+  p.rx=Object.assign(clone(SETTINGS.rxDefaults),p.rx||{});CUR=p;
+  const ss=isNew?[]:(await sessionsOf(p.id)).reverse();
+  app.innerHTML=`<div class="toolbar"><h1>${isNew?'เพิ่มผู้ป่วยใหม่':esc(p.name)}</h1><span class="spacer"></span>
+    ${isNew?'':`<button class="btn ok" id="start">▶ เริ่มฟอกวันนี้</button><a class="btn" href="#/blank/${p.id}">🖨️ พิมพ์ใบเปล่า</a>`}
+    <button class="btn pri" id="save">💾 บันทึกข้อมูลผู้ป่วย</button></div>
+  <div id="pf">
+  <div class="card"><h2>ข้อมูลผู้ป่วย</h2><div class="row">
+    ${F('name',"ชื่อ-สกุล (PATIENT'S NAME)",{w:'w4',ph:'นาง/นาย ...'})}${F('pid','PID (เลขบัตรประชาชน)',{w:'w3',ph:'13 หลัก'})}
+    ${F('dob','วันเกิด',{type:'date',w:'w3'})}<label class="fld w1"><span>อายุ</span><input id="ageView" readonly class="auto"></label>
+    ${F('hn','HN',{w:'w2'})}${F('hdNoStart','HD No. ครั้งแรก/ตั้งต้น',{w:'w2',type:'number'})}
+    ${F('phone','เบอร์โทร / ญาติ',{w:'w3'})}${F('schedule','วันฟอกประจำ',{w:'w3',ph:'เช่น จ-พ-ศ เช้า'})}
+  </div><div class="row" style="margin-top:8px">
+    ${F('dx','Dx.',{w:'w4',ph:'ESRD, DM, HT, DLP, ACD'})}${F('allergy','Hx. Allergic',{w:'w3',ph:'ปฏิเสธ'})}${F('dryWeight','Dry weight (kg)',{w:'w2',type:'number',step:'0.1'})}
+    ${C('inactive','ยุติการรักษา / ย้ายศูนย์')}
+  </div></div>
+  <div class="card"><h2>Vascular access</h2><div class="row">
+    ${F('accessSide','ข้าง',{type:'select',opts:['','Rt.','Lt.'],w:'w1'})}${F('accessType','ชนิด',{type:'select',opts:['','AVF','AVG','Perm cath','DLC'],w:'w2'})}
+    ${F('needleNo','Needle No.',{w:'w2'})}${F('dlcDate','DLC/Perm cath ใส่วันที่',{type:'date',w:'w3'})}</div></div>
+  <div class="card"><h2>Prescription ประจำ <span class="sub">ค่าตั้งต้นที่จะถูกเติมลงใบฟอกใหม่ทุกครั้ง (แก้ในใบรายครั้งได้)</span></h2>${rxFields('rx')}
+    <div class="row" style="margin-top:8px">${F('rx.nephrologist','Nephrologist',{w:'w4',ph:SETTINGS.nephrologist||'พญ./นพ. ...'})}</div></div>
+  </div>
+  ${isNew?'':`<div class="card"><h2>ประวัติการฟอก <span class="sub">${ss.length} ครั้ง</span><span class="spacer" style="flex:1"></span><button class="btn sm" id="csv">⬇️ Export CSV</button></h2>${historyTable(ss)}
+    ${trendSVG(ss)}</div>`}`;
+  const pf=$('#pf');fill(pf,p);
+  const upd=()=>{$('#ageView').value=ageAt(p.dob)};upd();
+  bind(pf,p,()=>{upd();if(!isNew)queueSave(()=>DB.put('patients',p))});
+  $('#save').onclick=async()=>{if(!p.name?.trim()){toast('กรุณากรอกชื่อผู้ป่วย');return}p.updated=Date.now();await flushSave();await DB.put('patients',p);toast('บันทึกแล้ว');if(isNew)location.hash='#/patient/'+p.id};
+  if(!isNew){$('#start').onclick=()=>openToday(p.id);$('#csv').onclick=()=>exportCSV(ss.slice().reverse(),{[p.id]:p},`hd_${p.hn||p.name}.csv`)}
+}
+function historyTable(ss){
+  if(!ss.length)return'<div class="empty">ยังไม่มีประวัติ</div>';
+  return `<div class="scroll"><table class="list"><thead><tr><th>วันที่</th><th>HD No.</th><th>Pre BW</th><th>Post BW</th><th>Gain</th><th>UF</th><th>BP แรก</th><th>BP สุดท้าย</th><th>Hct/Hb</th><th>ภาวะแทรกซ้อน</th><th></th></tr></thead><tbody>
+  ${ss.map(s=>{const v=(s.vitals||[]).filter(x=>x.bp);return `<tr><td>${thDate(s.date).short}</td><td>${esc(s.hdNo)}</td><td>${esc(s.preWeight)}</td><td>${esc(s.postWeight)}</td><td>${esc(s.weightGain)}</td><td>${esc(s.totalUF)}</td>
+   <td>${esc(v[0]?.bp)}</td><td>${esc(v.length>1?v[v.length-1].bp:'')}</td><td>${esc([s.hct,s.hb].filter(Boolean).join(' / '))}</td>
+   <td>${esc((s.complications||[]).map(c=>(COMP.find(x=>x[0]===c)||[])[1]).join(', '))}</td>
+   <td class="act"><a class="btn sm" href="#/session/${s.id}">เปิด</a> <a class="btn sm" href="#/print/${s.id}">🖨️</a></td></tr>`}).join('')}</tbody></table></div>`}
+function trendSVG(ss){
+  const pts=ss.slice(0,30).reverse().filter(s=>num(s.preWeight)!=null);if(pts.length<2)return'';
+  const W=760,H=170,P=34;const vals=pts.flatMap(s=>[num(s.preWeight),num(s.postWeight),num(s.dryWeight)]).filter(v=>v!=null);
+  const lo=Math.floor(Math.min(...vals)-.5),hi=Math.ceil(Math.max(...vals)+.5);
+  const X=i=>P+i*(W-P*2)/(pts.length-1),Y=v=>H-22-(v-lo)/(hi-lo)*(H-40);
+  const line=(k,col)=>{const d=pts.map((s,i)=>num(s[k])!=null?`${X(i)},${Y(num(s[k]))}`:null).filter(Boolean);return `<polyline fill="none" stroke="${col}" stroke-width="2" points="${d.join(' ')}"/>${pts.map((s,i)=>num(s[k])!=null?`<circle cx="${X(i)}" cy="${Y(num(s[k]))}" r="3" fill="${col}"><title>${thDate(s.date).short}: ${s[k]}</title></circle>`:'').join('')}`};
+  return `<div style="margin-top:12px"><div class="note">แนวโน้มน้ำหนัก 30 ครั้งล่าสุด — <span style="color:#c0392b">● Pre</span> <span style="color:#0f6b8f">● Post</span> <span style="color:#1f8a4c">— Dry weight</span></div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${[lo,(lo+hi)/2,hi].map(v=>`<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e7ed"/><text x="4" y="${Y(v)+4}" font-size="11" fill="#6b7585">${fmt(v)}</text>`).join('')}
+  ${line('dryWeight','#1f8a4c')}${line('preWeight','#c0392b')}${line('postWeight','#0f6b8f')}
+  ${pts.map((s,i)=>i%Math.ceil(pts.length/8)===0?`<text x="${X(i)}" y="${H-4}" font-size="10.5" text-anchor="middle" fill="#6b7585">${thDate(s.date).d} ${thDate(s.date).m}</text>`:'').join('')}</svg></div>`}
+
+async function viewSession(app,id){
+  const s=await DB.get('sessions',id);if(!s){app.innerHTML='<div class="card empty">ไม่พบใบฟอก</div>';return}
+  const p=await DB.get('patients',s.patientId)||{name:'(ไม่พบผู้ป่วย)'};CUR=s;
+  s.vitals=s.vitals||[];s.assess=s.assess||{};
+  const th=thDate(s.date);
+  app.innerHTML=`
+  <div class="toolbar"><div class="pt-head"><span class="nm">${esc(p.name)}</span><span class="meta">HN ${esc(p.hn)} · อายุ <span id="ageV">${esc(s.age)}</span> ปี · ${esc(p.dx||'')} · แพ้: ${esc(p.allergy||'-')}</span></div>
+   <span class="spacer"></span><a class="btn" href="#/patient/${p.id}">ข้อมูลผู้ป่วย</a><a class="btn pri" href="#/print/${s.id}">🖨️ พิมพ์ใบ Hemo sheet</a></div>
+  <div id="sf">
+  <div class="card"><h2>รอบฟอก <span class="sub">วัน${th.dow} ${th.short} — ระบบบันทึกอัตโนมัติทุกครั้งที่พิมพ์</span></h2><div class="row">
+    ${F('date','วันที่',{type:'date',w:'w3'})}${F('hdNo','HD No.',{w:'w1',type:'number'})}
+    ${F('timeStart','Time start',{type:'time',w:'w2'})}${F('timeOff','Off (คำนวณจาก duration)',{type:'time',w:'w2',auto:1})}
+    ${F('machineNo','เครื่อง Nikkiso No.',{w:'w2'})}${C('machineTest','Machine test ✓')}
+  </div></div>
+
+  <div class="card"><h2>น้ำหนัก <span class="sub">ช่องพื้นเขียว = คำนวณให้อัตโนมัติ (พิมพ์ทับได้)</span></h2>
+   <div class="row">
+    ${F('preWeight','Pre HD BW (kg)',{type:'number',step:'0.1',w:'w2'})}${F('prevWeight','Previous (kg)',{type:'number',step:'0.1',w:'w2'})}
+    ${F('weightGain','Weight gain',{type:'number',step:'0.1',w:'w2',auto:1})}${F('dryWeight','Dry weight',{type:'number',step:'0.1',w:'w2'})}
+    ${F('desiredLoss','Desired weight loss',{type:'number',step:'0.1',w:'w2',auto:1})}${F('weightSet','Weight set (UF goal)',{type:'number',step:'0.1',w:'w2'})}
+    ${F('postWeight','Post HD BW',{type:'number',step:'0.1',w:'w2'})}${F('weightLoss','Weight loss',{type:'number',step:'0.1',w:'w2',auto:1})}
+   </div>
+   <div class="note" id="wHint" style="margin-top:6px"></div></div>
+
+  <div class="card"><h2>Hemodialysis Prescription</h2>
+   <div class="row" style="margin-bottom:8px">${F('useNo','Dialyzer use No.',{w:'w1',type:'number'})}${F('lastTCV','Last TCV (ml)',{w:'w2',type:'number'})}
+     ${F('lastTCVpct','TCV %',{w:'w1',type:'number'})}${C('testLeak','Test leak ✓')}</div>
+   ${rxFields('')}</div>
+
+  <div class="grid2">
+   <div class="card"><h2>Pre-HD Assessment <span class="sub">Y = พบ, N = ไม่พบ</span></h2>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm" id="allN">ตั้งทุกข้อเป็น N</button></div>
+    <div class="yn-grid">${ASSESS.map(([k,l,u])=>`<div class="yn-item"><span class="lbl">${l}${u?` <input data-k="assess.${k}Val" placeholder="${u}">`:''}</span>
+      <span class="yn" data-yn="assess.${k}"><button type="button" data-v="Y">Y</button><button type="button" data-v="N">N</button></span></div>`).join('')}</div>
+    <div class="row" style="margin-top:8px">${F('assess.other','Other / อาการอื่น ๆ',{type:'area',w:'wf'})}</div></div>
+   <div class="card"><h2>Vascular access</h2><div class="row">
+    ${F('accessSide','ข้าง',{type:'select',opts:['','Rt.','Lt.'],w:'w1'})}${F('accessType','ชนิด',{type:'select',opts:['','AVF','AVG','Perm cath','DLC'],w:'w2'})}
+    ${F('needleNo','Needle No.',{w:'w2'})}${F('dlcDate','DLC ใส่วันที่',{type:'date',w:'w3'})}</div>
+    <div class="row" style="margin-top:8px">${C('thrill','Thrill')}${C('bruit','Bruit')}${C('aneurysm','Aneurysm')}</div>
+    <h2 style="margin-top:16px">Nursing Diagnosis</h2>${S('nursingDx',NDX)}<div class="row" style="margin-top:6px">${F('nursingDxOther','อื่น ๆ',{w:'wf'})}</div>
+    <h2 style="margin-top:16px">Nursing Management</h2>${S('nursingMgmt',NMG)}</div>
+  </div>
+
+  <div class="card"><h2>บันทึกระหว่างฟอก (Vital signs / machine) <span class="sub">BP ≥180 หรือ &lt;90 จะขึ้นสีแดง</span></h2>
+   <div class="toolbar"><button class="btn pri sm" id="addNow">+ เพิ่มแถว (เวลาตอนนี้)</button><button class="btn sm" id="add30">+ สร้างแถวทุก 30 นาทีจนถึงเวลา Off</button><button class="btn sm" id="add1">+ เพิ่มแถวว่าง</button></div>
+   <div class="scroll" id="vitals"></div></div>
+
+  <div class="grid2">
+   <div class="card"><h2>ยา / Lab</h2><div class="row">
+     ${F('epo','EPO',{w:'w3'})}${F('epoRoute','Route',{type:'select',opts:['','iv','sc'],w:'w1'})}${F('iron','IV Iron (mg)',{w:'w2'})}
+     ${F('hct','Hct %',{w:'w1',type:'number'})}${F('hb','Hb g/dl',{w:'w1',type:'number',step:'0.1'})}</div></div>
+   <div class="card"><h2>สารน้ำ (ml)</h2><div class="row">
+     ${F('nss','NSS',{w:'w1',type:'number'})}${F('glucose','50% glucose',{w:'w1',type:'number'})}${F('extraFluid','Extra-fluid',{w:'w1',type:'number'})}
+     ${F('totalUF','Total UF',{w:'w2',type:'number',auto:1})}${F('netBalance','Net fluid balance',{w:'w2',type:'number',auto:1})}</div></div>
+  </div>
+
+  <div class="card"><h2>Complication</h2>${S('complications',COMP)}
+   <h2 style="margin-top:14px">Technical complication</h2>${S('technical',TECH)}<div class="row" style="margin-top:6px">${F('technicalOther','Other',{w:'wf'})}</div>
+   <h2 style="margin-top:14px">Health Education</h2>${S('healthEd',HED)}<div class="row" style="margin-top:6px">${F('healthEdOther','Other',{w:'wf'})}</div></div>
+
+  <div class="card"><h2>บันทึกแพทย์ / ผลลัพธ์</h2><div class="row">
+   ${F('doctorNote',"Doctor's note",{type:'area',w:'wf',rows:3})}${F('outcome','Outcome',{type:'area',w:'wf',rows:3})}</div>
+   <div class="row" style="margin-top:8px">${F('nephrologist','Nephrologist',{w:'w4'})}${F('nurse','Nurse',{w:'w3'})}</div></div>
+  </div>
+  <div class="toolbar" style="justify-content:flex-end"><button class="btn bad" id="del">🗑 ลบใบนี้</button><a class="btn" href="#/">← กลับหน้าวันนี้</a><a class="btn pri" href="#/print/${s.id}">🖨️ พิมพ์ใบ Hemo sheet</a></div>`;
+
+  const sf=$('#sf');
+  const vitalsHTML=()=>`<table class="vt"><thead><tr><th style="width:92px">Time</th><th>PR</th><th>RR</th><th style="width:96px">BP</th><th>BFR</th><th>AP</th><th>VP</th><th>TMP</th><th>UFR ml/hr</th><th>Volume</th><th style="width:22%">Intradialytic symptoms</th><th>ผู้บันทึก</th><th></th></tr></thead><tbody>
+    ${s.vitals.map((v,i)=>`<tr>${['time','pr','rr','bp','bfr','ap','vp','tmp','ufr','vol','symptom','sign'].map(c=>`<td><input data-k="vitals.${i}.${c}" ${c==='time'?'type="time"':c==='bp'||c==='symptom'||c==='sign'?'':'inputmode="decimal"'} class="${c==='symptom'||c==='sign'?'l':''}" ${c==='bp'?'placeholder="120/80"':''}></td>`).join('')}
+      <td><button class="btn sm bad" data-delrow="${i}" title="ลบแถว">✕</button></td></tr>`).join('')}</tbody></table>`;
+  const drawVitals=()=>{$('#vitals').innerHTML=vitalsHTML();fill($('#vitals'),s);markBP()};
+  const markBP=()=>$$('#vitals input[data-k$=".bp"]').forEach(el=>el.classList.toggle('alert',bpAlert(el.value)));
+  const hint=()=>{const g=num(s.weightGain),dw=num(s.dryWeight),ws=num(s.weightSet),dur=num(s.duration);const out=[];
+    if(g!=null&&dw)out.push(`IDWG = ${fmt(g/dw*100)}% ของ dry weight${g/dw>0.04?' ⚠️ เกิน 4%':''}`);
+    if(ws!=null&&dur)out.push(`UF rate ≈ ${fmt(ws*1000/dur)} ml/hr${dw?` (${fmt(ws*1000/dur/dw)} ml/kg/hr${ws*1000/dur/dw>13?' ⚠️ เกิน 13':''})`:''}`);
+    $('#wHint').textContent=out.join(' · ')};
+  const refresh=()=>{recompute(s,p);for(const k of [...Object.keys(AUTO),'age']){const el=$(`[data-k="${k}"]`,sf);if(el&&document.activeElement!==el)el.value=s[k]??''}
+    $('#ageV').textContent=s.age??'';hint()};
+  drawVitals();fill(sf,s);refresh();
+  bind(sf,s,el=>{refresh();if(el?.dataset?.k?.endsWith('.bp'))markBP();queueSave(()=>DB.put('sessions',Object.assign(s,{updated:Date.now()})))});
+  const changed=()=>{drawVitals();refresh();queueSave(()=>DB.put('sessions',s))};
+  const lastBFR=()=>[...s.vitals].reverse().find(v=>v.bfr)?.bfr||'';
+  $('#addNow').onclick=()=>{s.vitals.push({time:nowHM(),bfr:lastBFR()});if(!s.timeStart){s.timeStart=nowHM();fill(sf,s)}changed();setTimeout(()=>$(`[data-k="vitals.${s.vitals.length-1}.pr"]`)?.focus(),0)};
+  $('#add1').onclick=()=>{s.vitals.push({});changed()};
+  $('#add30').onclick=()=>{const times=s.vitals.map(v=>toMin(v.time)).filter(v=>v!=null);let t=times.length?Math.max(...times):toMin(s.timeStart);const end=toMin(s.timeOff);
+    if(t==null||end==null){toast('กรุณากรอก Time start และ Duration ก่อน');return}
+    let n=0;const endN=end<t?end+1440:end;t=Math.ceil((t+1)/30)*30;while(t<=endN&&n<20){s.vitals.push({time:fromMin(t)});t+=30;n++}changed()};
+  $('#vitals').onclick=e=>{const b=e.target.closest('[data-delrow]');if(!b)return;const i=+b.dataset.delrow;const v=s.vitals[i];
+    if(Object.values(v).some(Boolean)&&!confirm('ลบแถวนี้?'))return;s.vitals.splice(i,1);changed()};
+  $('#allN').onclick=()=>{ASSESS.forEach(([k])=>{if(!s.assess[k])s.assess[k]='N'});fill(sf,s);queueSave(()=>DB.put('sessions',s))};
+  $('#del').onclick=async()=>{if(!confirm('ลบใบฟอกนี้ถาวร?'))return;clearTimeout(saveTimer);saveTimer=null;await DB.del('sessions',s.id);toast('ลบแล้ว');location.hash='#/?d='+s.date};
+}
+
+/* ================= printable sheet ================= */
+function sheetHTML(s,p){
+  const V=v=>`<span class="v">${esc(v??'')}</span>`;
+  const D=(v,w,l)=>`<span class="dot${l?' l':''}" style="${w?`min-width:${w}mm`:''}">${V(v)}</span>`;
+  const B=on=>`<span class="bx">${on?'☑':'☐'}</span>`;
+  const YN=k=>{const v=s.assess?.[k];return `${B(v==='Y')} ${B(v==='N')}`};
+  const has=(k,v)=>(s[k]||[]).includes(v);
+  const th=thDate(s.date),dob=thDate(p.dob);
+  const qd=['300','500','700'].map(x=>String(s.qd)===x?`<span class="circ">${x}</span>`:x).join('&nbsp;&nbsp;&nbsp;')+(s.qd&&!['300','500','700'].includes(String(s.qd))?` (${V(s.qd)})`:'');
+  const vit=s.vitals||[];const rows=Math.max(+SETTINGS.printRows||15,vit.length);
+  const al=ASSESS.reduce((o,a)=>(o[a[0]]=a,o),{});
+  const sym=k=>{const [,l,u]=al[k];return `${l}${u?` ${D(s.assess?.[k+'Val'],7)}${u}`:''}`};
+  const symRow=(a,b,wl,wv)=>`<tr><td>${sym(a)}</td><td class="bx" style="text-align:center;white-space:nowrap">${YN(a)}</td><td>${b?sym(b):''}</td><td class="bx" style="text-align:center;white-space:nowrap">${b?YN(b):''}</td><td style="white-space:nowrap">${wl} ${D(wv,13)} Kgs.</td></tr>`;
+  const accessLine=`${B(s.accessSide==='Lt.')} Lt. &nbsp;${B(s.accessSide==='Rt.')} Rt. &nbsp;${B(s.accessType==='AVF')} AVF &nbsp;${B(s.accessType==='AVG')} AVG`;
+  return `<div class="sheet ${SETTINGS.colorPrint?'color':''}">
+  <div class="hdr"><span class="t">HEMODIALYSIS WORK SHEET</span><span class="c">${esc(SETTINGS.clinicName)}</span>
+    <span class="d">วัน ${D(th.dow,16)} ที่ ${D(th.d,7)} เดือน ${D(th.m,12)} พ.ศ. ${D(th.y,11)}</span></div>
+  <table><tr><th rowspan="2" style="width:22mm">PATIENT'S NAME</th><td style="width:52mm">${V(p.name)}</td><td style="width:32mm">เกิด ${V(dob.short)}</td><td>Dx. ${V(p.dx)}</td><td style="width:30mm">HN ${V(p.hn)}</td></tr>
+    <tr><td>PID ${V(p.pid)}</td><td>อายุ ${V(s.age)} ปี</td><td>Hx. Allergic ${V(p.allergy)}</td><td>HD No. ${V(s.hdNo)}</td></tr></table>
+
+  <table style="margin-top:-.6pt"><tr><td style="width:49%;padding:0;vertical-align:top;border-right:0">
+    <table style="border:0" class="rx">
+     <tr><th colspan="2">Hemodialysis Prescription</th></tr>
+     <tr><td>Machine Nikkiso No. ${D(s.machineNo,8)}</td><td>Dialyzer ${D(s.dialyzer,20,1)}</td></tr>
+     <tr><td>Machine test ${B(s.machineTest)} Y ${B(!s.machineTest)} N</td><td>Use No ${D(s.useNo,10)}</td></tr>
+     <tr><th>Dialysate (mEq/L)</th><td>Last TCV ${D(s.lastTCV,9)} ml. ${D(s.lastTCVpct,7)} %</td></tr>
+     <tr><td>K ${D(s.K,9)} &nbsp; Ca ${D(s.Ca,9)}</td><td>Test leak ${B(s.testLeak)} Y ${B(!s.testLeak)} N</td></tr>
+     <tr><td>Na ${D(s.Na,9)} &nbsp; HCO3 ${D(s.HCO3,8)}</td><th>Anticoagulant</th></tr>
+     <tr><td>Na Variation &nbsp;${B(s.naVariation)} Y ${B(!s.naVariation)} N</td><td>Heparin ${D(s.heparin,14)} unit</td></tr>
+     <tr><td>UF Profile &nbsp;${B(s.ufProfile)} Y ${B(!s.ufProfile)} N</td><td>Loading ${D(s.loading,14)} unit</td></tr>
+     <tr><td>Dialysate Temp ${D(s.temp,10)} °C</td><td>Maintenance ${D(s.maintenance,10)} unit/hr</td></tr>
+     <tr><td>Conductivity ${D(s.conductivity,10)} ms/cm</td><td>${B(s.noHeparin)} No heparin</td></tr>
+     <tr><th>Dialysate Flow</th><td>${B(num(s.nssFlush)!=null)} Nss Flush ${D(s.nssFlush,9)} ml. q 1 hr.</td></tr>
+     <tr><td>${qd} &nbsp;ml/min</td><th>Medication</th></tr>
+     <tr><td>Duration ${D(s.duration,10)} hrs.</td><td rowspan="2" style="vertical-align:top;font-size:7.8pt">${V(s.medication).replace(/\n/g,'<br>')}</td></tr>
+     <tr><td>Time start ${D(s.timeStart,11)} Off ${D(s.timeOff,11)}</td></tr>
+    </table></td>
+   <td style="padding:0;vertical-align:top">
+    <table style="border:0">
+     <tr><th colspan="5">Pre - HD Assessment</th></tr>
+     <tr><td></td><td class="bx" style="text-align:center">Y&nbsp; N</td><td></td><td class="bx" style="text-align:center">Y&nbsp; N</td><td>Pre HD BW ${D(s.preWeight,13)} Kgs.</td></tr>
+     ${symRow('crepitation','dyspnea','Previous',s.prevWeight)}
+     ${symRow('pale','itching','Weight gain',s.weightGain)}
+     ${symRow('orthopnea','bleeding','Dry weight',s.dryWeight)}
+     ${symRow('fever','nv','Desired loss',s.desiredLoss)}
+     ${symRow('edema','ascites','Weight set',s.weightSet)}
+     ${symRow('headache','anxiety','Post HD BW',s.postWeight)}
+     <tr><td colspan="3">Neck vein engorged</td><td class="bx" style="text-align:center">${YN('neckVein')}</td><td>Weight loss ${D(s.weightLoss,13)} Kgs.</td></tr>
+     <tr><td colspan="4" rowspan="4" style="vertical-align:top">Other: ${V(s.assess?.other).replace(/\n/g,'<br>')}</td><th>Vascular access</th></tr>
+     <tr><td>${accessLine}</td></tr>
+     <tr><td>${B(s.thrill)} Thrill ${B(s.bruit)} Bruit ${B(s.aneurysm)} Aneurysm</td></tr>
+     <tr><td>${B(s.accessType==='Perm cath')} Perm cath &nbsp;Needle No. ${D(s.needleNo,9)}<br>${B(s.accessType==='DLC')} DLC On สายวันที่ ${D(s.dlcDate?thDate(s.dlcDate).short:'',16)}</td></tr>
+    </table></td></tr></table>
+
+  <table style="margin-top:-.6pt"><tr><th style="width:36%">Nursing Diagnosis</th><th colspan="3">Nursing Management</th></tr>
+   <tr><td style="vertical-align:top">${NDX.map(([k,l])=>`${B(has('nursingDx',k))} ${l}`).join('<br>')}<br>${B(!!s.nursingDxOther)} อื่นๆ ${D(s.nursingDxOther,30,1)}</td>
+    ${[0,3,6].map(i=>`<td style="vertical-align:top;border-left:0;border-right:0">${NMG.slice(i,i+(i===6?4:3)).map(([k,l])=>`${B(has('nursingMgmt',k))} ${l}`).join('<br>')}</td>`).join('')}</tr></table>
+
+  <table class="vit" style="margin-top:-.6pt"><thead><tr><th style="width:11mm">Time</th><th style="width:9mm">PR<br>/min</th><th style="width:9mm">RR<br>/min</th><th style="width:16mm">BP<br>mmHg</th><th style="width:12mm">BFR<br>ml/min</th><th style="width:10mm">AP<br>mmHg</th><th style="width:10mm">VP<br>mmHg</th><th style="width:10mm">TMP<br>mmHg</th><th style="width:11mm">UFR<br>ml/hr</th><th style="width:12mm">Volume<br>remove</th><th>Intradialytic Symptoms</th><th style="width:17mm">signature</th></tr></thead><tbody>
+   ${Array.from({length:rows},(_,i)=>{const v=vit[i]||{};return `<tr>${['time','pr','rr','bp','bfr','ap','vp','tmp','ufr','vol'].map(c=>`<td>${V(v[c])}</td>`).join('')}<td class="sym">${V(v.symptom)}</td><td style="font-size:7.5pt">${V(v.sign)}</td></tr>`}).join('')}
+   <tr><td colspan="10" style="text-align:left;height:auto">EPO ${D(s.epo,30,1)} Unit ${B(s.epoRoute==='iv')} iv ${B(s.epoRoute==='sc')} sc &nbsp;&nbsp; IV Iron ${D(s.iron,14)} mg. iv</td><td colspan="2" style="text-align:left">Hct ${D(s.hct,8)} % &nbsp;Hb ${D(s.hb,8)} g/dl</td></tr>
+  </tbody></table>
+
+  <table style="margin-top:-.6pt"><tr><th>NSS</th><th>50% glucose</th><th>Extra-fluid</th><th>Total UF</th><th>Net fluid balance</th></tr>
+   <tr><td style="text-align:center">${D(s.nss,20)} ml.</td><td style="text-align:center">${D(s.glucose,20)} ml.</td><td style="text-align:center">${D(s.extraFluid,20)} ml.</td><td style="text-align:center">${D(s.totalUF,20)} ml.</td><td style="text-align:center">${D(s.netBalance,20)} ml.</td></tr></table>
+
+  <table style="margin-top:-.6pt"><tr><th style="width:24%">Health Education</th><th>Complication</th><th style="width:27%">Technical complication</th></tr>
+   <tr><td style="vertical-align:top">${HED.map(([k,l])=>`${B(has('healthEd',k))} ${l}`).join('<br>')}<br>${B(!!s.healthEdOther)} Other ${D(s.healthEdOther,18,1)}</td>
+    <td style="vertical-align:top"><div class="cols3">${COMP.map(([k,l])=>`<div>${B(has('complications',k))} ${l}</div>`).join('')}</div></td>
+    <td style="vertical-align:top">${TECH.map(([k,l])=>`${B(has('technical',k))} ${l}`).join('<br>')}<br>${B(!!s.technicalOther)} Other ${D(s.technicalOther,18,1)}</td></tr>
+   <tr><td colspan="2" style="vertical-align:top;height:15mm">Doctor's note: ${V(s.doctorNote).replace(/\n/g,'<br>')}</td><td style="vertical-align:top">Outcome: ${V(s.outcome).replace(/\n/g,'<br>')}</td></tr></table>
+  <div class="foot"><span>${esc(SETTINGS.formCode)}</span><span class="flex1"></span><span>Nephrologist : ${D(s.nephrologist,48)}</span><span>nurse : ${D(s.nurse,34)}</span></div>
+  </div>`}
+function printShell(app,sheets,back){
+  app.innerHTML=`<div class="print-bar noprint"><a class="btn" href="${back}">← กลับ</a><button class="btn pri" id="doPrint">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+   <label class="chk" style="background:#fff"><input type="checkbox" id="colorP" ${SETTINGS.colorPrint?'checked':''}> พิมพ์ค่าที่กรอกเป็นสีน้ำเงิน</label></div>
+   <div class="print-wrap">${sheets.join('')||'<div class="card empty">ไม่มีใบให้พิมพ์</div>'}</div>`;
+  $('#doPrint').onclick=()=>window.print();
+  $('#colorP').onchange=async e=>{SETTINGS.colorPrint=e.target.checked;await saveSettings();$$('.sheet').forEach(s=>s.classList.toggle('color',SETTINGS.colorPrint))};
+}
+async function viewPrint(app,ids){
+  const out=[];let back='#/';for(const id of ids){const s=await DB.get('sessions',id);if(!s)continue;const p=await DB.get('patients',s.patientId)||{};recompute(s,p);out.push(sheetHTML(s,p));back='#/session/'+id}
+  printShell(app,out,back)}
+async function viewPrintDay(app,date){
+  const pm=await patientsMap();const ss=(await DB.by('sessions','date',date)).sort((a,b)=>(a.timeStart||'99').localeCompare(b.timeStart||'99')||(a.machineNo||'').localeCompare(b.machineNo||'',undefined,{numeric:true}));
+  printShell(app,ss.map(s=>{recompute(s,pm[s.patientId]||{});return sheetHTML(s,pm[s.patientId]||{})}),'#/?d='+date)}
+async function viewBlank(app,pid){
+  const d=new URLSearchParams(location.hash.split('?')[1]||'').get('d')||todayISO();
+  const p=await DB.get('patients',pid);const all=await sessionsOf(pid);const s=newSession(p,all.filter(x=>x.date<d).pop(),d);
+  s.vitals=[];s.nursingDx=[];s.nursingMgmt=[];recompute(s,p);printShell(app,[sheetHTML(s,p)],'#/patient/'+pid)}
+
+/* ================= reports ================= */
+async function viewReports(app,q){
+  const now=new Date();const from=q.get('from')||isoOf(new Date(now.getFullYear(),now.getMonth(),1)),to=q.get('to')||todayISO();
+  const pm=await patientsMap();const ss=(await DB.all('sessions')).filter(s=>s.date>=from&&s.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
+  const n=ss.length,pts=new Set(ss.map(s=>s.patientId)).size;
+  const comp={};ss.forEach(s=>(s.complications||[]).forEach(c=>{if(c!=='none')comp[c]=(comp[c]||0)+1}));
+  const avg=a=>{const v=a.filter(x=>x!=null);return v.length?fmt(v.reduce((x,y)=>x+y,0)/v.length):'-'};
+  app.innerHTML=`<div class="toolbar"><h1>รายงาน</h1>ตั้งแต่ <input type="date" class="btn" id="f" value="${from}"> ถึง <input type="date" class="btn" id="t" value="${to}"><span class="spacer"></span><button class="btn" id="csv">⬇️ Export CSV (เปิดใน Excel)</button></div>
+  <div class="card"><div class="kpi"><div><b>${n}</b><span>ครั้งที่ฟอก</span></div><div><b>${pts}</b><span>ผู้ป่วย</span></div>
+   <div><b>${avg(ss.map(s=>num(s.weightGain)))}</b><span>IDWG เฉลี่ย (kg)</span></div><div><b>${avg(ss.map(s=>num(s.totalUF)))}</b><span>UF เฉลี่ย (ml)</span></div>
+   <div><b>${Object.values(comp).reduce((a,b)=>a+b,0)}</b><span>ภาวะแทรกซ้อน (ครั้ง)</span></div></div>
+   ${Object.keys(comp).length?`<p class="note" style="margin-bottom:0">${Object.entries(comp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${(COMP.find(x=>x[0]===k)||[,k])[1]} ${v}`).join(' · ')}</p>`:''}</div>
+  <div class="card"><h2>รายครั้ง</h2>${n?`<div class="scroll"><table class="list"><thead><tr><th>วันที่</th><th>ผู้ป่วย</th><th>HN</th><th>HD No.</th><th>Pre</th><th>Post</th><th>Gain</th><th>UF</th><th>Hct/Hb</th><th></th></tr></thead><tbody>
+   ${ss.map(s=>{const p=pm[s.patientId]||{};return `<tr><td>${thDate(s.date).short}</td><td>${esc(p.name)}</td><td>${esc(p.hn)}</td><td>${esc(s.hdNo)}</td><td>${esc(s.preWeight)}</td><td>${esc(s.postWeight)}</td><td>${esc(s.weightGain)}</td><td>${esc(s.totalUF)}</td><td>${esc([s.hct,s.hb].filter(Boolean).join(' / '))}</td><td class="act"><a class="btn sm" href="#/session/${s.id}">เปิด</a></td></tr>`}).join('')}
+   </tbody></table></div>`:'<div class="empty">ไม่มีข้อมูลในช่วงนี้</div>'}</div>`;
+  const go=()=>location.hash=`#/reports?from=${$('#f').value}&to=${$('#t').value}`;$('#f').onchange=go;$('#t').onchange=go;
+  $('#csv').onclick=()=>exportCSV(ss,pm,`hd_${from}_${to}.csv`);
+}
+function exportCSV(ss,pm,name){
+  const cols=[['วันที่',s=>s.date],['ชื่อ',s=>pm[s.patientId]?.name],['HN',s=>pm[s.patientId]?.hn],['HD No.',s=>s.hdNo],['เครื่อง',s=>s.machineNo],['Dialyzer',s=>s.dialyzer],['Use No',s=>s.useNo],
+    ['Start',s=>s.timeStart],['Off',s=>s.timeOff],['Pre BW',s=>s.preWeight],['Post BW',s=>s.postWeight],['Dry wt',s=>s.dryWeight],['Gain',s=>s.weightGain],['Weight set',s=>s.weightSet],['Weight loss',s=>s.weightLoss],
+    ['Total UF',s=>s.totalUF],['BP แรก',s=>(s.vitals||[]).find(v=>v.bp)?.bp],['BP สุดท้าย',s=>[...(s.vitals||[])].reverse().find(v=>v.bp)?.bp],['Hct',s=>s.hct],['Hb',s=>s.hb],['EPO',s=>s.epo],
+    ['Complication',s=>(s.complications||[]).map(c=>(COMP.find(x=>x[0]===c)||[,c])[1]).join('; ')],['Nurse',s=>s.nurse]];
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  download(name,'\ufeff'+[cols.map(c=>q(c[0])).join(','),...ss.map(s=>cols.map(c=>q(c[1](s))).join(','))].join('\r\n'),'text/csv;charset=utf-8')}
+
+/* ================= settings & backup ================= */
+async function viewSettings(app){
+  const st=SETTINGS;const pc=(await DB.all('patients')).length,sc=(await DB.all('sessions')).length;
+  let persisted=false;try{persisted=await navigator.storage?.persisted?.()}catch{}
+  app.innerHTML=`<div class="toolbar"><h1>ตั้งค่า / สำรองข้อมูล</h1></div>
+  <div class="card" id="setf"><h2>ข้อมูลศูนย์ (แสดงบนใบพิมพ์)</h2><div class="row">
+    ${F('clinicName','ชื่อศูนย์/คลินิก',{w:'w5'})}${F('formCode','รหัสฟอร์ม (มุมล่างซ้าย)',{w:'w3'})}${F('nephrologist','Nephrologist ประจำศูนย์',{w:'w4'})}
+    ${F('printRows','จำนวนแถว vital signs บนใบพิมพ์',{type:'number',w:'w3'})}</div>
+   <h2 style="margin-top:16px">Prescription ตั้งต้นสำหรับผู้ป่วยใหม่</h2>${rxFields('rxDefaults')}</div>
+  <div class="card"><h2>สำรอง / ย้ายข้อมูล</h2>
+   <p class="note" style="margin-top:0">ข้อมูลทั้งหมด (${pc} ผู้ป่วย, ${sc} ใบฟอก) เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นอินเทอร์เน็ต — ถ้าล้างประวัติเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย จึงควรกด “สำรองข้อมูล” เก็บไฟล์ไว้ทุกสัปดาห์ (เก็บไฟล์ในที่ปลอดภัย เพราะมีข้อมูลผู้ป่วย)</p>
+   <p class="note">สำรองล่าสุด: <b>${st.lastBackup?new Date(st.lastBackup).toLocaleString('th-TH'):'ยังไม่เคย'}</b> · พื้นที่เก็บถาวร: <b>${persisted?'เปิดแล้ว ✓':'ยังไม่เปิด'}</b></p>
+   <div class="toolbar"><button class="btn pri" id="bk">⬇️ สำรองข้อมูล (ไฟล์ .json)</button><button class="btn" id="rs">⬆️ นำเข้าข้อมูลจากไฟล์สำรอง</button>
+    <button class="btn" id="csvAll">⬇️ Export ทุกใบเป็น CSV</button>${persisted?'':'<button class="btn" id="persist">ขอพื้นที่เก็บถาวร</button>'}</div></div>
+  <div class="card"><h2>อื่น ๆ</h2><div class="toolbar"><button class="btn" id="demo">สร้างข้อมูลตัวอย่าง (ผู้ป่วยสมมติ)</button><button class="btn bad" id="wipe">ลบข้อมูลทั้งหมดในเครื่องนี้</button></div></div>`;
+  const f=$('#setf');fill(f,st);bind(f,st,()=>queueSave(saveSettings));
+  $('#bk').onclick=backup;$('#rs').onclick=()=>$('#importFile').click();
+  $('#csvAll').onclick=async()=>exportCSV((await DB.all('sessions')).sort((a,b)=>a.date.localeCompare(b.date)),await patientsMap(),'hd_all.csv');
+  $('#persist')&&($('#persist').onclick=async()=>{const ok=await navigator.storage?.persist?.();toast(ok?'เปิดพื้นที่เก็บถาวรแล้ว':'เบราว์เซอร์ไม่อนุญาต');route()});
+  $('#demo').onclick=async()=>{await makeDemo();toast('สร้างข้อมูลตัวอย่างแล้ว');location.hash='#/'};
+  $('#wipe').onclick=async()=>{if(prompt('พิมพ์คำว่า ลบ เพื่อยืนยันการลบข้อมูลทั้งหมด')!=='ลบ')return;await DB.clear('patients');await DB.clear('sessions');toast('ลบแล้ว');route()};
+}
+async function backup(){
+  const data={app:'hemo-sheet',version:1,exported:new Date().toISOString(),settings:SETTINGS,patients:await DB.all('patients'),sessions:await DB.all('sessions')};
+  download(`hemo-backup-${todayISO()}.json`,JSON.stringify(data),'application/json');SETTINGS.lastBackup=Date.now();await saveSettings();toast('ดาวน์โหลดไฟล์สำรองแล้ว');route()}
+$('#importFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{const d=JSON.parse(await file.text());if(d.app!=='hemo-sheet')throw new Error('ไม่ใช่ไฟล์สำรองของ Hemo Sheet');
+    if(!confirm(`นำเข้า ${d.patients.length} ผู้ป่วย และ ${d.sessions.length} ใบฟอก?\n(รายการที่ id ซ้ำจะถูกแทนที่ด้วยข้อมูลในไฟล์)`))return;
+    for(const p of d.patients)await DB.put('patients',p);for(const s of d.sessions)await DB.put('sessions',s);
+    if(d.settings&&confirm('นำเข้าการตั้งค่าศูนย์ด้วยหรือไม่?')){SETTINGS=Object.assign(SETTINGS,d.settings);await saveSettings()}
+    toast('นำเข้าเรียบร้อย');route()}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}};
+
+async function makeDemo(){
+  const p={id:uid(),created:Date.now(),name:'นางสมศรี ตัวอย่าง',pid:'1234567890123',dob:'1963-01-10',hn:'00001',hdNoStart:'50',dx:'ESRD, DM, HT, DLP, ACD',allergy:'ปฏิเสธ',dryWeight:'47.5',
+    schedule:'จ-พ-ศ เช้า',accessSide:'Rt.',accessType:'DLC',rx:Object.assign(clone(SETTINGS.rxDefaults),{machineNo:'5',dialyzer:'FDX-15',K:'2',Ca:'2.5',Na:'138',HCO3:'32',heparin:'3000',loading:'1500',maintenance:'500',epo:'Hema-Plus 4000',medication:'Hydralazine (25) 1x3 pc',nephrologist:'พญ.ตัวอย่าง ใจดี'})};
+  await DB.put('patients',p);
+  let last=null;const base=new Date();base.setDate(base.getDate()-14);
+  for(let i=0;i<6;i++){const d=new Date(base);d.setDate(base.getDate()+i*2+(i>2?1:0));const s=newSession(p,last,isoOf(d));
+    const pre=47.2+Math.random()*1.4;Object.assign(s,{preWeight:fmt(pre),timeStart:'06:50',machineTest:true,testLeak:true,useNo:s.useNo||'2',lastTCV:'80',lastTCVpct:'86',weightSet:fmt(pre-47.5+0.3),postWeight:fmt(47.4+Math.random()*.3),
+      hct:'27',hb:'8.4',nurse:'พว.ตัวอย่าง',healthEd:['nutrition','fluid','medication','access'],complications:['none'],
+      vitals:[{time:'06:30',pr:'82',rr:'20',bp:'206/104',symptom:'Pre HD',sign:'พว.ก'},{time:'06:50',pr:'87',rr:'20',bp:'206/80',bfr:'200',ap:'-80',vp:'51',tmp:'10',ufr:'130',symptom:'Start HD',sign:'พว.ก'},
+        {time:'07:30',pr:'82',rr:'20',bp:'182/85',bfr:'200',ap:'-86',vp:'77',tmp:'10',ufr:'130',vol:'90',symptom:'',sign:'พว.ก'},{time:'08:30',pr:'80',rr:'20',bp:'170/80',bfr:'220',ap:'-90',vp:'80',tmp:'12',ufr:'130',vol:'300',sign:'พว.ก'}]});
+    ASSESS.forEach(([k])=>s.assess[k]='N');s.assess.pale='Y';
+    recompute(s,p);await DB.put('sessions',s);last=s}
+}
+
+/* ================= boot ================= */
+(async()=>{try{await DB.open();await loadSettings();try{navigator.storage?.persist?.()}catch{}route()}
+  catch(e){$('#app').innerHTML=`<div class="card">เปิดฐานข้อมูลไม่ได้: ${esc(e.message)} — ลองเปิดด้วย Chrome / Edge / Safari รุ่นใหม่ และไม่ใช่โหมดไม่ระบุตัวตน</div>`}})();
+</script>
+</body>
+</html>
