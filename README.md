@@ -1,2 +1,3 @@
-# ChinChin
-Online Chinese learning platform with interactive lessons, vocabulary, pronunciation, quizzes, games, and HSK practice.
+# ChinChin — เรียนภาษาจีน HSK 1–9
+
+เว็บเรียนภาษาจีนสำหรับคนไทย ตามหลักสูตร HSK 3.0: คำศัพท์ทุกระดับพร้อมประโยคตัวอย่าง พินอิน การเขียนตัวอักษร ไวยากรณ์ครบตามหลักสูตรทางการ และแบบทดสอบ

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เรียนภาษาจีน HSK 1–9</title>
+<meta name="claude:search" content="คอร์สเรียนภาษาจีนสำหรับคนไทย แบ่งเป็นบทเรียนตามระดับ HSK 3.0 ฉบับใหม่ ระดับ 1 ถึง 7–9 ทุกคำมีคำแปลไทย เทคนิคช่วยจำ และประโยคตัวอย่างพร้อมพินอินและคำแปล ผู้เรียนเรียนคำใหม่ ฝึกตอบจนถูกทุกข้อ ทบทวนแบบเว้นระยะ ฝึกพินอินและเขียนอักษรตามลำดับขีด หน้าตาเป็นแถบสีแดงชาดกับตัวอักษรจีนบนตารางคัดลายมือ มีบทไวยากรณ์พร้อมแบบทดสอบ ภารกิจรายวัน ดาว XP เลเวล และเหรียญรางวัล หน้าตาน่ารักโทนชมพูพาสเทล มีมาสคอตแพนด้าและเด็กผู้หญิงชุดจีน คล้ายแอปเรียนภาษาแบบเกม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Mitr:wght@400;500&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f9,#1c1422);--card:light-dark(#ffffff,#281d31);--side:light-dark(#ffe9f1,#22182a);
+--ink:light-dark(#3a2a3f,#f6edf4);--mute:light-dark(#7b6880,#bfaec4);
+--pink:#ff5c8a;--red:light-dark(#ec4a7a,#e9487a);--redink:light-dark(#d02c63,#ff8fb2);
+--lav:light-dark(#b9a8f5,#8f7ed6);--lavbg:light-dark(#efeafe,#2f2645);--mint:light-dark(#a8dfc2,#5fae88);--mintbg:light-dark(#e6f7ee,#1f3329);
+--cream:#ffd990;--creambg:light-dark(#fff4d9,#3a2f1c);--pinkbg:light-dark(#ffe6ee,#3a2030);--gold:#ffc94a;
+--line:light-dark(#f3dbe5,#3d2f45);--panel:light-dark(#fff0f5,#2f2338);--hover:light-dark(#ffdce8,#33253c);
+--ok:light-dark(#1f8a5c,#6fdca5);--bad:light-dark(#d23b4d,#ff8f99);
+--sh:0 10px 28px -14px light-dark(rgba(214,60,110,.35),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em;max-width:70ch}
+.hz{font-family:"Noto Serif SC","Songti SC",serif}
+img{max-width:100%}
+.band{padding-block:clamp(16px,2.4vw,28px);padding-inline:clamp(16px,3vw,36px)}
+.wrap{max-width:1180px;margin-inline:auto}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;transition:transform .12s,border-color .12s}
+button:hover:not(:disabled){border-color:var(--pink)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 6px 0 -1px light-dark(#c42e5e,#a52c55)}
+button.on{background:var(--lav);color:#241a3a;border-color:var(--lav)}
+input,select{min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}.small{font-size:14px}
+section[hidden],[hidden]{display:none!important}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.box,.soon{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh)}
+
+/* shell */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%;background:linear-gradient(90deg,var(--side) 236px,transparent 236px)}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;padding:0 4px}
+.logo svg{width:54px;height:54px;flex:none}
+.logo b{font-family:Mitr,sans-serif;font-weight:500;font-size:19px;line-height:1.1;display:block}
+.logo span{font-size:12px;color:var(--mute)}
+nav{display:flex;flex-direction:column;gap:3px}
+nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:16px;color:var(--ink);text-decoration:none;font-weight:500;position:relative}
+nav a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:var(--hover)}
+nav a[aria-current]{background:var(--red);color:#fff;box-shadow:0 8px 16px -8px var(--red)}
+nav a .n{background:var(--gold);color:#4a3000;border-radius:10px;padding:0 7px;font-size:12px;font-weight:600;margin-left:auto}
+.cheer{margin-top:auto;text-align:center}
+.bub{position:relative;display:inline-block;background:var(--card);border-radius:18px;padding:8px 14px;font-size:14px;box-shadow:var(--sh);margin-bottom:8px;max-width:190px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:var(--card);border-bottom:0;margin-left:-8px}
+.cheer svg{width:110px;height:110px;display:block;margin:auto}
+.top{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px clamp(16px,3vw,36px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.top .hi{margin-right:auto;font-family:Mitr,sans-serif;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-weight:600;font-size:15px;white-space:nowrap;border:0}
+.pill svg{width:20px;height:20px}
+.top .spd{min-height:40px;padding:4px 14px;background:var(--lavbg);border-color:transparent;font-size:15px;white-space:nowrap}
+@media(max-width:900px){
+ .app{display:block;background:none}
+ .tile{flex-direction:column;align-items:flex-start;gap:8px}
+ .side{position:sticky;top:0;z-index:6;height:auto;flex-direction:row;align-items:center;padding:6px 10px;gap:6px;overflow-x:auto;box-shadow:0 4px 14px -10px rgba(0,0,0,.4)}
+ .logo svg{width:40px;height:40px}.logo div,.cheer{display:none}
+ nav{flex-direction:row;gap:2px}
+ nav a{flex-direction:column;gap:1px;padding:6px 9px;font-size:12px;white-space:nowrap;border-radius:12px}
+ nav a svg{width:20px;height:20px}
+ nav a .n{position:absolute;top:0;right:0;margin:0}
+ .top{position:static}
+}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:12px;align-items:center;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,light-dark(#ffe1ec,#3b2140),light-dark(#fff3dc,#2c2140));padding:clamp(22px,3.4vw,44px) clamp(20px,3vw,40px) 0}
+.hero .txt{padding-bottom:clamp(22px,3vw,40px);position:relative;z-index:1}
+.hero h1{color:light-dark(#c8215a,#ffb0c9)}
+.hero h1 span{display:block;color:var(--ink);font-size:.62em;margin-top:8px}
+.hero p{font-size:17px}
+.scene{position:relative;aspect-ratio:520/400;width:100%;align-self:end}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:absolute;left:36.5%;top:15%;width:34.6%;aspect-ratio:1;background:#fff;border-radius:18px;box-shadow:0 14px 0 -6px rgba(176,60,110,.18),0 0 0 6px #ffd0df}
+svg.grid{position:absolute;inset:0;width:100%;height:100%}
+#heroW{position:absolute;inset:0}
+.stage .cap{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:#c8215a;font-size:14px;font-weight:600}
+
+/* home cards */
+.tiles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:22px;padding:16px;min-height:84px;box-shadow:var(--sh)}
+.tile .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--card)}
+.tile .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:18px;line-height:1.2}
+.tile span{font-size:13px;color:var(--mute)}
+.t1{background:var(--pinkbg)}.t1 .ic{color:var(--red)}
+.t2{background:var(--lavbg)}.t2 .ic{color:light-dark(#6a52d0,#c7b9ff)}
+.t3{background:var(--mintbg)}.t3 .ic{color:var(--ok)}
+.t4{background:var(--creambg)}.t4 .ic{color:light-dark(#b07a00,#ffd36e)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card2{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.card2 h3{display:flex;align-items:center;gap:8px}
+.card2 h3 svg{width:22px;height:22px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring{width:128px;height:128px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.ring b{font-family:Mitr,sans-serif;font-size:28px;font-weight:500}
+.ring span{font-size:12px;color:var(--mute)}
+.nl{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.nl button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;padding:6px 12px;min-height:44px;border:0;background:var(--panel)}
+.nl .d{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--mint);color:#134d33;font-size:14px;font-weight:700}
+.nl .cur{background:var(--pinkbg);outline:2px solid var(--pink)}
+.nl .cur .d{background:var(--red);color:#fff}
+.nl .lk .d{background:var(--line);color:var(--mute)}
+.nl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.ms li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ms .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;grid-row:span 2}
+.ms .ck svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3}
+.ms li:not(.ok) .ck svg{visibility:hidden}
+.ms li.ok .ck{background:var(--ok);border-color:var(--ok)}
+.ms .bar{grid-column:2;margin:0}
+.ms .rw{grid-row:span 2;font-size:13px;font-weight:600;color:light-dark(#a86c00,#ffd36e);display:flex;align-items:center;gap:3px}
+.ms .rw svg{width:16px;height:16px}
+
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+.lv{border:0;border-radius:22px;padding:16px;background:var(--card);text-align:left;display:block;width:100%;box-shadow:var(--sh);position:relative;overflow:hidden}
+.lv::before{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--c,var(--pinkbg))}
+.lv strong{font-family:Mitr,sans-serif;font-weight:500;font-size:24px;display:block;position:relative}
+.lv.on{outline:3px solid var(--pink)}
+.lv .st{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:light-dark(#a86c00,#ffd36e)}
+.lv .st svg{width:15px;height:15px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--pink),#ff9ab6)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.steps div{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+.steps b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:19px;margin:6px 0 4px}
+.steps .hz{font-size:30px;line-height:1;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--pinkbg);color:var(--redink)}
+.steps div:nth-child(2) .hz{background:var(--lavbg);color:light-dark(#6a52d0,#c7b9ff)}
+.steps div:nth-child(3) .hz{background:var(--mintbg);color:var(--ok)}
+.steps div:nth-child(4) .hz{background:var(--creambg);color:light-dark(#a86c00,#ffd36e)}
+.stars{display:inline-flex;gap:1px;vertical-align:-3px}
+.stars svg{width:17px;height:17px}
+
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.ls{border:0;border-radius:22px;padding:16px;background:var(--card);text-align:left;display:grid;gap:4px;width:100%;box-shadow:var(--sh)}
+.ls .k{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ls .t{font-family:Mitr,sans-serif;font-weight:400;font-size:18px;line-height:1.25}
+.ls .w{font-size:20px;color:var(--redink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls.done{background:var(--mintbg)}
+.ls.next{outline:3px solid var(--pink);background:var(--pinkbg)}
+
+/* lesson player */
+.player{max-width:820px;margin-inline:auto}
+.gp{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.gp .top{position:static;display:block;padding:20px 22px;background:var(--lavbg);backdrop-filter:none}
+.gp .f{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:14px;background:var(--card);border:2px dashed var(--pink);font-size:19px;font-weight:600;color:var(--redink)}
+.gp ul{margin:0;padding:14px 22px 14px 42px;background:var(--creambg)}
+.gp li{margin:4px 0}
+.gp .ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:16px 22px;border-top:2px solid var(--line)}
+.gp .ex+.ex{border-top-style:dashed}
+.gp .ex button{grid-row:1/span 3;grid-column:2;min-width:56px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;padding:10px;border-radius:18px}
+.tiles.ans{border:2px dashed var(--lav);margin-top:8px;background:var(--lavbg)}
+.tiles button{font-size:22px;min-height:48px;padding:6px 16px;border-radius:14px;box-shadow:0 4px 0 -1px var(--line)}
+.phead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.prog i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s}
+.wc{background:var(--card);border-radius:26px;overflow:hidden;box-shadow:var(--sh)}
+.wc .top{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:22px;background:var(--pinkbg);backdrop-filter:none;justify-content:initial}
+.wc .big{font-size:clamp(60px,13vw,104px);line-height:1;cursor:pointer}
+.wc .py{font-size:28px;color:var(--redink);font-weight:600}
+.wc .th{font-size:22px;font-family:Mitr,sans-serif}
+.wc .tip{padding:14px 22px;background:var(--creambg)}
+.wc .tip b{color:light-dark(#8a5a00,#ffd36e)}
+.wc .ex{padding:18px 22px}
+.ex .zh{font-size:24px;line-height:1.5}
+.ex .zh mark{background:none;color:var(--redink);font-weight:700}
+.ex .ep{color:var(--redink);font-size:15px}
+.ex .et{font-size:17px;margin-top:2px}
+.wc .tools{padding:0 22px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.mini{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 18px}
+.mini .pad{width:140px;height:140px;position:relative;background:#fff;border:2px solid var(--pink);border-radius:14px}
+.mini .pad>div{position:absolute;inset:0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qbig{font-size:clamp(52px,11vw,92px);text-align:center;margin:6px 0;line-height:1.15}
+.qtext{font-size:22px;text-align:center;font-family:Mitr,sans-serif}
+.qsent{font-size:24px;text-align:center}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:16px}
+.choice button{min-height:58px;font-size:18px;border-radius:18px;box-shadow:0 5px 0 -1px var(--line)}
+.choice .hz{font-size:28px}
+.good{background:var(--mintbg)!important;border-color:var(--ok)!important}
+.wrong{background:light-dark(#ffe3e7,#3f2026)!important;border-color:var(--bad)!important}
+.fb{margin-top:14px;padding:14px 14px 14px 84px;border-radius:20px;background:var(--panel);min-height:84px;position:relative}
+.fb>.fbp{position:absolute;left:12px;top:12px;width:60px;height:62px}
+.score{font-family:Mitr,sans-serif;font-size:60px;color:var(--redink);line-height:1}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:14px}
+.wl div{background:var(--card);border-radius:16px;padding:10px 12px}
+.wl .hz{font-size:22px}
+.endpd{width:120px;height:120px;margin:0 auto 6px;display:block}
+
+/* review */
+.card{background:var(--card);border-radius:28px;min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;box-shadow:var(--sh);border:3px solid var(--pinkbg)}
+.card .hz.big{font-size:clamp(64px,14vw,110px);line-height:1.1}
+.card .py{font-size:26px;color:var(--redink);font-weight:600}
+
+/* pinyin */
+.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.tone{border:0;border-radius:22px;padding:14px;text-align:left;background:var(--card);box-shadow:var(--sh)}
+.tone svg{width:100%;height:80px;display:block}
+.tone .py{font-size:30px;font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cell{padding:10px 6px;border-radius:16px;border:0;background:var(--card);text-align:center;line-height:1.3;box-shadow:var(--sh)}
+.cell b{display:block;font-size:22px}
+.cell span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.out{font-size:30px;font-weight:600;min-height:48px;color:var(--redink);overflow-wrap:anywhere}
+ul.rules{padding-left:1.2em;margin:0}ul.rules li{margin-bottom:8px}
+.status{min-height:1.6em;font-weight:600}
+
+/* writing */
+.wgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.pad{position:relative;aspect-ratio:1;width:100%;background:#fff;border:3px solid var(--pink);border-radius:20px}
+#writer{position:absolute;inset:0}
+.charlist{display:flex;flex-wrap:wrap;gap:6px;max-height:340px;overflow:auto;padding:4px}
+.charlist button{min-width:48px;font-size:24px;padding:4px 8px;border-radius:14px;font-family:"Noto Serif SC",serif}
+.strokes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.strokes div{padding:10px;border-radius:16px;background:var(--card)}
+.strokes b{font-size:28px;color:var(--redink);margin-right:6px}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.orders button{text-align:left;display:flex;gap:12px;align-items:center;border-radius:18px}
+.orders .hz{font-size:30px;color:var(--redink)}
+.info .hz{font-size:64px;line-height:1}
+
+/* vocab */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tbl{background:var(--card);border-radius:24px;padding:6px 16px;box-shadow:var(--sh);margin-top:12px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.w{font-size:24px;white-space:nowrap}
+td.p{color:var(--redink);font-weight:600;white-space:nowrap}
+td .e{font-size:14px;color:var(--mute)}
+td .ic{min-height:40px;min-width:44px;padding:4px 10px}
+.pager{justify-content:center;margin-top:16px}
+
+/* rewards */
+.lvcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(135deg,var(--lavbg),var(--pinkbg));border-radius:28px;padding:22px;box-shadow:var(--sh)}
+.lvcard svg.pdb{width:140px;height:140px}
+.lvcard .bar{height:16px;border-radius:8px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.nums div{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--sh)}
+.nums b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:34px;line-height:1.1;color:var(--redink)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.badge{background:var(--card);border-radius:22px;padding:16px 12px;text-align:center;box-shadow:var(--sh)}
+.badge .m{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:radial-gradient(circle at 35% 30%,var(--c2,#ff9ab6),var(--c1,#ff5c8a));box-shadow:0 0 0 5px var(--cream),0 8px 14px -6px rgba(0,0,0,.35)}
+.badge b{display:block;font-family:Mitr,sans-serif;font-weight:500}
+.badge span{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+.badge.off .m{background:var(--line);box-shadow:0 0 0 5px var(--panel);color:var(--mute)}
+.badge.off b{color:var(--mute)}
+
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.scene{max-width:560px;justify-self:center}}
+@media(max-width:780px){.two,.wgrid,.duo{grid-template-columns:minmax(0,1fr)}.wc .top{grid-template-columns:minmax(0,1fr);text-align:center}.lvcard{grid-template-columns:minmax(0,1fr);text-align:center}.lvcard svg.pdb{margin:auto}}
+@media(max-width:600px){table{font-size:14px}td.w{font-size:20px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td.m{grid-column:1/-1}.stack td.a{grid-row:1;grid-column:3}.prow{grid-template-columns:minmax(0,1fr);justify-items:center}.prow .nl{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="panda" viewBox="0 0 120 124">
+<ellipse cx="60" cy="118" rx="38" ry="5" fill="#000" opacity=".12"/>
+<ellipse cx="60" cy="94" rx="33" ry="25" fill="#fff" stroke="#2c2433" stroke-width="3"/>
+<path d="M33 102a33 25 0 0 0 54 0a30 18 0 0 1-54 0z" fill="#efe6f5"/>
+<ellipse cx="40" cy="113" rx="12" ry="7.5" fill="#2c2433"/><ellipse cx="80" cy="113" rx="12" ry="7.5" fill="#2c2433"/>
+<ellipse cx="30" cy="90" rx="9" ry="15" transform="rotate(30 30 90)" fill="#2c2433"/><ellipse cx="90" cy="90" rx="9" ry="15" transform="rotate(-30 90 90)" fill="#2c2433"/>
+<circle cx="26" cy="24" r="14" fill="#2c2433"/><circle cx="94" cy="24" r="14" fill="#2c2433"/>
+<circle cx="26" cy="24" r="6" fill="#ff9ab6"/><circle cx="94" cy="24" r="6" fill="#ff9ab6"/>
+<ellipse cx="60" cy="52" rx="41" ry="35" fill="#fff" stroke="#2c2433" stroke-width="3"/>
+<path d="M22 60a41 35 0 0 0 76 0a40 26 0 0 1-76 0z" fill="#efe6f5"/>
+<ellipse cx="42" cy="55" rx="11" ry="14" transform="rotate(25 42 55)" fill="#2c2433"/><ellipse cx="78" cy="55" rx="11" ry="14" transform="rotate(-25 78 55)" fill="#2c2433"/>
+<circle cx="43" cy="53" r="6" fill="#fff"/><circle cx="77" cy="53" r="6" fill="#fff"/>
+<circle cx="44" cy="54" r="3.6" fill="#2c2433"/><circle cx="76" cy="54" r="3.6" fill="#2c2433"/>
+<circle cx="45.4" cy="52.4" r="1.4" fill="#fff"/><circle cx="77.4" cy="52.4" r="1.4" fill="#fff"/>
+<ellipse cx="60" cy="65" rx="5.5" ry="3.8" fill="#2c2433"/>
+<path d="M53 70q3.5 4 7 0q3.5 4 7 0" fill="none" stroke="#2c2433" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="28" cy="68" rx="6.5" ry="3.8" fill="#ff8fb0" opacity=".75"/><ellipse cx="92" cy="68" rx="6.5" ry="3.8" fill="#ff8fb0" opacity=".75"/>
+<path d="M36 25q24-20 48 0l-3 7q-21-10-42 0z" fill="#e8455f" stroke="#2c2433" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M42 23q18-10 36 0" fill="none" stroke="#ffc94a" stroke-width="2"/>
+<circle cx="60" cy="11" r="4.5" fill="#ffc94a" stroke="#2c2433" stroke-width="2"/>
+</symbol>
+<symbol id="girl" viewBox="0 0 200 300">
+<path d="M42 112C30 40 170 40 158 112L174 236C150 258 50 258 26 236Z" fill="#5a3628"/>
+<path d="M58 206Q100 186 142 206L166 300H34Z" fill="#ffc6d6"/>
+<path d="M58 206Q100 186 142 206L150 236Q100 222 50 236Z" fill="#ffd8e3"/>
+<path d="M34 300L58 206Q40 230 26 266ZM166 300L142 206Q160 230 174 266Z" fill="#c9b8f7"/>
+<path d="M84 200L100 236L116 200" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M84 200L100 236L116 200" fill="none" stroke="#ff5c8a" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="54" y="244" width="92" height="14" rx="5" fill="#ff5c8a"/>
+<rect x="90" y="166" width="20" height="26" fill="#f6cdb9"/>
+<ellipse cx="100" cy="120" rx="52" ry="50" fill="#ffe6d8"/>
+<path d="M60 150a52 50 0 0 0 80 0a50 34 0 0 1-80 0z" fill="#ffd6c4"/>
+<circle cx="50" cy="62" r="22" fill="#5a3628"/><circle cx="150" cy="62" r="22" fill="#5a3628"/>
+<path d="M46 116C46 58 154 58 154 116C144 96 128 86 116 98C108 84 92 84 84 98C72 86 56 96 46 116Z" fill="#6b4434"/>
+<path d="M70 74q30-16 60 0" fill="none" stroke="#8a5d48" stroke-width="4" stroke-linecap="round"/>
+<g fill="#ff8fb0"><circle cx="36" cy="50" r="7"/><circle cx="46" cy="42" r="7"/><circle cx="48" cy="56" r="7"/><circle cx="160" cy="44" r="7"/><circle cx="168" cy="54" r="7"/><circle cx="156" cy="56" r="7"/></g>
+<circle cx="43" cy="50" r="4" fill="#ffd990"/><circle cx="161" cy="51" r="4" fill="#ffd990"/>
+<ellipse cx="78" cy="126" rx="11" ry="14" fill="#3b2219"/>
+<circle cx="82" cy="121" r="4.5" fill="#fff"/><circle cx="75" cy="131" r="2" fill="#fff"/>
+<path d="M112 126q10-11 21 0" fill="none" stroke="#3b2219" stroke-width="4" stroke-linecap="round"/>
+<path d="M66 108l12-4M134 108l-12-4" stroke="#6b4434" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="66" cy="145" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/><ellipse cx="134" cy="145" rx="10" ry="6" fill="#ff8fb0" opacity=".6"/>
+<path d="M90 146q10 12 20 0z" fill="#e84f6e"/>
+<g transform="rotate(-10 86 262)"><rect x="48" y="232" width="76" height="56" rx="6" fill="#e8455f"/><rect x="48" y="232" width="10" height="56" fill="#c8304a"/><text x="91" y="268" text-anchor="middle" font-size="22" fill="#ffd990" font-family="Noto Serif SC,serif" font-weight="700">中文</text></g>
+<ellipse cx="56" cy="262" rx="11" ry="9" fill="#ffe6d8"/><ellipse cx="130" cy="252" rx="11" ry="9" fill="#ffe6d8"/>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#ffc94a" stroke="#e7a400" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+<symbol id="star0" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".35"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff7a45"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.6-3 .2 1 .8 1.5 1.4 1.5 0-1.5-.3-2.5 0-3.5z" fill="#ffc94a"/></symbol>
+<symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#b9a8f5" stroke="#7d66d9" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 18 3-18" fill="none" stroke="#7d66d9" stroke-width="1"/></symbol>
+</defs>
+</svg>
+
+<div class="app">
+<aside class="side">
+<a class="logo" href="#home" aria-label="หน้าหลัก"><svg aria-hidden="true"><use href="#panda"/></svg><div><b>เรียนจีนสนุก</b><span>学中文 · HSK 1–9</span></div></a>
+<nav>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าหลัก</a>
+<a href="#lessons"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M9 8h7M9 12h5"/></svg>คำศัพท์</a>
+<a href="#grammar"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>ไวยากรณ์</a>
+<a href="#review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></svg>ทบทวน<span class="n" id="dueN" hidden></span></a>
+<a href="#pinyin"><svg viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M3 15h3v6H4a1 1 0 0 1-1-1zM21 15h-3v6h2a1 1 0 0 0 1-1z"/></svg>พินอิน</a>
+<a href="#writing"><svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1.5-1 2.5-2 3 4 1 8 0 9-3"/></svg>ฝึกเขียน</a>
+<a href="#vocab"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>คลังคำ</a>
+<a href="#rewards"><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9C10 5 6 4 6 7s6 2 6 2zm0 0c2-4 6-5 6-2s-6 2-6 2z"/></svg>รางวัล</a>
+</nav>
+<div class="cheer"><div class="bub" id="cheer">สู้ๆ นะ 加油！</div><svg aria-hidden="true"><use href="#panda"/></svg></div>
+</aside>
+<main>
+<div class="top">
+<span class="hi" id="hi">你好！ วันนี้เรียนอะไรดี</span>
+<span class="pill" title="วันที่เรียนต่อเนื่อง"><svg aria-hidden="true"><use href="#flame"/></svg><span id="pStreak">0 วัน</span></span>
+<span class="pill" title="ดาวที่ได้จากบทเรียน"><svg aria-hidden="true"><use href="#star"/></svg><span id="pStars">0</span></span>
+<span class="pill" title="แต้มประสบการณ์"><svg aria-hidden="true"><use href="#gem"/></svg><span id="pXp">Lv 1</span></span>
+<button class="spd" id="spd" title="ปรับความเร็วเสียงอ่าน">เสียง: ช้า</button>
+</div>
+
+<!-- HOME -->
+<section id="v-home">
+<div class="band" style="padding-top:4px"><div class="wrap">
+<div class="hero">
+<div class="txt">
+<h1>เรียนภาษาจีนให้สนุก ได้ทุกวัน<span>HSK 1–9 (ฉบับใหม่ 3.0) ทีละบท พร้อมน้องแพนด้าและเสี่ยวหลิน</span></h1>
+<p>ทุกคำมีคำแปลไทย ตัวช่วยจำ และประโยคตัวอย่าง ทำภารกิจรายวัน เก็บดาว สะสมเหรียญรางวัล แล้วเลเวลอัปไปด้วยกัน</p>
+<div class="row"><button class="pri" id="goNext">เริ่มเรียนกันเลย</button><button onclick="location.hash='grammar'">เรียนไวยากรณ์</button></div>
+<p class="small mute" id="heroStat" style="margin-top:14px"></p>
+</div>
+<div class="scene" aria-label="เสี่ยวหลินกับน้องแพนด้า และตัวอักษร 学 กำลังเขียนตามลำดับขีด">
+<svg viewBox="0 0 520 400" aria-hidden="true">
+<defs><linearGradient id="roof" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4b7c9"/><stop offset="1" stop-color="#e98aa8"/></linearGradient></defs>
+<path d="M0 300Q120 230 250 280T520 250V400H0Z" fill="#f7d3e1" opacity=".7"/>
+<g opacity=".55"><rect x="410" y="150" width="70" height="120" fill="#f2c6d6"/><path d="M386 156h118l-14-22h-90z" fill="url(#roof)"/><path d="M398 112h94l-12-18h-70z" fill="url(#roof)"/><rect x="424" y="112" width="42" height="22" fill="#f2c6d6"/><rect x="434" y="200" width="22" height="70" fill="#e98aa8"/></g>
+<path d="M-10 50Q60 40 110 70T190 66" fill="none" stroke="#8a5d48" stroke-width="7" stroke-linecap="round"/>
+<path d="M60 52q20-26 40-32" fill="none" stroke="#8a5d48" stroke-width="4" stroke-linecap="round"/>
+<g fill="#ff9ab6"><circle cx="30" cy="44" r="10"/><circle cx="72" cy="58" r="11"/><circle cx="100" cy="22" r="9"/><circle cx="128" cy="72" r="10"/><circle cx="168" cy="62" r="9"/><circle cx="10" cy="60" r="8"/></g>
+<g fill="#ffd0df"><circle cx="48" cy="40" r="7"/><circle cx="88" cy="40" r="8"/><circle cx="148" cy="80" r="7"/></g>
+<g fill="#ffc94a"><circle cx="30" cy="44" r="3"/><circle cx="72" cy="58" r="3"/><circle cx="128" cy="72" r="3"/></g>
+<g fill="#ffb3c8"><ellipse cx="210" cy="40" rx="5" ry="3" transform="rotate(30 210 40)"/><ellipse cx="380" cy="60" rx="5" ry="3" transform="rotate(-20 380 60)"/><ellipse cx="300" cy="30" rx="4" ry="2.5"/><ellipse cx="490" cy="110" rx="5" ry="3" transform="rotate(40 490 110)"/><ellipse cx="170" cy="300" rx="5" ry="3"/></g>
+<ellipse cx="260" cy="392" rx="250" ry="18" fill="#000" opacity=".06"/>
+<use href="#girl" x="-6" y="120" width="190" height="285"/>
+<use href="#panda" x="370" y="232" width="150" height="155"/>
+<g transform="rotate(12 470 196)"><rect x="466" y="150" width="5" height="100" fill="#8a5d48"/><rect x="420" y="150" width="70" height="44" rx="8" fill="#fff" stroke="#e8455f" stroke-width="3"/><text x="455" y="181" text-anchor="middle" font-size="22" font-weight="700" fill="#e8455f" font-family="Noto Serif SC,serif">加油!</text></g>
+</svg>
+<div class="stage">
+<svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffb3c8" stroke-width=".5" stroke-dasharray="2 1.5"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>
+<div id="heroW"></div>
+<div class="cap"><span class="hz">学</span> xué · เรียน</div>
+</div>
+</div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="tiles4">
+<button class="tile t1" id="tNext"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span><b>เรียนบทต่อไป</b><span id="tNextS">คำศัพท์ใหม่ บทละ 20 คำ</span></span></button>
+<button class="tile t2" onclick="location.hash='grammar'"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><b>ไวยากรณ์</b><span>เติมคำ เรียงประโยค เลือกคำแปล</span></span></button>
+<button class="tile t3" onclick="location.hash='review'"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></svg></span><span><b>ทบทวนการ์ด</b><span id="tRv">ทบทวนก่อนลืม</span></span></button>
+<button class="tile t4" onclick="location.hash='writing'"><span class="ic"><svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1.5-1 2.5-2 3 4 1 8 0 9-3"/></svg></span><span><b>ฝึกเขียนอักษร</b><span>ลากนิ้วเขียนตามลำดับขีด</span></span></button>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap duo">
+<div class="card2">
+<h3><svg aria-hidden="true"><use href="#star"/></svg>ความคืบหน้าของคุณ</h3>
+<div class="prow">
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--pink)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div><b id="ringPct">0%</b><span id="ringLbl">HSK 1</span></div></div>
+<ul class="nl" id="nextList"></ul>
+</div>
+</div>
+<div class="card2">
+<h3><svg aria-hidden="true"><use href="#flame"/></svg>ภารกิจวันนี้</h3>
+<ul class="ms" id="missions"></ul>
+<p class="small mute" id="msNote" style="margin:12px 0 0"></p>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>เลือกระดับ HSK</h2>
+<p class="mute">HSK 3.0 (ฉบับใหม่) มีระดับ 1–6 และ 7–9 รวมเกือบ 11,000 คำ เรียงบทจากคำที่ใช้บ่อยไปหาคำที่ใช้น้อย เก็บดาวได้บทละ 3 ดวง</p>
+<div class="levels" id="homeLv"></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>เรียนแบบนี้จำได้เร็วที่สุด</h2>
+<div class="steps">
+<div><span class="hz">看</span><b>ดูคำใหม่</b>ฟังเสียง อ่านตัวช่วยจำที่แยกส่วนประกอบของตัวอักษร แล้วดูคำในประโยคจริง</div>
+<div><span class="hz">练</span><b>ฝึกจนถูกหมด</b>ข้อไหนตอบผิดจะวนกลับมาถามใหม่ ทั้งแปลความหมาย ฟังเสียง และเติมคำในประโยค</div>
+<div><span class="hz">复</span><b>ทบทวนเว้นระยะ</b>คำที่จำได้จะเว้นนานขึ้น 1, 3, 7, 14, 30 วัน คำที่ลืมจะกลับมาเร็วขึ้น</div>
+<div><span class="hz">写</span><b>เขียนด้วยมือ</b>ดูลำดับขีดของทุกตัวอักษร แล้วลากนิ้วเขียนตามบนตาราง</div>
+</div>
+</div></div>
+</section>
+
+<!-- LESSONS -->
+<section id="v-lessons" hidden>
+<div class="band" id="lsList"><div class="wrap">
+<h2>บทเรียน</h2>
+<div class="levels" id="lsLv"></div>
+<h3 style="margin-top:28px" id="lsHead"></h3>
+<div class="lessons" id="lsGrid"></div>
+</div></div>
+<div class="band" id="lsPlay" hidden><div class="player" id="player"></div></div>
+</section>
+
+<!-- REVIEW -->
+<section id="v-review" hidden>
+<div class="band"><div class="wrap" style="max-width:760px">
+<h2>ทบทวนคำศัพท์</h2>
+<p class="mute" id="rvInfo"></p>
+<div id="rvBox"></div>
+</div></div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="v-grammar" hidden>
+<div class="band" id="gList"><div class="wrap">
+<h2>ไวยากรณ์ทีละบท</h2>
+<p class="mute">แต่ละบทมีโครงสร้างประโยค คำอธิบายภาษาไทย และประโยคตัวอย่างพร้อมเสียง จากนั้นทำแบบทดสอบ 3 แบบ คือ เติมคำ เรียงประโยค และเลือกคำแปล · ไวยากรณ์จัดตามหลักสูตรทางการ HSK 3.0 (GF0025-2021) ครบทั้ง 573 จุด ตั้งแต่ระดับ 1 ถึง 7–9</p>
+<div class="levels" id="gLv"></div>
+<h3 style="margin-top:28px" id="gHead"></h3>
+<div class="lessons" id="gGrid"></div>
+</div></div>
+<div class="band" id="gPlay" hidden><div class="player" id="gPlayer"></div></div>
+</section>
+
+<!-- PINYIN -->
+<section id="v-pinyin" hidden>
+<div class="band"><div class="wrap">
+<h2>เสียงวรรณยุกต์ 4 เสียง + เสียงเบา</h2>
+<p class="mute">กดการ์ดเพื่อฟังเสียง ภาษาจีนกลางใช้ระดับเสียง 1–5 (ต่ำ–สูง) เส้นในกราฟแสดงทิศทางเสียง</p>
+<div class="tones" id="tones"></div>
+</div></div>
+
+<div class="band" style="background:var(--panel)"><div class="wrap">
+<h2>พยัญชนะต้น (声母) 23 ตัว</h2>
+<p class="mute">กดเพื่อฟังพยางค์ตัวอย่าง คำอ่านภาษาไทยเป็นเสียงใกล้เคียงเท่านั้น</p>
+<div class="cells" id="initials"></div>
+<h2 style="margin-top:32px">สระ (韵母) 36 แบบ</h2>
+<div class="cells" id="finals"></div>
+</div></div>
+
+<div class="band"><div class="wrap two">
+<div>
+<h2>กฎการเขียนพินอิน</h2>
+<ul class="rules">
+<li><b>วางวรรณยุกต์บนสระ a หรือ e ก่อน</b> เช่น hǎo, méi</li>
+<li><b>ถ้าเป็น ou ให้วางบน o</b> เช่น gǒu</li>
+<li><b>นอกนั้นวางบนสระตัวหลัง</b> เช่น liù, duì</li>
+<li><b>ü หลัง j q x y เขียนเป็น u</b> เช่น jù, qù, xué, yú</li>
+<li><b>ไม่มีพยัญชนะต้น</b> i→yi, u→wu, ü→yu, ia→ya, ua→wa</li>
+<li><b>iu ui un</b> เป็นรูปย่อของ iou uei uen</li>
+</ul>
+<h2 style="margin-top:28px">กฎเปลี่ยนเสียง</h2>
+<ul class="rules">
+<li><b>3 + 3 → 2 + 3</b> 你好 nǐ hǎo อ่านเป็น ní hǎo</li>
+<li><b>不 bù หน้าเสียง 4 → bú</b> 不是 bú shì</li>
+<li><b>一 yī หน้าเสียง 4 → yí</b> 一个 yí gè</li>
+<li><b>一 yī หน้าเสียง 1, 2, 3 → yì</b> 一天 yì tiān</li>
+</ul>
+</div>
+<div>
+<div class="box">
+<h3>แปลงพินอินตัวเลขเป็นเครื่องหมาย</h3>
+<p class="small mute">พิมพ์ตัวเลข 1–4 หลังพยางค์ ใช้ v แทน ü</p>
+<input id="pyIn" value="ni3 hao3, wo3 xue2 zhong1 wen2" style="width:100%" aria-label="พินอินแบบตัวเลข">
+<div class="out" id="pyOut"></div>
+</div>
+<div class="box" style="margin-top:16px">
+<h3>เกมฟังเสียง: นี่คือเสียงที่เท่าไร?</h3>
+<p class="small mute">ฟังคำพยางค์เดียวจาก HSK 1–2 แล้วเลือกเสียง</p>
+<div class="row"><button class="pri" id="tgPlay">ฟังเสียง</button><button id="tgNext">ข้อต่อไป</button><span id="tgScore" class="mute"></span></div>
+<div class="choice" id="tgChoices"></div>
+<div class="status" id="tgMsg" style="margin-top:10px"></div>
+</div>
+<p class="note" id="ttsNote"></p>
+</div>
+</div></div>
+</section>
+
+
+<!-- WRITING -->
+<section id="v-writing" hidden>
+<div class="band"><div class="wrap wgrid">
+<div>
+<div class="pad">
+<svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffb3c8" stroke-width=".4" stroke-dasharray="2 1.5"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>
+<div id="writer"></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="pri" id="wAnim">ดูลำดับขีด</button>
+<button id="wQuiz">เขียนเอง</button>
+<button id="wOutline">เส้นจาง</button>
+<button id="wSpeak">ฟัง</button>
+</div>
+<div class="status" id="wMsg" style="margin-top:8px"></div>
+</div>
+<div class="info">
+<div class="row" style="gap:18px;align-items:flex-end">
+<span class="hz" id="wChar">学</span>
+<div><div id="wPy" style="font-size:22px;color:var(--redink);font-weight:600"></div><div id="wMean" class="mute"></div></div>
+</div>
+<h3 style="margin-top:18px">เลือกตัวอักษร</h3>
+<div class="row">
+<select id="wLevel" aria-label="ระดับ HSK"></select>
+<input id="wFind" placeholder="พิมพ์อักษรจีน เช่น 爱" style="width:200px" aria-label="ค้นหาตัวอักษร">
+</div>
+<div class="charlist" id="wList" style="margin-top:10px"></div>
+<div id="wWords" class="small" style="margin-top:12px"></div>
+</div>
+</div></div>
+
+<div class="band" style="background:var(--panel)"><div class="wrap">
+<h2>ขีดพื้นฐาน 8 แบบ</h2>
+<div class="strokes" id="strokes"></div>
+<h2 style="margin-top:32px">กฎลำดับขีด 7 ข้อ</h2>
+<p class="mute">กดตัวอย่างเพื่อดูแอนิเมชันบนตารางด้านบน</p>
+<div class="orders" id="orders"></div>
+</div></div>
+</section>
+
+
+<!-- VOCAB -->
+<section id="v-vocab" hidden>
+<div class="band"><div class="wrap">
+<h2>คลังคำศัพท์ <span id="vTitle">HSK 1</span></h2>
+<div class="row" style="margin-top:14px">
+<div class="tabs" id="vLv"></div>
+<input id="vSearch" placeholder="ค้นหา จีน / พินอิน / คำแปลไทย" style="flex:1 1 220px" aria-label="ค้นหาคำศัพท์">
+</div>
+<p class="note" id="vCount"></p>
+<div class="tbl"><table class="stack" id="vTable"><thead><tr><th>คำ</th><th>พินอิน</th><th>ความหมายและตัวอย่าง</th><th></th></tr></thead><tbody id="vBody"></tbody></table></div>
+<div class="row pager" id="vPager"></div>
+</div></div>
+</section>
+
+<!-- REWARDS -->
+<section id="v-rewards" hidden>
+<div class="band"><div class="wrap">
+<div class="lvcard"><svg class="pdb" aria-hidden="true"><use href="#panda"/></svg><div><div class="mute small">ระดับของคุณ</div><h2 id="rwTitle" style="margin:2px 0 6px">Lv 1</h2><div class="bar"><i id="rwBar" style="width:0"></i></div><p class="small" id="rwNext" style="margin:8px 0 0"></p></div></div>
+<h2 style="margin-top:28px">สถิติการเรียน</h2>
+<div class="nums" id="rwNums"></div>
+<h2 style="margin-top:28px">เหรียญรางวัล</h2>
+<p class="mute">ทำตามเงื่อนไขเพื่อปลดล็อกเหรียญ เหรียญที่ยังเป็นสีเทาคือยังไม่ได้</p>
+<div class="badges" id="rwBadges"></div>
+</div></div>
+</section>
+
+<footer class="band"><div class="wrap">
+<p>รายการคำศัพท์ HSK 3.0 ระดับ 1–9 จาก complete-hsk-vocabulary (MIT) · คำแปลไทย เทคนิคช่วยจำ และประโยคตัวอย่างเขียนขึ้นสำหรับเว็บนี้ · ข้อมูลลำดับขีด: Make Me a Hanzi ผ่าน Hanzi Writer · เสียงอ่านใช้เสียงภาษาจีนในอุปกรณ์ของคุณ · ความคืบหน้าบันทึกในเบราว์เซอร์นี้</p>
+</div></footer>
+</main>
+</div>
+
+<script src="hanzi-writer.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEVELS=[{"n": 1, "words": 506, "lessons": 26, "ready": true}, {"n": 2, "words": 750, "lessons": 38, "ready": true}, {"n": 3, "words": 953, "lessons": 48, "ready": true}, {"n": 4, "words": 972, "lessons": 49, "ready": true}, {"n": 5, "words": 1059, "lessons": 53, "ready": true}, {"n": 6, "words": 1123, "lessons": 57, "ready": true}, {"n": 7, "words": 5606, "lessons": 281, "ready": true}]; // [{n, words, lessons, ready}]
+const LN=n=>n==7?'7–9':n;const L={};const strokeCache={};const CHARLV={};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle([...a]).slice(0,n);
+
+/* ---------- storage ---------- */
+let P={ver:3,gv:3,done:{},srs:{},xp:0,st:{last:0,n:0,best:0},day:{},tot:{rv:0,ok:0}};
+try{const s=JSON.parse(localStorage.getItem('zh-progress')||'null');if(s){if(s.ver!==3&&s.done)for(const k of Object.keys(s.done))if(/^\d/.test(k))delete s.done[k];if(s.gv!==3&&s.done)for(const k of Object.keys(s.done))if(/^g\d/.test(k))delete s.done[k];P={ver:3,gv:3,done:s.done||{},srs:s.srs||{},xp:s.xp||0,st:s.st||{last:0,n:0,best:0},day:s.day||{},tot:s.tot||{rv:0,ok:0}}}}catch(e){}
+const save=()=>{try{localStorage.setItem('zh-progress',JSON.stringify(P))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const GAPS=[0,1,3,7,14,30,60,120];
+function grade(w,ok){const s=P.srs[w]||{b:0,d:0};s.b=ok?Math.min(s.b+1,GAPS.length-1):1;s.d=addDays(GAPS[s.b]);P.srs[w]=s}
+const dueList=()=>Object.keys(P.srs).filter(w=>P.srs[w].d<=today());
+
+/* ---------- game: xp, streak, stars, missions, badges ---------- */
+const STAR=n=>`<span class="stars" aria-label="${n} ดาว">${[0,1,2].map(i=>`<svg aria-hidden="true"><use href="#${i<n?'star':'star0'}"/></svg>`).join('')}</span>`;
+const starsOf=p=>p?p>=100?3:p>=80?2:1:0;
+const totalStars=pre=>Object.keys(P.done).filter(k=>!pre||k.startsWith(pre)).reduce((s,k)=>s+starsOf(P.done[k]),0);
+const curDay=()=>{const t=today();if(P.day.d!==t)P.day={d:t,xp:0,ls:0,ok:0,rv:0,g:0};return P.day};
+const streak=()=>P.st.last>=addDays(-1)?P.st.n:0;
+const TITLES=['ไข่แพนด้า','แพนด้าน้อย','แพนด้านักเรียน','แพนด้าขยัน','แพนด้าหัวไว','แพนด้านักอ่าน','แพนด้าจอมยุทธ์','แพนด้าปราชญ์','ปรมาจารย์แพนด้า'];
+const need=l=>50*l*(l-1); // xp needed to reach level l
+const lvOf=x=>{let l=1;while(x>=need(l+1))l++;return l};
+const CHEERS=['สู้ๆ นะ 加油！','เก่งมาก 真棒！','วันละนิด ไม่นานก็คล่อง','ทบทวนก่อนลืมนะ','ตอบผิดไม่เป็นไร ลองใหม่ได้','你好！ พร้อมเรียนหรือยัง'];
+function gain(x,f){const d=curDay(),t=today();
+ if(P.st.last!==t){P.st.n=P.st.last===addDays(-1)?P.st.n+1:1;P.st.last=t;P.st.best=Math.max(P.st.best||0,P.st.n)}
+ P.xp+=x;d.xp+=x;if(f){d[f]=(d[f]||0)+1;if(f in P.tot)P.tot[f]++}save();updStats()}
+function updStats(){const l=lvOf(P.xp);$('pStreak').textContent=streak()+' วัน';$('pStars').textContent=totalStars();$('pXp').textContent=`Lv ${l} · ${P.xp} XP`}
+const MISSIONS=[['เรียนคำศัพท์ใหม่ 1 บท','ls',1,30],['ตอบถูก 30 ข้อ','ok',30,20],['ทบทวนการ์ด 10 ใบ','rv',10,20],['เรียนไวยากรณ์ 1 บท','g',1,30]];
+function renderMissions(){const d=curDay();let n=0;
+ $('missions').innerHTML=MISSIONS.map(([t,f,goal,r])=>{const v=Math.min(d[f]||0,goal),ok=v>=goal;n+=ok;
+  return`<li class="${ok?'ok':''}"><span class="ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></span><span>${t} <span class="small mute">${v}/${goal}</span></span><span class="rw">+${r}<svg aria-hidden="true"><use href="#gem"/></svg></span><div class="bar"><i style="width:${v/goal*100}%"></i></div></li>`}).join('');
+ $('msNote').textContent=n===4?'ทำภารกิจครบแล้ว เก่งมาก! พรุ่งนี้มาต่อนะ':`วันนี้ได้ ${d.xp} XP · ทำแล้ว ${n}/4 ภารกิจ`}
+function stats(){const ld=Object.keys(P.done),voc=ld.filter(k=>/^\d/.test(k)),gr=ld.filter(k=>k[0]==='g');
+ return{words:Object.keys(P.srs).length,ls:voc.length,g:gr.length,stars:totalStars(),three:ld.filter(k=>P.done[k]>=100).length,best:Math.max(P.st.best||0,streak()),xp:P.xp,rv:P.tot.rv||0,ok:P.tot.ok||0,
+  lvDone:n=>LEVELS[n-1].ready&&voc.filter(k=>k.startsWith(n+'-')).length>=LEVELS[n-1].lessons}}
+const BADGES=[['一','ก้าวแรก','เรียนจบบทแรก',s=>s.ls>=1,'#ff5c8a','#ff9ab6'],['十','สิบบท','เรียนจบ 10 บท',s=>s.ls>=10,'#ff7a45','#ffb38a'],['百','ร้อยคำ','เรียนแล้ว 100 คำ',s=>s.words>=100,'#7d66d9','#b9a8f5'],['千','พันคำ','เรียนแล้ว 1,000 คำ',s=>s.words>=1000,'#3c9d72','#a8dfc2'],
+ ['火','ไฟติด','เรียนต่อเนื่อง 3 วัน',s=>s.best>=3,'#ff7a45','#ffc94a'],['周','ครบสัปดาห์','เรียนต่อเนื่อง 7 วัน',s=>s.best>=7,'#e8455f','#ff9ab6'],['月','ครบเดือน','เรียนต่อเนื่อง 30 วัน',s=>s.best>=30,'#7d66d9','#ffd990'],
+ ['星','ดาวเต็ม','ได้ 3 ดาว 10 บท',s=>s.three>=10,'#e7a400','#ffd990'],['语','นักไวยากรณ์','เรียนไวยากรณ์ 5 บท',s=>s.g>=5,'#7d66d9','#c9b8f7'],['复','ขยันทบทวน','ทบทวนการ์ด 100 ใบ',s=>s.rv>=100,'#3c9d72','#a8dfc2'],['对','ตอบถูก 500','ตอบถูกรวม 500 ข้อ',s=>s.ok>=500,'#ff5c8a','#ffd990'],
+ ...'壹贰叁肆伍陆柒'.split('').map((c,i)=>[c,'จบ HSK '+LN(i+1),'เรียนครบทุกบทของ HSK '+LN(i+1),s=>s.lvDone(i+1),['#ff5c8a','#7d66d9','#3c9d72','#ff7a45','#e7a400','#e8455f','#3a8fd9'][i],'#ffd990'])];
+function renderRewards(){const s=stats(),l=lvOf(P.xp),a=need(l),b=need(l+1);
+ $('rwTitle').textContent=`Lv ${l} · ${TITLES[Math.min(l-1,TITLES.length-1)]}`;$('rwBar').style.width=((P.xp-a)/(b-a)*100).toFixed(1)+'%';
+ $('rwNext').textContent=`มี ${P.xp} XP · อีก ${b-P.xp} XP จะขึ้น Lv ${l+1} (ตอบถูกข้อละ 5 XP, เรียนจบบทได้ 20 XP)`;
+ $('rwNums').innerHTML=[['คำที่เรียนแล้ว',s.words],['บทคำศัพท์ที่จบ',s.ls],['บทไวยากรณ์ที่จบ',s.g],['ดาวทั้งหมด',s.stars],['เรียนต่อเนื่องสูงสุด',s.best+' วัน'],['การ์ดที่ทบทวน',s.rv]].map(([t,v])=>`<div><b>${typeof v==='number'?v.toLocaleString():v}</b>${t}</div>`).join('');
+ $('rwBadges').innerHTML=BADGES.map(([c,t,d,f,c1,c2])=>{const on=f(s);return`<div class="badge${on?'':' off'}" style="--c1:${c1};--c2:${c2}"><div class="m hz">${c}</div><b>${t}</b><span>${on?'ได้รับแล้ว':d}</span></div>`}).join('')}
+
+/* ---------- speech ---------- */
+let zhVoice=null;
+const SPEEDS=[['ช้ามาก',.5],['ช้า',.7],['ปกติ',1]];
+let spd=1;try{const v=localStorage.getItem('zh-speed');if(v!==null&&+v>=0&&+v<3)spd=+v}catch(e){}
+const spdLabel=()=>{$('spd').textContent='เสียง: '+SPEEDS[spd][0]};spdLabel();
+$('spd').onclick=()=>{spd=(spd+1)%3;try{localStorage.setItem('zh-speed',spd)}catch(e){}spdLabel();say('你好，我在学习汉语。')};
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;const n=$('ttsNote');if(n)n.textContent=zhVoice?'':'หากไม่ได้ยินเสียง ให้ติดตั้งเสียงภาษาจีน (zh-CN) ในการตั้งค่าอุปกรณ์'}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=(rate||.8)/.8*SPEEDS[spd][1];speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- data ---------- */
+// word: [hanzi, pinyin, thai, tip, example, examplePinyin, exampleThai]
+async function loadLv(n){if(L[n])return L[n];const lv=LEVELS[n-1];if(!lv||!lv.ready)return null;
+ const r=await fetch('data/lessons'+n+'.json');L[n]=await r.json();for(const ls of L[n])for(const w of ls.w)for(const c of w[0])if(CHARLV[c]===undefined)CHARLV[c]=n;return L[n]}
+const allWords=()=>{const m={};for(const n in L)for(const ls of L[n])for(const w of ls.w)m[w[0]]=w;return m};
+async function getStroke(c){for(const f of[CHARLV[c],0,1,2,3,4,5,6,7]){if(f===undefined)continue;
+ if(!strokeCache[f]){try{const r=await fetch('data/strokes'+f+'.json');strokeCache[f]=r.ok?await r.json():{}}catch(e){strokeCache[f]={}}}
+ if(strokeCache[f][c])return strokeCache[f][c]}throw new Error('no data')}
+const loader=(c,done,err)=>{getStroke(c).then(done,()=>err&&err())};
+const isHan=c=>/\p{Script=Han}/u.test(c);
+const key=(n,i)=>n+'-'+i;
+
+/* ---------- level cards ---------- */
+function lvCard(lv,on){const done=Object.keys(P.done).filter(k=>k.startsWith(lv.n+'-')).length;
+ return`<button class="lv${on?' on':''}" data-l="${lv.n}" style="--c:${['var(--pinkbg)','var(--lavbg)','var(--mintbg)','var(--creambg)','var(--pinkbg)','var(--lavbg)','var(--mintbg)'][lv.n-1]}"><strong>HSK ${LN(lv.n)}</strong><span class="mute">${lv.words.toLocaleString()} คำ · ${lv.ready?lv.lessons+' บท':'กำลังจัดทำ'}</span><div class="bar"><i style="width:${lv.ready?(done/lv.lessons*100).toFixed(1):0}%"></i></div><span class="small mute">${lv.ready?'เรียนจบ '+done+'/'+lv.lessons+' บท':'เร็วๆ นี้'}</span><span class="st"><svg aria-hidden="true"><use href="#star"/></svg>${totalStars(lv.n+'-')}/${lv.lessons*3}</span></button>`}
+function nextLesson(){for(const lv of LEVELS){if(!lv.ready)continue;for(let i=0;i<lv.lessons;i++)if(!P.done[key(lv.n,i)])return[lv.n,i]}return null}
+async function renderHome(){$('homeLv').innerHTML=LEVELS.map(lv=>lvCard(lv)).join('');
+ const nl=nextLesson(),learned=Object.keys(P.srs).length,due=dueList().length;
+ $('goNext').textContent=nl?(learned?`เรียนต่อ: HSK ${LN(nl[0])} บทที่ ${nl[1]+1}`:'เริ่มเรียนกันเลย'):'เรียนครบทุกบทแล้ว';
+ $('tNextS').textContent=nl?`HSK ${LN(nl[0])} บทที่ ${nl[1]+1}`:'เรียนครบทุกบทแล้ว';
+ $('tRv').textContent=due?`ถึงเวลาทบทวน ${due} คำ`:'ทบทวนก่อนลืม';
+ $('heroStat').textContent=learned?`เรียนแล้ว ${learned} คำ · ถึงเวลาทบทวน ${due} คำ`:'';
+ const h=new Date().getHours();$('hi').textContent=(h<12?'早上好！ อรุณสวัสดิ์':h<18?'你好！ สวัสดีตอนบ่าย':'晚上好！ สวัสดีตอนค่ำ');
+ renderMissions();updStats();
+ const n=nl?nl[0]:LEVELS.length,lv=LEVELS[n-1],dn=Object.keys(P.done).filter(k=>k.startsWith(n+'-')).length,pc=Math.round(dn/lv.lessons*100);
+ $('ringArc').setAttribute('stroke-dasharray',`${(pc/100*314.16).toFixed(1)} 400`);$('ringArc').style.opacity=pc?1:0;$('ringPct').textContent=pc+'%';$('ringLbl').textContent=`HSK ${LN(n)} · ${dn}/${lv.lessons} บท`;
+ const d=await loadLv(n),st=nl?Math.max(0,nl[1]-1):lv.lessons-4;
+ $('nextList').innerHTML=d.slice(st,st+4).map((ls,j)=>{const i=st+j,dd=P.done[key(n,i)],cur=nl&&nl[1]===i;
+  return`<li><button class="${cur?'cur':dd?'':'lk'}" data-i="${i}"><span class="d">${dd?'✓':cur?'▶':i+1}</span><span class="t">บทที่ ${i+1}: ${esc(ls.t)}</span>${dd?STAR(starsOf(dd)):''}</button></li>`}).join('');
+ $('nextList').onclick=e=>{const b=e.target.closest('button');if(b){curLv=n;location.hash='lessons';startLesson(n,+b.dataset.i)}};
+ $('dueN').hidden=!due;$('dueN').textContent=due}
+$('homeLv').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b){curLv=+b.dataset.l;location.hash='lessons';showList()}});
+$('tNext').onclick=()=>$('goNext').click();
+$('goNext').onclick=async()=>{const nl=nextLesson();if(!nl)return;curLv=nl[0];location.hash='lessons';await loadLv(nl[0]);startLesson(nl[0],nl[1])};
+
+/* ---------- lesson list ---------- */
+let curLv=1;
+async function showList(){S=null;$('lsList').hidden=false;$('lsPlay').hidden=true;
+ $('lsLv').innerHTML=LEVELS.map(lv=>lvCard(lv,lv.n===curLv)).join('');
+ const lv=LEVELS[curLv-1],data=await loadLv(curLv);
+ if(!data){$('lsHead').textContent='HSK '+LN(curLv);$('lsGrid').innerHTML=`<div class="soon"><h3>HSK ${LN(curLv)} กำลังจัดทำ</h3><p>ระดับนี้มี ${lv.words.toLocaleString()} คำ กำลังเขียนคำแปลไทยและประโยคตัวอย่าง ระหว่างนี้เรียนระดับที่พร้อมแล้วก่อนได้</p></div>`;return}
+ const nl=nextLesson();
+ $('lsHead').textContent=`HSK ${LN(curLv)} · ${data.length} บท`;
+ $('lsGrid').innerHTML=data.map((ls,i)=>{const d=P.done[key(curLv,i)];const nx=nl&&nl[0]===curLv&&nl[1]===i;
+  return`<button class="ls${d?' done':''}${nx?' next':''}" data-i="${i}"><span class="k">บทที่ ${i+1} · ${ls.w.length} คำ${d?' '+STAR(starsOf(d)):nx?' · บทต่อไป':''}</span><span class="t">${esc(ls.t)}</span><span class="w hz">${ls.w.slice(0,6).map(w=>esc(w[0])).join(' ')}</span></button>`}).join('')}
+$('lsLv').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b){curLv=+b.dataset.l;showList()}});
+$('lsGrid').addEventListener('click',e=>{const b=e.target.closest('.ls');if(b)startLesson(curLv,+b.dataset.i)});
+
+/* ---------- lesson player ---------- */
+let S=null; // {n,i,ls,step:'learn'|'quiz'|'end',k,queue,right,total,miss:Set}
+function hl(ex,w){return esc(ex).split(esc(w)).join(`<mark>${esc(w)}</mark>`)}
+function startLesson(n,i){const ls=L[n][i];S={n,i,ls,step:'learn',k:0};$('lsList').hidden=true;$('lsPlay').hidden=false;drawPlayer();scrollTo(0,0)}
+function head(sub,pct){return`<div class="phead"><div><div class="mute small">HSK ${LN(S.n)} · บทที่ ${S.i+1}</div><h2 style="margin:0">${esc(S.ls.t)}</h2></div><button id="pBack">กลับไปหน้ารวมบท</button></div><div class="prog"><i style="width:${pct}%"></i></div><p class="mute small">${sub}</p>`}
+function drawPlayer(){const box=$('player');
+ if(S.step==='learn'){const w=S.ls.w[S.k],n=S.ls.w.length;
+  box.innerHTML=head(`ขั้นที่ 1 เรียนคำใหม่ · คำที่ ${S.k+1} จาก ${n}`,(S.k+1)/n*50)+
+  `<div class="wc"><div class="top"><div class="big hz" id="pW" title="กดเพื่อฟัง">${esc(w[0])}</div><div><div class="py">${esc(w[1])}</div><div class="th">${esc(w[2])}</div></div></div>`+
+  (w[3]?`<div class="tip"><b>ช่วยจำ:</b> ${esc(w[3])}</div>`:'')+
+  `<div class="ex"><div class="zh hz">${hl(w[4],w[0])}</div><div class="ep">${esc(w[5])}</div><div class="et">${esc(w[6])}</div></div>
+  <div class="tools"><button id="pSay">ฟังคำ</button><button id="pSayEx">ฟังประโยค</button><button id="pStroke">ดูวิธีเขียน</button></div><div class="mini" id="pMini"></div></div>
+  <div class="nav2"><button id="pPrev" ${S.k?'':'disabled'}>ก่อนหน้า</button><button class="pri" id="pNext">${S.k<n-1?'คำต่อไป':'เริ่มฝึก'}</button></div>`;
+  $('pW').onclick=$('pSay').onclick=()=>say(w[0]);$('pSayEx').onclick=()=>say(w[4],.75);
+  $('pStroke').onclick=()=>{const m=$('pMini');m.innerHTML='';[...w[0]].filter(isHan).forEach((c,j)=>{const d=document.createElement('div');d.className='pad';d.innerHTML='<svg class="grid" viewBox="0 0 100 100"><g stroke="#ffb3c8" stroke-width=".5" stroke-dasharray="2 1.5"><line x1="0" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="100"/></g></svg><div></div>';m.appendChild(d);
+   const hw=HanziWriter.create(d.lastChild,c,{width:140,height:140,padding:8,strokeColor:'#3a2a3f',radicalColor:'#ec4a7a',outlineColor:'#f6e4ec',strokeAnimationSpeed:1.2,delayBetweenStrokes:150,charDataLoader:loader});
+   setTimeout(()=>hw.animateCharacter(),j*1500)})};
+  $('pPrev').onclick=()=>{S.k--;drawPlayer()};
+  $('pNext').onclick=()=>{if(S.k<n-1){S.k++;drawPlayer()}else startQuiz()};
+  say(w[0])}
+ else if(S.step==='quiz')drawQ();
+ else drawEnd();
+ $('pBack').onclick=()=>{S=null;showList()}}
+function mkQ(w,type){const pool=S.ls.w.length>=4?S.ls.w:[...S.ls.w,...Object.values(allWords())];
+ const others=pick(pool.filter(x=>x[0]!==w[0]&&x[2]!==w[2]),3);return{w,type,opts:shuffle([w,...others])}}
+function startQuiz(){const ws=S.ls.w;const types=['hz2th','th2hz','listen','fill'];
+ S.queue=shuffle([...ws.map((w,i)=>mkQ(w,types[i%4])),...pick(ws,Math.min(6,ws.length)).map(w=>mkQ(w,types[Math.floor(Math.random()*4)]))]);
+ S.step='quiz';S.total=S.queue.length;S.right=0;S.first=0;S.miss=new Set();S.answered=false;drawPlayer()}
+function drawQ(){const q=S.queue[0],w=q.w,box=$('player');
+ const done=S.total-S.queue.length;
+ let prompt='',ask='',lab=o=>`<span class="hz">${esc(o[0])}</span>`;
+ if(q.type==='hz2th'){ask='คำนี้แปลว่าอะไร';prompt=`<div class="qbig hz">${esc(w[0])}</div>`;lab=o=>esc(o[2])}
+ if(q.type==='th2hz'){ask='ภาษาจีนคือคำไหน';prompt=`<div class="qtext">${esc(w[2])}</div>`}
+ if(q.type==='listen'){ask='ฟังแล้วเลือกคำที่ได้ยิน';prompt=`<div style="text-align:center"><button class="pri" id="qPlay" style="font-size:20px;padding:12px 28px">ฟังอีกครั้ง</button></div>`;lab=o=>`<span class="hz">${esc(o[0])}</span> <span class="small mute">${esc(o[1])}</span>`}
+ if(q.type==='fill'){ask='เลือกคำที่หายไปในประโยค';const blank=w[4].includes(w[0])?esc(w[4]).split(esc(w[0])).join('<u>＿＿</u>'):esc(w[4])+' (＿＿)';prompt=`<div class="qsent hz">${blank}</div><p class="qtext" style="font-size:17px;margin-inline:auto">${esc(w[6])}</p>`}
+ box.innerHTML=head(`ขั้นที่ 2 ฝึก · ${ask} · ตอบถูก ${done}/${S.total}`,50+done/S.total*50)+prompt+
+ `<div class="choice">${q.opts.map((o,i)=>`<button data-i="${i}">${lab(o)}</button>`).join('')}</div><div id="qFb"></div>`;
+ $('pBack').onclick=()=>{S=null;showList()};
+ if(q.type==='listen'){say(w[0]);$('qPlay').onclick=()=>say(w[0])}
+ S.answered=false;
+ box.querySelector('.choice').onclick=e=>{const b=e.target.closest('button');if(!b||S.answered)return;S.answered=true;
+  const ok=q.opts[+b.dataset.i]===w;b.classList.add(ok?'good':'wrong');box.querySelectorAll('.choice button')[q.opts.indexOf(w)].classList.add('good');
+  if(ok){S.queue.shift();if(!S.miss.has(w[0]))S.right++;gain(5,'ok')}else{S.miss.add(w[0]);S.queue.shift();S.queue.splice(Math.min(2,S.queue.length),0,mkQ(w,['hz2th','th2hz','listen'][Math.floor(Math.random()*3)]))}
+  say(w[0]);
+  $('qFb').innerHTML=`<div class="fb"><svg class="fbp" aria-hidden="true"><use href="#panda"/></svg><b>${ok?'ถูกต้อง!':'ยังไม่ถูก ข้อนี้จะกลับมาอีกครั้ง'}</b><br><span class="hz" style="font-size:24px">${esc(w[0])}</span> <span style="color:var(--redink);font-weight:600">${esc(w[1])}</span> = ${esc(w[2])}${!ok&&w[3]?`<br><span class="small">ช่วยจำ: ${esc(w[3])}</span>`:''}</div><div class="nav2"><span></span><button class="pri" id="qNext">${S.queue.length?'ข้อต่อไป':'ดูผล'}</button></div>`;
+  $('qNext').focus();$('qNext').onclick=()=>{if(S.queue.length)drawQ();else{S.step='end';drawPlayer()}}}}
+function drawEnd(){const ws=S.ls.w,tot=ws.length+Math.min(6,ws.length),pct=Math.round(Math.max(0,tot-S.miss.size*2)/tot*100);
+ const k=key(S.n,S.i);P.done[k]=Math.max(P.done[k]||0,pct);for(const w of ws){if(!P.srs[w[0]])P.srs[w[0]]={b:S.miss.has(w[0])?0:1,d:0};grade(w[0],!S.miss.has(w[0]))}save();gain(20,'ls');renderHome();
+ const nxt=S.i+1<L[S.n].length?[S.n,S.i+1]:LEVELS[S.n]&&LEVELS[S.n].ready?[S.n+1,0]:null;
+ $('player').innerHTML=head('ขั้นที่ 3 สรุปผล',100)+`<div class="box" style="text-align:center"><svg class="endpd" aria-hidden="true"><use href="#panda"/></svg><div class="score">${pct}%</div><div style="margin-top:6px">${STAR(starsOf(pct)).replace(/17px/g,'30px')}</div><p class="small mute" style="margin:6px auto 0">ได้รับ +20 XP จากการเรียนจบบท</p><p style="margin:10px auto">${S.miss.size?`ตอบผิดครั้งแรก ${S.miss.size} คำ คำเหล่านี้จะกลับมาให้ทบทวนพรุ่งนี้`:'ไม่ผิดเลยสักข้อ ยอดเยี่ยม!'}</p>
+ <div class="row" style="justify-content:center"><button id="eAgain">ฝึกบทนี้อีกครั้ง</button>${nxt?`<button class="pri" id="eNext">ไปบทต่อไป</button>`:''}</div></div>
+ <h3 style="margin-top:24px">คำในบทนี้</h3><div class="wl">${ws.map(w=>`<div${S.miss.has(w[0])?' class="wrong"':''}><span class="hz">${esc(w[0])}</span> <span style="color:var(--redink)">${esc(w[1])}</span><br><span class="small">${esc(w[2])}</span></div>`).join('')}</div>`;
+ $('pBack').onclick=()=>{S=null;showList()};
+ $('eAgain').onclick=()=>startQuiz();
+ if(nxt)$('eNext').onclick=async()=>{await loadLv(nxt[0]);curLv=nxt[0];startLesson(nxt[0],nxt[1])}}
+
+/* ---------- grammar ---------- */
+const GLEVELS=[{"n": 1, "lessons": 10, "points": 54}, {"n": 2, "lessons": 12, "points": 84}, {"n": 3, "lessons": 12, "points": 90}, {"n": 4, "lessons": 11, "points": 80}, {"n": 5, "lessons": 12, "points": 80}, {"n": 6, "lessons": 8, "points": 65}, {"n": 7, "lessons": 16, "points": 135}]; // [{n, lessons, points}]
+const GL={};let gLv=1,G=null;
+async function gLoad(n){if(GL[n])return GL[n];const r=await fetch('data/grammar'+n+'.json');GL[n]=await r.json();return GL[n]}
+const gKey=(n,i)=>'g'+n+'-'+i;
+function gHl(zh,keys){const k=(keys||[]).find(k=>zh.includes(k));return k?esc(zh).split(esc(k)).join(`<mark>${esc(k)}</mark>`):esc(zh)}
+async function gShowList(){G=null;$('gList').hidden=false;$('gPlay').hidden=true;
+ $('gLv').innerHTML=GLEVELS.map(lv=>{const done=Object.keys(P.done).filter(k=>k.startsWith('g'+lv.n+'-')).length;
+  return`<button class="lv${lv.n===gLv?' on':''}" data-l="${lv.n}"><strong>HSK ${LN(lv.n)}</strong><span class="mute">${lv.points} หัวข้อ · ${lv.lessons} บท</span><div class="bar"><i style="width:${(done/lv.lessons*100).toFixed(1)}%"></i></div><span class="small mute">เรียนจบ ${done}/${lv.lessons} บท</span></button>`}).join('');
+ const d=await gLoad(gLv);
+ $('gHead').textContent=`ไวยากรณ์ HSK ${LN(gLv)} · ${d.length} บท`;
+ $('gGrid').innerHTML=d.map((ls,i)=>{const sc=P.done[gKey(gLv,i)];
+  return`<button class="ls${sc?' done':''}" data-i="${i}"><span class="k">บทที่ ${i+1} · ${ls.p.length} หัวข้อ${sc?' '+STAR(starsOf(sc)):''}</span><span class="t">${esc(ls.t)}</span><span class="small mute">${ls.p.map(p=>esc(p.t)).join(' · ')}</span></button>`}).join('')}
+$('gLv').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b){gLv=+b.dataset.l;gShowList()}});
+$('gGrid').addEventListener('click',e=>{const b=e.target.closest('.ls');if(b)gStart(gLv,+b.dataset.i)});
+function gStart(n,i){G={n,i,ls:GL[n][i],step:'learn',k:0};$('gList').hidden=true;$('gPlay').hidden=false;gDraw();scrollTo(0,0)}
+function gHead(sub,pct){return`<div class="phead"><div><div class="mute small">ไวยากรณ์ HSK ${LN(G.n)} · บทที่ ${G.i+1}</div><h2 style="margin:0">${esc(G.ls.t)}</h2></div><button id="gBack">กลับไปหน้ารวมบท</button></div><div class="prog"><i style="width:${pct}%"></i></div><p class="mute small">${sub}</p>`}
+function gDraw(){const box=$('gPlayer');
+ if(G.step==='learn'){const p=G.ls.p[G.k],n=G.ls.p.length;
+  box.innerHTML=gHead(`ขั้นที่ 1 เรียนหลักไวยากรณ์ · หัวข้อ ${G.k+1} จาก ${n}`,(G.k+1)/n*50)+
+  `<div class="gp"><div class="top"><h3 style="margin:0">${esc(p.t)}</h3><div class="f">${esc(p.f)}</div></div>`+
+  (p.d.length?`<ul>${p.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'')+
+  p.x.map((x,j)=>`<div class="ex"><div class="zh hz">${gHl(x[0],p.k)}</div><div class="ep">${esc(x[1])}</div><div class="et">${esc(x[2])}</div><button data-j="${j}" aria-label="ฟังประโยค">ฟัง</button></div>`).join('')+
+  `</div><div class="nav2"><button id="gPrev" ${G.k?'':'disabled'}>ก่อนหน้า</button><button class="pri" id="gNext">${G.k<n-1?'หัวข้อต่อไป':'เริ่มทำแบบทดสอบ'}</button></div>`;
+  box.querySelector('.gp').onclick=e=>{const b=e.target.closest('button[data-j]');if(b)say(p.x[+b.dataset.j][0],.7)};
+  $('gPrev').onclick=()=>{G.k--;gDraw()};
+  $('gNext').onclick=()=>{if(G.k<n-1){G.k++;gDraw()}else gQuiz()}}
+ else if(G.step==='quiz')gDrawQ();
+ else gEnd();
+ $('gBack').onclick=()=>{G=null;gShowList()}}
+function gMkQ(p,type){const lvP=GL[G.n].flatMap(l=>l.p);
+ if(type==='fill'){const xs=p.x.filter(x=>p.k.some(k=>x[0].includes(k)));if(!xs.length)return null;
+  const x=xs[Math.floor(Math.random()*xs.length)],k=p.k.find(k=>x[0].includes(k));
+  const pool=[...new Set(lvP.flatMap(q=>q.k))].filter(o=>!p.k.includes(o)&&!o.includes(k)&&!k.includes(o));
+  return{type,p,x,ans:k,opts:shuffle([k,...pick(pool,3)])}}
+ if(type==='order'){const xs=p.x.filter(x=>x[3].length>=3);if(!xs.length)return null;
+  const x=xs[Math.floor(Math.random()*xs.length)];let t,n=0;do{t=shuffle(x[3].map((c,i)=>({c,i})))}while(t.map(o=>o.c).join('')===x[0]&&++n<20);
+  return{type,p,x,tiles:t,picked:[]}}
+ const x=p.x[Math.floor(Math.random()*p.x.length)];
+ const pool=[...new Set(lvP.flatMap(q=>q.x.map(y=>y[2])))].filter(t=>t!==x[2]);
+ return{type:'mean',p,x,ans:x[2],opts:shuffle([x[2],...pick(pool,3)])}}
+function gQuiz(){const q=[];for(const p of G.ls.p)for(const t of['fill','order','mean']){const o=gMkQ(p,t);if(o)q.push(o)}
+ G.queue=shuffle(q);G.total=q.length;G.miss=new Set();G.first=0;G.step='quiz';gDraw()}
+function gDrawQ(){const q=G.queue[0],box=$('gPlayer'),done=G.total-G.queue.length;
+ const asks={fill:'เลือกคำที่ถูกต้องเติมในช่องว่าง',order:'แตะคำเพื่อเรียงเป็นประโยคที่ถูกต้อง',mean:'ประโยคนี้แปลว่าอะไร'};
+ let body='';
+ if(q.type==='fill'){body=`<div class="qsent hz">${esc(q.x[0]).replace(esc(q.ans),'<u>＿＿</u>')}</div><p class="qtext" style="font-size:17px;margin-inline:auto">${esc(q.x[2])}</p><div class="choice">${q.opts.map((o,i)=>`<button data-i="${i}"><span class="hz">${esc(o)}</span></button>`).join('')}</div>`}
+ if(q.type==='mean'){body=`<div class="qsent hz">${esc(q.x[0])}</div><div style="text-align:center"><button id="gPlayQ">ฟังประโยค</button></div><div class="choice">${q.opts.map((o,i)=>`<button data-i="${i}" style="font-size:17px">${esc(o)}</button>`).join('')}</div>`}
+ if(q.type==='order'){body=`<p class="qtext" style="font-size:19px;margin-inline:auto">${esc(q.x[2])}</p><div class="tiles ans hz" id="gAns">${q.picked.map((t,j)=>`<button data-a="${j}">${esc(q.tiles[t].c)}</button>`).join('')}</div><div class="tiles hz" id="gTiles">${q.tiles.map((t,j)=>q.picked.includes(j)?'':`<button data-t="${j}">${esc(t.c)}</button>`).join('')}</div><div style="text-align:center"><button class="pri" id="gCheck" ${q.picked.length===q.tiles.length?'':'disabled'}>ตรวจคำตอบ</button></div>`}
+ box.innerHTML=gHead(`ขั้นที่ 2 แบบทดสอบ · ${asks[q.type]} · ทำได้ ${done}/${G.total}`,50+done/G.total*50)+
+  `<p class="small mute" style="text-align:center;max-width:none">หัวข้อ: ${esc(q.p.t)}</p>`+body+`<div id="gFb"></div>`;
+ $('gBack').onclick=()=>{G=null;gShowList()};
+ if(q.type==='mean'){$('gPlayQ').onclick=()=>say(q.x[0],.7)}
+ if(q.type==='order'){
+  $('gTiles').onclick=e=>{const b=e.target.closest('button');if(!b||G.answered)return;q.picked.push(+b.dataset.t);gDrawQ()};
+  $('gAns').onclick=e=>{const b=e.target.closest('button');if(!b||G.answered)return;q.picked.splice(+b.dataset.a,1);gDrawQ()};
+  $('gCheck').onclick=()=>gAnswer(q.picked.map(j=>q.tiles[j].c).join('')===q.x[0])}
+ else box.querySelector('.choice').onclick=e=>{const b=e.target.closest('button');if(!b||G.answered)return;
+  const ok=q.opts[+b.dataset.i]===q.ans;b.classList.add(ok?'good':'wrong');box.querySelectorAll('.choice button')[q.opts.indexOf(q.ans)].classList.add('good');gAnswer(ok)};
+ G.answered=false}
+function gAnswer(ok){G.answered=true;const q=G.queue.shift();
+ if(ok&&!q.retry)G.first++;if(ok)gain(5,'ok');if(!ok){G.miss.add(q.p.t);const r=gMkQ(q.p,q.type);r.retry=true;G.queue.splice(Math.min(2,G.queue.length),0,r)}
+ say(q.x[0],.7);
+ $('gFb').innerHTML=`<div class="fb"><svg class="fbp" aria-hidden="true"><use href="#panda"/></svg><b>${ok?'ถูกต้อง!':'ยังไม่ถูก ข้อนี้จะกลับมาอีกครั้ง'}</b><br><span class="hz" style="font-size:22px">${gHl(q.x[0],q.p.k)}</span><br><span style="color:var(--redink)">${esc(q.x[1])}</span><br>${esc(q.x[2])}${ok?'':`<br><span class="small">โครงสร้าง: ${esc(q.p.f)}</span>`}<div style="margin-top:10px"><button class="pri" id="gNextQ">ข้อต่อไป</button></div></div>`;
+ $('gNextQ').focus();$('gNextQ').onclick=()=>{if(G.queue.length)gDrawQ();else{G.step='end';gDraw()}}}
+function gEnd(){const pct=Math.round(G.first/G.total*100),k=gKey(G.n,G.i);P.done[k]=Math.max(P.done[k]||0,pct||1);gain(20,'g');
+ const nxt=G.i+1<GL[G.n].length?[G.n,G.i+1]:G.n<GLEVELS.length?[G.n+1,0]:null;
+ $('gPlayer').innerHTML=gHead('ขั้นที่ 3 สรุปผล',100)+`<div class="box" style="text-align:center"><svg class="endpd" aria-hidden="true"><use href="#panda"/></svg><div class="score">${pct}%</div><div style="margin-top:6px">${STAR(starsOf(pct)).replace(/17px/g,'30px')}</div><p style="margin:10px auto">${G.miss.size?'หัวข้อที่ควรอ่านทวนอีกครั้ง: '+[...G.miss].map(esc).join(' · '):'ไม่ผิดเลยสักข้อ เก่งมาก'}</p>
+ <div class="row" style="justify-content:center"><button id="gAgain">ทำแบบทดสอบอีกครั้ง</button><button id="gReread">อ่านบทนี้อีกครั้ง</button>${nxt?`<button class="pri" id="gNextL">ไปบทต่อไป</button>`:''}</div></div>
+ <h3 style="margin-top:24px">สรุปบทนี้</h3><div class="wl">${G.ls.p.map(p=>`<div${G.miss.has(p.t)?' class="wrong"':''}><b>${esc(p.t)}</b><br><span class="small">${esc(p.f)}</span></div>`).join('')}</div>`;
+ $('gBack').onclick=()=>{G=null;gShowList()};
+ $('gAgain').onclick=()=>gQuiz();$('gReread').onclick=()=>{G.step='learn';G.k=0;gDraw()};
+ if(nxt)$('gNextL').onclick=async()=>{await gLoad(nxt[0]);gLv=nxt[0];gStart(nxt[0],nxt[1])}}
+
+/* ---------- review ---------- */
+let R=null;
+async function showReview(){if(Object.keys(P.srs).length)for(const lv of LEVELS)if(lv.ready)await loadLv(lv.n);
+ const due=dueList(),all=Object.keys(P.srs).length;
+ if(!all){$('rvInfo').textContent='';$('rvBox').innerHTML='<div class="box"><h3>ยังไม่มีคำให้ทบทวน</h3><p>เรียนจบบทแรกแล้ว คำในบทจะเข้ามาอยู่ที่นี่</p><button class="pri" onclick="location.hash=\'lessons\'">ไปที่บทเรียน</button></div>';return}
+ const m=allWords();R={list:shuffle(due.filter(w=>m[w])).slice(0,30),i:0,flip:false,ok:0,m};
+ $('rvInfo').textContent=`เรียนแล้วทั้งหมด ${all} คำ · ถึงเวลาทบทวนวันนี้ ${due.length} คำ (รอบละไม่เกิน 30 คำ)`;drawRv()}
+function drawRv(){const box=$('rvBox');
+ if(!R.list.length||R.i>=R.list.length){box.innerHTML=`<div class="box" style="text-align:center"><div class="score">${R.list.length?R.ok+'/'+R.list.length:'✓'}</div><p style="margin:10px auto">${R.list.length?'ทบทวนรอบนี้เสร็จแล้ว':'วันนี้ไม่มีคำที่ต้องทบทวน กลับมาใหม่พรุ่งนี้ หรือเรียนบทใหม่ต่อ'}</p><div class="row" style="justify-content:center"><button onclick="location.hash='lessons'">ไปที่บทเรียน</button></div></div>`;renderHome();return}
+ const w=R.m[R.list[R.i]];
+ box.innerHTML=`<div class="prog"><i style="width:${R.i/R.list.length*100}%"></i></div><div class="card" id="rvCard" tabindex="0" role="button" aria-label="พลิกการ์ด">${R.flip?`<div><div class="hz big">${esc(w[0])}</div><div class="py">${esc(w[1])}</div><div style="font-size:22px;font-family:Mitr,sans-serif">${esc(w[2])}</div>${w[3]?`<p class="small" style="margin:8px auto">ช่วยจำ: ${esc(w[3])}</p>`:''}<p style="margin:10px auto 0"><span class="hz" style="font-size:20px">${esc(w[4])}</span><br><span class="small">${esc(w[6])}</span></p></div>`:`<div><div class="hz big">${esc(w[0])}</div><p class="mute">นึกคำอ่านและความหมายก่อน แล้วแตะเพื่อดูเฉลย</p></div>`}</div>
+ <div class="row" style="justify-content:center;margin-top:14px">${R.flip?`<button id="rvNo">ลืมแล้ว</button><button class="pri" id="rvYes">จำได้</button>`:`<button id="rvSay">ฟังเสียง</button><button class="pri" id="rvShow">ดูเฉลย</button>`}</div><p class="note" style="text-align:center">การ์ด ${R.i+1} / ${R.list.length}</p>`;
+ const flip=()=>{if(!R.flip){R.flip=true;say(w[0]);drawRv()}};
+ $('rvCard').onclick=flip;$('rvCard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+ if(R.flip){const go=ok=>{grade(w[0],ok);if(ok)R.ok++;gain(ok?3:1,'rv');R.i++;R.flip=false;drawRv()};$('rvNo').onclick=()=>go(false);$('rvYes').onclick=()=>go(true)}
+ else{$('rvSay').onclick=()=>say(w[0]);$('rvShow').onclick=flip}}
+
+/* ---------- vocab ---------- */
+let vLv=1,vPage=0;const PER=40;
+async function renderVocab(){
+ $('vLv').innerHTML=LEVELS.map(lv=>`<button data-l="${lv.n}" class="${lv.n===vLv?'on':''}" ${lv.ready?'':'disabled'}>HSK ${LN(lv.n)}</button>`).join('');
+ const data=await loadLv(vLv);$('vTitle').textContent='HSK '+LN(vLv);if(!data)return;
+ const q=$('vSearch').value.trim().toLowerCase(),strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s/g,'');
+ const rows=data.flatMap((ls,i)=>ls.w.map(w=>[w,i])).filter(([w])=>!q||w[0].includes(q)||strip(w[1].toLowerCase()).includes(strip(q))||w[2].includes(q));
+ const pages=Math.max(1,Math.ceil(rows.length/PER));if(vPage>=pages)vPage=pages-1;
+ $('vCount').textContent=`${rows.length} คำ`;
+ $('vBody').innerHTML=rows.slice(vPage*PER,vPage*PER+PER).map(([w,i])=>`<tr><td class="w hz">${esc(w[0])}</td><td class="p">${esc(w[1])}</td><td class="m">${esc(w[2])}<div class="e"><span class="hz">${esc(w[4])}</span> ${esc(w[6])}</div><div class="e">บทที่ ${i+1}</div></td><td class="a"><button class="ic" data-say="${esc(w[0])}">ฟัง</button></td></tr>`).join('')||'<tr><td colspan="4" class="mute">ไม่พบคำที่ค้นหา</td></tr>';
+ $('vPager').innerHTML=pages>1?`<button data-p="${vPage-1}" ${vPage?'':'disabled'}>ก่อนหน้า</button><span>หน้า ${vPage+1} / ${pages}</span><button data-p="${vPage+1}" ${vPage<pages-1?'':'disabled'}>ถัดไป</button>`:''}
+$('vLv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vLv=+b.dataset.l;vPage=0;renderVocab()}});
+$('vSearch').addEventListener('input',()=>{vPage=0;renderVocab()});
+$('vPager').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vPage=+b.dataset.p;renderVocab();$('vTable').scrollIntoView()}});
+$('vBody').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.say)say(b.dataset.say)});
+addEventListener('claude:export',e=>{const d=L[vLv]||[];e.detail.setRows('#vTable',d.flatMap((ls,i)=>ls.w.map(w=>({'บทที่':i+1,'คำ':w[0],'พินอิน':w[1],'ความหมาย':w[2],'ช่วยจำ':w[3],'ตัวอย่าง':w[4],'พินอินตัวอย่าง':w[5],'แปลตัวอย่าง':w[6]}))))});
+
+/* ---------- pinyin ---------- */
+const MARKS={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function mark(syl){let s=syl.replace(/v|u:/g,'ü').replace(/V/g,'Ü');const m=s.match(/^([a-zü]+)([1-5])$/i);if(!m)return syl;
+ let [,b,t]=m;t=+t;if(t===5)return b;const lo=b.toLowerCase();let i=lo.indexOf('a');if(i<0)i=lo.indexOf('e');if(i<0&&lo.includes('ou'))i=lo.indexOf('o');
+ if(i<0){for(let k=lo.length-1;k>=0;k--)if('iouü'.includes(lo[k])){i=k;break}}if(i<0)return b;return b.slice(0,i)+MARKS[lo[i]][t-1]+b.slice(i+1)}
+const convert=s=>s.replace(/[a-züv:]+[1-5]/gi,mark);
+$('pyIn').addEventListener('input',()=>$('pyOut').textContent=convert($('pyIn').value));$('pyOut').textContent=convert($('pyIn').value);
+const TONES=[['mā','妈','แม่','เสียง 1 สูงระดับ 5-5','≈ มา แต่ลากเสียงสูง',[[10,15],[90,15]]],['má','麻','ป่าน / ชา','เสียง 2 ขึ้น 3-5','≈ หมา (จัตวา)',[[10,50],[90,15]]],['mǎ','马','ม้า','เสียง 3 ลง-ขึ้น 2-1-4','≈ หม่า (เอก) ต่ำแล้วขึ้น',[[10,62],[45,78],[90,32]]],['mà','骂','ด่า','เสียง 4 ตก 5-1','≈ ม่า (โท) ตกแรง',[[10,15],[90,78]]],['ma','吗','คำลงท้ายคำถาม','เสียงเบา สั้นและเบา','อ่านสั้น ไม่เน้น',[[45,55],[55,55]]]];
+$('tones').innerHTML=TONES.map((t,i)=>`<button class="tone" data-i="${i}"><svg viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true">${[15,31,47,62,78].map(y=>`<line x1="0" x2="100" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('')}<polyline points="${t[5].map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-width="${i==4?10:5}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="py">${t[0]} <span class="hz">${t[1]}</span></div><div>${t[3]}</div><div class="small mute">${t[4]} · ${t[2]}</div></button>`).join('');
+$('tones').addEventListener('click',e=>{const b=e.target.closest('.tone');if(b)say(TONES[b.dataset.i][1],.6)});
+const INI=[['b','ป','玻','bō'],['p','พ (พ่นลม)','坡','pō'],['m','ม','摸','mō'],['f','ฟ','佛','fó'],['d','ต','得','dé'],['t','ท (พ่นลม)','特','tè'],['n','น','讷','nè'],['l','ล','勒','lè'],['g','ก','哥','gē'],['k','ค (พ่นลม)','科','kē'],['h','ฮ (ลมคอ)','喝','hē'],['j','จ','鸡','jī'],['q','ช (พ่นลม)','七','qī'],['x','ซ','西','xī'],['zh','จ ม้วนลิ้น','知','zhī'],['ch','ช ม้วนลิ้น','吃','chī'],['sh','ซ ม้วนลิ้น','诗','shī'],['r','ร ม้วนลิ้น','日','rì'],['z','จือ ลิ้นแตะฟัน','资','zī'],['c','ชือ พ่นลม','词','cí'],['s','ซือ','思','sī'],['y','ย / อี','衣','yī'],['w','ว / อู','屋','wū']];
+const FIN=[['a','อา','啊','ā'],['o','ออ','喔','ō'],['e','เออ','鹅','é'],['i','อี','衣','yī'],['u','อู','乌','wū'],['ü','อวี (ปากจู๋)','鱼','yú'],['ai','ไอ','爱','ài'],['ei','เอย','杯','bēi'],['ui','เอวย','对','duì'],['ao','อาว','奥','ào'],['ou','โอว','欧','ōu'],['iu','อิว','六','liù'],['ie','เอีย','叶','yè'],['üe','เยว','月','yuè'],['er','เออร์','二','èr'],['an','อาน','安','ān'],['en','เอิน','恩','ēn'],['in','อิน','音','yīn'],['un','อุน','春','chūn'],['ün','อวิน','云','yún'],['ang','อาง','昂','áng'],['eng','เอิง','灯','dēng'],['ing','อิง','英','yīng'],['ong','อง','东','dōng'],['ia','เอีย (ยา)','家','jiā'],['iao','เอียว','要','yào'],['ian','เอียน','天','tiān'],['iang','เอียง','羊','yáng'],['iong','อีอง','用','yòng'],['ua','อวา','花','huā'],['uo','อวอ','我','wǒ'],['uai','อวาย','快','kuài'],['uan','อวาน','晚','wǎn'],['uang','อวาง','王','wáng'],['üan','เยวียน','远','yuǎn'],['ueng','เวิง','翁','wēng']];
+const cell=r=>`<button class="cell" data-s="${r[2]}"><b>${r[0]}</b><span>${r[1]}</span><br><span><span class="hz">${r[2]}</span> ${r[3]}</span></button>`;
+$('initials').innerHTML=INI.map(cell).join('');$('finals').innerHTML=FIN.map(cell).join('');
+for(const id of['initials','finals'])$(id).addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)say(b.dataset.s,.6)});
+let tgPool=[],tgCur=null,tgOk=0,tgN=0;
+function tgNext(){if(!tgPool.length)return;tgCur=tgPool[Math.floor(Math.random()*tgPool.length)];$('tgMsg').textContent='';$('tgChoices').dataset.done='';
+ $('tgChoices').innerHTML=[1,2,3,4].map(t=>`<button data-t="${t}">เสียง ${t}</button>`).join('');say(tgCur[0],.6)}
+const toneOf=p=>{const m=p.normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/);return m?{'\u0304':1,'\u0301':2,'\u030c':3,'\u0300':4}[m[0]]:5};
+$('tgPlay').onclick=()=>{if(!tgCur)tgNext();else say(tgCur[0],.6)};$('tgNext').onclick=tgNext;
+$('tgChoices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tgCur||$('tgChoices').dataset.done)return;
+ const t=toneOf(tgCur[1]);tgN++;if(+b.dataset.t===t){tgOk++;gain(2,'ok');b.classList.add('good')}else{b.classList.add('wrong');$('tgChoices').children[t-1].classList.add('good')}
+ $('tgMsg').innerHTML=`<span class="hz">${esc(tgCur[0])}</span> ${esc(tgCur[1])} — ${esc(tgCur[2])}`;$('tgScore').textContent=`ถูก ${tgOk}/${tgN}`;$('tgChoices').dataset.done='1'});
+
+/* ---------- writing ---------- */
+let writer=null,outline=true;
+function mkWriter(c){const el=$('writer');el.innerHTML='';const sz=el.clientWidth||300;
+ writer=HanziWriter.create(el,c,{width:sz,height:sz,padding:sz*.06,showOutline:outline,strokeColor:'#3a2a3f',radicalColor:'#ec4a7a',outlineColor:'#f6e4ec',highlightColor:'#ffc94a',drawingColor:'#ec4a7a',drawingWidth:Math.max(14,sz/18),strokeAnimationSpeed:1,delayBetweenStrokes:250,
+  charDataLoader:(ch,done,err)=>getStroke(ch).then(done,()=>{$('wMsg').textContent='ไม่มีข้อมูลลำดับขีดของตัวนี้';err&&err()}),onLoadCharDataSuccess:d=>{$('wMsg').textContent=`${d.strokes.length} ขีด`}})}
+function info(c){const m=allWords();const f=m[c];
+ $('wPy').textContent=f?f[1]:'';$('wMean').textContent=f?f[2]:'';
+ const words=Object.values(m).filter(w=>w[0].length>1&&w[0].includes(c)).slice(0,10);
+ $('wWords').innerHTML=words.length?'<b>คำที่มีตัวนี้:</b> '+words.map(w=>`<span class="hz" style="font-size:18px">${esc(w[0])}</span> <span class="mute">${esc(w[1])} ${esc(w[2])}</span>`).join(' · '):''}
+function setChar(c,run){$('wChar').textContent=c;info(c);mkWriter(c);if(run)setTimeout(()=>writer&&writer.animateCharacter(),300)}
+$('wAnim').onclick=()=>{$('wMsg').textContent='';writer.animateCharacter()};
+$('wQuiz').onclick=()=>{$('wMsg').textContent='ลากเส้นตามลำดับขีดในตาราง';writer.quiz({onMistake:s=>{$('wMsg').textContent=`ขีดที่ ${s.strokeNum+1} ยังไม่ถูก ลองอีกครั้ง`},onCorrectStroke:s=>{$('wMsg').textContent=`ถูกต้อง เหลืออีก ${s.strokesRemaining} ขีด`},onComplete:s=>{$('wMsg').textContent=`เขียนเสร็จ! ผิด ${s.totalMistakes} ครั้ง · +5 XP`;gain(5)}})};
+$('wOutline').onclick=()=>{outline=!outline;$('wOutline').classList.toggle('on',!outline);outline?writer.showOutline():writer.hideOutline()};
+$('wSpeak').onclick=()=>say($('wChar').textContent);
+async function drawCharList(){const n=+$('wLevel').value,d=await loadLv(n);if(!d){$('wList').innerHTML='<p class="mute">ระดับนี้กำลังจัดทำ</p>';return}
+ const s=[];const seen=new Set();for(let k=1;k<n;k++)if(L[k])for(const ls of L[k])for(const w of ls.w)for(const c of w[0])seen.add(c);
+ for(const ls of d)for(const w of ls.w)for(const c of w[0])if(isHan(c)&&!seen.has(c)){seen.add(c);s.push(c)}
+ $('wList').innerHTML=s.map(c=>`<button>${c}</button>`).join('')}
+$('wLevel').innerHTML=LEVELS.map(lv=>`<option value="${lv.n}">HSK ${LN(lv.n)}</option>`).join('');
+$('wLevel').onchange=drawCharList;
+$('wList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setChar(b.textContent,true)});
+$('wFind').addEventListener('input',()=>{const c=[...$('wFind').value].find(isHan);if(c)setChar(c,true)});
+const STROKES=[['㇐','横 héng','ขีดนอน ซ้ายไปขวา'],['㇑','竖 shù','ขีดตั้ง บนลงล่าง'],['㇒','撇 piě','เฉียงซ้ายลง'],['㇏','捺 nà','เฉียงขวาลง'],['㇔','点 diǎn','จุด'],['㇀','提 tí','ตวัดขึ้นขวา'],['㇕','折 zhé','หักมุม'],['㇚','钩 gōu','ตะขอ']];
+$('strokes').innerHTML=STROKES.map(s=>`<div><b class="hz">${s[0]}</b><span class="hz">${s[1]}</span><br><span class="small mute">${s[2]}</span></div>`).join('');
+const ORD=[['三','บนก่อนล่าง'],['川','ซ้ายก่อนขวา'],['十','ขีดนอนก่อนขีดตั้ง'],['人','เฉียงซ้ายก่อนเฉียงขวา'],['月','นอกก่อนใน'],['国','ใส่ของก่อนปิดประตู'],['小','กลางก่อนสองข้าง']];
+$('orders').innerHTML=ORD.map(o=>`<button data-c="${o[0]}"><span class="hz">${o[0]}</span><span>${o[1]}</span></button>`).join('');
+$('orders').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setChar(b.dataset.c,true);$('writer').scrollIntoView({block:'center'})}});
+
+/* ---------- routing ---------- */
+const VIEWS=['home','lessons','grammar','review','pinyin','writing','vocab','rewards'];
+async function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);
+ if(v==='home')renderHome();
+ if(v==='lessons'&&(!S||S.step==='end'))showList();
+ if(v==='grammar'&&(!G||G.step==='end'))gShowList();
+ if(v==='review')showReview();
+ if(v==='rewards')renderRewards();
+ $('cheer').textContent=CHEERS[Math.floor(Math.random()*CHEERS.length)];
+ if(v==='vocab')renderVocab();
+ if(v==='writing'&&!writer){await loadLv(1);drawCharList();setChar('学',false)}
+ if(v==='pinyin'&&!tgPool.length){const d=await loadLv(1),d2=await loadLv(2);tgPool=[...d,...d2].flatMap(ls=>ls.w).filter(w=>w[0].length===1&&toneOf(w[1])<5)}}
+addEventListener('hashchange',route);
+
+(async()=>{
+ const hz=$('heroW'),sz=hz.clientWidth||300;
+ const hw=HanziWriter.create(hz,'学',{width:sz,height:sz,padding:sz*.08,showOutline:true,strokeColor:'#3a2a3f',radicalColor:'#ec4a7a',outlineColor:'#f6e4ec',strokeAnimationSpeed:.9,delayBetweenStrokes:180,charDataLoader:loader});
+ const loop=()=>hw.animateCharacter({onComplete:()=>setTimeout(loop,2200)});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)loop();else hw.showCharacter();
+ renderHome();route();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pyIn,#vSearch,#wFind').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
