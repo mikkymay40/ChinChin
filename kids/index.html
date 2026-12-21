@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Wonder World</title>
-<meta name="claude:search" content="เว็บแอปเรียนรู้สำหรับเด็กประถม ป.1–ป.6 ฝึกทำแบบฝึกหัด 5 วิชา ภาษาไทย คณิตศาสตร์ ภาษาอังกฤษ วิทยาศาสตร์ และสังคมศึกษา มีโจทย์สุ่มไม่ซ้ำหลายรูปแบบ ทั้งเลือกตอบ พิมพ์ตัวเลข จับคู่ เรียงคำ สะกดคำ และฟังเสียง พร้อมระบบปรับระดับความยาก ภารกิจรายวัน สะสมดาวและเหรียญ สติกเกอร์ เหรียญตรา ห้องเลี้ยงสัตว์ ห้องระบายสี มินิเกม ห้องสอบจำลอง และมุมผู้ปกครอง หน้าตาสีพาสเทลน่ารักแบบเกม มีเกาะลอยฟ้าและมาสคอตสัตว์ตัวกลม คล้ายแอปเกมการศึกษาสำหรับเด็ก">
+<meta name="claude:search" content="เว็บแอปเรียนรู้สำหรับเด็กประถม ป.1–ป.6 ภาพการ์ตูน 2D สีพาสเทลมีเส้นขอบ มาสคอตกระต่าย หมี แมวโบว์ม่วง ลูกเจี๊ยบ จิ้งจอก แบบฝึกหัด 5 วิชา ไทย คณิต อังกฤษ วิทย์ สังคม พร้อมเสียงอ่านโจทย์แบบเสียงเด็กน่ารัก ปรับความเร็วได้ มินิเกม ห้องศิลปะ สัตว์เลี้ยง ห้องสอบจำลอง และมุมผู้ปกครอง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#fff6e6,#1b1730);--card:light-dark(#ffffff,#2a2442);--soft:light-dark(#fbf3e4,#231e38);--line:light-dark(#efe3cf,#3b3358);
@@ -23,7 +23,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Mali,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Mali,"Noto Sans Thai","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -99,7 +99,8 @@ nav.tabs a.on svg{transform:translateY(-2px)}
 /* world page */
 .wband{padding:22px 0 18px}
 .wband .row h1{flex:1}
-.wmark{width:72px;height:72px;border-radius:22px;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:28px;box-shadow:var(--sh)}
+.wmark{width:72px;height:72px;border-radius:22px;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:28px;box-shadow:0 4px 0 var(--ol);border:var(--olw) solid var(--ol);flex:none}
+@media(max-width:560px){.wmark{width:56px;height:56px;font-size:22px;border-radius:18px}}
 .gsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .gsel button{min-width:56px;min-height:44px;border-radius:14px;background:var(--card);font-weight:700;border:2px solid transparent}
 .gsel button.on{border-color:currentColor;background:var(--acc);color:#fff}
@@ -155,7 +156,7 @@ nav.tabs a.on svg{transform:translateY(-2px)}
 .note{display:inline-grid;place-items:center;width:108px;height:58px;border-radius:8px;background:var(--c);border:3px solid #0002;font-weight:700;font-size:24px;color:#2a2238;line-height:1}
 .choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:16px}
 .choices.two{grid-template-columns:1fr 1fr}
-.ch{min-height:64px;padding:10px 14px;border-radius:18px;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:21px;font-weight:600;transition:transform .08s}
+.ch{min-height:64px;padding:10px 14px;border-radius:18px;background:var(--card);border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol);font-size:21px;font-weight:600;transition:transform .08s}
 .ch:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .ch.sym{font-size:36px;font-weight:700}
 .ch.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 5px 0 var(--ok)}
@@ -200,7 +201,7 @@ nav.tabs a.on svg{transform:translateY(-2px)}
 .bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
 .tally{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.tally div{background:var(--card);border-radius:18px;padding:10px 18px;box-shadow:var(--sh);font-weight:600}
+.tally div{background:var(--card);border-radius:18px;padding:10px 18px;border:2px solid var(--ol);box-shadow:0 3px 0 var(--ol);font-weight:600}
 .tally b{display:block;font-size:30px}
 
 /* confetti & toast */
@@ -301,6 +302,64 @@ input[type=text],input[type=number]{width:100%;min-height:52px;font-size:20px;pa
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .critter{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== 2D cartoon layer: outlines, icons, mascots, decor ===== */
+:root{--ol:light-dark(#4b3b5c,#0e0b1a);--olw:3px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23c9a7e8' stroke-width='2.5' stroke-linejoin='round' opacity='.35'%3E%3Cpath d='M40 30l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z'/%3E%3Cpath d='M150 70q0-12 12-12q4-10 16-6q12-2 14 10q10 2 8 12h-48q-6 0-2-4z' stroke='%2393c9f0'/%3E%3Cpath d='M70 160q8 0 8-8q0 8 8 8q-8 0-8 8q0-8-8-8z' stroke='%23ffb38a'/%3E%3C/g%3E%3Cg fill='%23f5b5c8' opacity='.35'%3E%3Ccircle cx='120' cy='130' r='4'/%3E%3Ccircle cx='190' cy='190' r='3'/%3E%3Ccircle cx='20' cy='110' r='3'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+.ico{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;flex:none;overflow:visible}
+.ico.big{width:64px;height:64px}
+.ico.off{filter:grayscale(1);opacity:.35}
+.card,.topic,.world,.place,.gtile,.item,.boss,.modal .card,.qcard,.tutor .say,.toast{border:var(--olw) solid var(--ol)!important}
+.card,.topic,.world,.place,.boss,.qcard{box-shadow:0 5px 0 var(--ol)}
+.btn{border:var(--olw) solid var(--ol);box-shadow:0 5px 0 var(--ol)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ol)}
+.btn.alt{box-shadow:0 5px 0 var(--ol)}
+.chip{border:2px solid var(--ol)}
+.chip .ico{width:1.25em;height:1.25em}
+.place .pic,.gtile .pic,.topic .ic{border:var(--olw) solid var(--ol)}
+.place .pic .pic-i,.gtile .pic .ico{width:52px;height:52px}
+.topic .ic .tic{width:40px;height:40px}
+.item .ico.e{width:46px;height:46px}
+.item svg.ico{width:46px;height:46px}
+.hearts .ico{width:34px;height:34px}
+.toast .ico{width:30px;height:30px}
+.spk{border:var(--olw) solid var(--ol);display:grid;place-items:center;background:light-dark(#fff0b8,#3b3216)}
+.spk .ico{width:30px;height:30px}
+.qpic{display:grid;place-items:center;padding:6px}.qbig{width:clamp(90px,22vw,130px)!important;height:clamp(90px,22vw,130px)!important}
+nav.tabs{border-top:var(--olw) solid var(--ol)}
+nav.tabs a .nav-i{width:34px;height:34px;transition:transform .15s;filter:saturate(.75);opacity:.8}
+nav.tabs a.on .nav-i{transform:translateY(-3px) scale(1.12);filter:none;opacity:1}
+nav.tabs a.on{color:var(--ink)}
+header.top{border-bottom:var(--olw) solid var(--ol)}
+.world{position:relative;overflow:hidden}
+.wpic{position:relative;display:block}
+.wpic .isl{width:100%;height:clamp(84px,19vw,116px)}
+.wpic .wm{position:absolute;right:-4px;bottom:-6px;width:44%;max-width:72px}
+.wpic .wm svg{width:100%;height:auto}
+.world:hover .wm{animation:hop .5s}
+@keyframes hop{50%{transform:translateY(-8px) rotate(-6deg)}}
+.wband{border-bottom:var(--olw) solid var(--ol);position:relative;overflow:hidden}
+.wband.deco::before,.wband.deco::after{content:"";position:absolute;pointer-events:none;background:#fff;border:var(--olw) solid var(--ol);border-radius:999px;opacity:.85}
+.wband.deco::before{width:80px;height:26px;right:6%;top:-8px;opacity:.7}
+.wband.deco::after{width:50px;height:18px;left:-14px;bottom:22px;opacity:.6}
+.wtop{display:flex;align-items:flex-end;gap:16px;position:relative;z-index:1}
+.wtxt{flex:1}
+.guide{display:flex;align-items:flex-end;gap:4px;flex:none}
+.guide svg{width:clamp(90px,16vw,130px);height:auto}
+.gb{position:relative;background:#fff;color:#3a2f4f;border:var(--olw) solid var(--ol);border-radius:20px;padding:8px 14px;font-weight:700;max-width:170px;margin-bottom:60px;font-size:16px;line-height:1.3}
+.gb::after{content:"";position:absolute;right:-12px;bottom:14px;border:8px solid transparent;border-left:12px solid var(--ol)}
+.wband .gsel{position:relative;z-index:1;margin-top:12px}
+@media(max-width:560px){.guide svg{width:84px}.gb{display:none}.wtop{align-items:center}}
+.boss>svg{width:110px;height:auto;flex:none}
+.critter.talk{animation:talk .35s infinite alternate}
+@keyframes talk{to{transform:translateY(-3px) scale(1.02)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--soft);border:var(--olw) solid var(--ol);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--math);color:var(--ink);box-shadow:0 3px 0 var(--ol)}
+select{min-height:46px;border-radius:14px;border:var(--olw) solid var(--ol);background:var(--card);padding:0 12px;width:100%;margin-top:6px}
+.chestbtn .ico{width:54px;height:54px}
+.lvl .ico{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:reduce){.critter.talk,.world:hover .wm{animation:none}}
 </style>
 </head>
 <body>

@@ -7,36 +7,46 @@ const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 const dkey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const GN = g => `ป.${g}`;
 const SUB = Object.fromEntries(SUBJ.map(s => [s.id, s]));
+const ic = (n, c) => ART.icon(n, c || 'ico');
+const MASCOT = { thai: 'bunny', math: 'bear', eng: 'cat', sci: 'chick', soc: 'fox' };
+const TICON = { 'm-count': 't:12', 'm-compare': 'scale', 'm-add': 't:+', 'm-sub': 't:−', 'm-pattern': 'puzzle', 'm-shape': 'shapes', 'm-money': 'coin', 'm-mul': 't:×', 'm-div': 't:÷', 'm-clock': 'clock', 'm-word': 'book', 'm-place': 't:100', 'm-frac': 'pie', 'm-area': 'ruler', 'm-dec': 't:0.5', 'm-pct': 't:%', 'm-eq': 't:x=?', 'm-ooo': 't:( )', 'm-gcd': 't:÷×',
+  't-cons': 't:ก', 't-vowel': 't:า', 't-picword': 'flower', 't-tone': 't:่ ้', 't-anto': 't:↔', 't-rhyme': 'music', 't-class': 'tag', 't-sentence': 'blocks', 't-read': 'book', 't-spell': 'pencil', 't-idiom': 'chat', 't-royal': 'crown',
+  'e-abc': 't:Aa', 'e-vocab': 'apple', 'e-color': 'palette', 'e-num': 't:10', 'e-listen': 'speaker', 'e-spell': 'blocks', 'e-opp': 't:⇄', 'e-gram': 'pencil', 'e-sent': 'chat',
+  's-living': 'leaf', 's-sense': 'eye', 's-plant': 'flower', 's-animal': 'paw', 's-food': 'apple', 's-body': 'heart', 's-matter': 'drop', 's-earth': 'globe', 's-planet': 'planet', 's-energy': 'bulb',
+  'o-thai': 'flag', 'o-good': 'kid', 'o-holiday': 'calendar', 'o-map': 'compass', 'o-money': 'piggy', 'o-region': 'map', 'o-history': 'castle', 'o-asean': 'globe' };
+const SUBC = { thai: '#ddf1ff', math: '#fff0b8', eng: '#e4f2d8', sci: '#fbe1e9', soc: '#e8ddf8' };
+const tIcon = t => ic(TICON[t.id] || 'star', 'ico tic');
 
 /* ---------- state ---------- */
 const KEY = 'lww-v1';
 const fresh = () => ({ v: 1, setup: false, name: '', pet: 'fox', grade: 1, stars: 0, coins: 30, lv: {}, stat: {}, days: {}, diff: {},
   mission: { date: '', lv: 0, correct: 0, subj: [], game: 0, fed: 0, claimed: false },
-  stickers: [], care: { full: 80, happy: 80, t: Date.now(), owned: [], wear: [], fed: 0 }, gallery: [], games: 0, exams: [], sound: true, goal: 20, total: 0 });
+  stickers: [], care: { full: 80, happy: 80, t: Date.now(), owned: [], wear: [], fed: 0 }, gallery: [], games: 0, exams: [], sound: true, goal: 20, total: 0,
+  voice: { style: 'kid', slow: false, auto: null, cheer: true, th: '', en: '' } });
 let S = fresh();
-const load = (o) => { if (o && typeof o === 'object') S = Object.assign(fresh(), o, { care: Object.assign(fresh().care, o.care || {}), mission: Object.assign(fresh().mission, o.mission || {}) }); };
+const load = (o) => { if (o && typeof o === 'object') S = Object.assign(fresh(), o, { care: Object.assign(fresh().care, o.care || {}), mission: Object.assign(fresh().mission, o.mission || {}), voice: Object.assign(fresh().voice, o.voice || {}) }); };
 try { const raw = localStorage.getItem(KEY); if (raw) load(JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const STICKERS = [['🦄', 'ยูนิคอร์น'], ['🌈', 'สายรุ้ง'], ['🍩', 'โดนัท'], ['🚀', 'จรวด'], ['🐳', 'วาฬ'], ['🌻', 'ทานตะวัน'], ['🧁', 'คัพเค้ก'], ['🦖', 'ไดโนเสาร์'], ['🎠', 'ม้าหมุน'], ['🐙', 'ปลาหมึก'], ['🍉', 'แตงโม'], ['🪐', 'ดาวเสาร์'], ['🦋', 'ผีเสื้อ'], ['🎈', 'ลูกโป่ง'], ['🐼', 'แพนด้า'], ['🍓', 'สตรอว์เบอร์รี'], ['🦕', 'คอยาว'], ['🎨', 'จานสี'], ['🐧', 'เพนกวิน'], ['🌙', 'พระจันทร์'], ['🦁', 'สิงโต'], ['🍦', 'ไอศกรีม'], ['🐢', 'เต่าน้อย'], ['🏰', 'ปราสาท'], ['🦉', 'นกฮูก'], ['🎁', 'กล่องของขวัญ'], ['🐬', 'โลมา'], ['🌟', 'ดาวประกาย'], ['🐝', 'ผึ้งน้อย'], ['👑', 'มงกุฎ']];
 const subjCorrect = id => Object.entries(S.stat).filter(([t]) => TOPICS[t]?.subj === id).reduce((a, [, v]) => a + v.c, 0);
 const BADGES = [
-  ['🚩', 'นักผจญภัยมือใหม่', 'ผ่านด่านแรก', () => Object.keys(S.lv).length >= 1],
-  ['ก', 'หนอนหนังสือ', 'ตอบภาษาไทยถูก 50 ข้อ', () => subjCorrect('thai') >= 50],
-  ['🔢', 'ยอดนักคิดเลข', 'ตอบคณิตถูก 50 ข้อ', () => subjCorrect('math') >= 50],
-  ['A', 'English Star', 'ตอบอังกฤษถูก 50 ข้อ', () => subjCorrect('eng') >= 50],
-  ['🔬', 'นักวิทย์น้อย', 'ตอบวิทย์ถูก 50 ข้อ', () => subjCorrect('sci') >= 50],
-  ['🌏', 'พลเมืองดี', 'ตอบสังคมถูก 50 ข้อ', () => subjCorrect('soc') >= 50],
-  ['💯', 'ร้อยข้อ', 'ตอบถูกรวม 100 ข้อ', () => S.total >= 100],
-  ['🏆', 'ห้าร้อยข้อ', 'ตอบถูกรวม 500 ข้อ', () => S.total >= 500],
-  ['🔥', 'ไฟลุก 3 วัน', 'เรียนติดกัน 3 วัน', () => streak() >= 3],
-  ['☄️', 'ไฟลุก 7 วัน', 'เรียนติดกัน 7 วัน', () => streak() >= 7],
-  ['⭐', 'นักล่าดาว', 'สะสมดาว 50 ดวง', () => S.stars >= 50],
-  ['📒', 'นักสะสม', 'มีสติกเกอร์ 10 แผ่น', () => S.stickers.length >= 10],
-  ['💗', 'เพื่อนรักสัตว์', 'ให้อาหารสัตว์เลี้ยง 10 ครั้ง', () => S.care.fed >= 10],
-  ['🎨', 'ศิลปินน้อย', 'บันทึกภาพวาด 1 ภาพ', () => S.gallery.length >= 1],
-  ['📝', 'พร้อมสอบ', 'ทำข้อสอบจำลองครบ 1 ชุด', () => S.exams.length >= 1],
-  ['🎮', 'เซียนเกม', 'เล่นมินิเกม 5 ครั้ง', () => S.games >= 5]
+  ['flag', 'นักผจญภัยมือใหม่', 'ผ่านด่านแรก', () => Object.keys(S.lv).length >= 1],
+  ['t:ก', 'หนอนหนังสือ', 'ตอบภาษาไทยถูก 50 ข้อ', () => subjCorrect('thai') >= 50],
+  ['t:123', 'ยอดนักคิดเลข', 'ตอบคณิตถูก 50 ข้อ', () => subjCorrect('math') >= 50],
+  ['t:ABC', 'English Star', 'ตอบอังกฤษถูก 50 ข้อ', () => subjCorrect('eng') >= 50],
+  ['flask', 'นักวิทย์น้อย', 'ตอบวิทย์ถูก 50 ข้อ', () => subjCorrect('sci') >= 50],
+  ['globe', 'พลเมืองดี', 'ตอบสังคมถูก 50 ข้อ', () => subjCorrect('soc') >= 50],
+  ['t:100', 'ร้อยข้อ', 'ตอบถูกรวม 100 ข้อ', () => S.total >= 100],
+  ['trophy', 'ห้าร้อยข้อ', 'ตอบถูกรวม 500 ข้อ', () => S.total >= 500],
+  ['fire', 'ไฟลุก 3 วัน', 'เรียนติดกัน 3 วัน', () => streak() >= 3],
+  ['rocket', 'ไฟลุก 7 วัน', 'เรียนติดกัน 7 วัน', () => streak() >= 7],
+  ['star', 'นักล่าดาว', 'สะสมดาว 50 ดวง', () => S.stars >= 50],
+  ['book', 'นักสะสม', 'มีสติกเกอร์ 10 แผ่น', () => S.stickers.length >= 10],
+  ['heart', 'เพื่อนรักสัตว์', 'ให้อาหารสัตว์เลี้ยง 10 ครั้ง', () => S.care.fed >= 10],
+  ['palette', 'ศิลปินน้อย', 'บันทึกภาพวาด 1 ภาพ', () => S.gallery.length >= 1],
+  ['paper', 'พร้อมสอบ', 'ทำข้อสอบจำลองครบ 1 ชุด', () => S.exams.length >= 1],
+  ['game', 'เซียนเกม', 'เล่นมินิเกม 5 ครั้ง', () => S.games >= 5]
 ];
 const haveBadge = new Set(BADGES.filter(b => b[3]()).map(b => b[1]));
 function checkBadges() {
@@ -52,7 +62,7 @@ function mission() {
   if (S.mission.date !== dkey()) S.mission = { date: dkey(), lv: 0, correct: 0, subj: [], game: 0, fed: 0, claimed: false };
   return S.mission;
 }
-const MISSIONS = () => [['📘', 'ผ่านแบบฝึก 3 ด่าน', 3, m => m.lv], ['✅', `ตอบถูก ${S.goal} ข้อ`, S.goal, m => m.correct], ['🌈', 'ฝึก 3 วิชาที่ต่างกัน', 3, m => m.subj.length], ['🎮', 'เล่นมินิเกม 1 ครั้ง', 1, m => m.game], ['🍎', 'ให้อาหารสัตว์เลี้ยง', 1, m => m.fed]];
+const MISSIONS = () => [['book', 'ผ่านแบบฝึก 3 ด่าน', 3, m => m.lv], ['check', `ตอบถูก ${S.goal} ข้อ`, S.goal, m => m.correct], ['rainbow', 'ฝึก 3 วิชาที่ต่างกัน', 3, m => m.subj.length], ['game', 'เล่นมินิเกม 1 ครั้ง', 1, m => m.game], ['apple', 'ให้อาหารสัตว์เลี้ยง', 1, m => m.fed]];
 const missionsDone = () => { const m = mission(); return MISSIONS().filter(x => x[3](m) >= x[2]).length; };
 function grantSticker() {
   const left = STICKERS.filter(s => !S.stickers.includes(s[0]));
@@ -82,15 +92,53 @@ function tone(seq) {
   } catch (e) {}
 }
 const SFX = { ok: () => tone([[660, .12], [880, .18]]), no: () => tone([[300, .18, 'triangle'], [240, .25, 'triangle']]), tap: () => tone([[520, .06]]), win: () => tone([[523, .14], [659, .14], [784, .14], [1046, .3]]), pop: () => tone([[900, .07], [1200, .06]]) };
+/* voice: the device's own speech voices, tuned to sound like a bright, friendly child */
 const canSay = 'speechSynthesis' in window;
-function say(t, l) {
-  if (!canSay) return;
+let VOICES = [];
+const loadVoices = () => { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) {} };
+if (canSay) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {} }
+const VSTYLE = { kid: { p: 1.6, r: .95, n: 'เสียงเด็กน่ารัก' }, sis: { p: 1.25, r: .95, n: 'เสียงพี่สาวใจดี' }, calm: { p: 1, r: .92, n: 'เสียงปกติ' } };
+const vLang = v => v.lang.replace('_', '-').toLowerCase();
+const voicesFor = lg => VOICES.filter(v => vLang(v).startsWith(lg));
+function pickVoice(lg) {
+  const vs = voicesFor(lg), want = S.voice[lg];
+  if (want) { const v = vs.find(v => v.name === want); if (v) return v; }
+  const sc = v => { const n = v.name; let k = 0;
+    if (/female|woman|girl|หญิง|kanya|premwadee|narisa|achara|samantha|karen|moira|tessa|zira|aria|jenny|ava|allison|susan|serena|libby|sonia|emma|ana\b/i.test(n)) k += 4;
+    if (/natural|neural|enhanced|premium|online/i.test(n)) k += 3;
+    if (/google/i.test(n)) k += 2;
+    if (/\b(male|man)\b|pattara|niwat|daniel|fred|alex|david|mark|guy|ryan|thomas/i.test(n) && !/female/i.test(n)) k -= 5;
+    if (lg === 'en' && /en-us/.test(vLang(v))) k += 1;
+    return k; };
+  return vs.slice().sort((a, b) => sc(b) - sc(a))[0];
+}
+const autoRead = () => S.voice.auto === null ? S.grade <= 2 : S.voice.auto;
+function say(t, l, o = {}) {
+  if (!canSay || !t) return;
   try {
-    const u = new SpeechSynthesisUtterance(t); u.lang = l; u.rate = l === 'th-TH' ? .9 : .8;
-    const v = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').toLowerCase().startsWith(l.slice(0, 2).toLowerCase()));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    const lg = (l || (/[\u0E00-\u0E7F]/.test(t) ? 'th-TH' : 'en-US')).slice(0, 2).toLowerCase();
+    const st = VSTYLE[S.voice.style] || VSTYLE.kid;
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = lg === 'th' ? 'th-TH' : 'en-US';
+    u.pitch = st.p; u.rate = st.r * (S.voice.slow ? .78 : 1) * (lg === 'en' ? .9 : 1); u.volume = 1;
+    const v = pickVoice(lg); if (v) u.voice = v;
+    const el = document.querySelector('.tutor .critter, .guide .critter');
+    u.onstart = () => el?.classList.add('talk'); u.onend = u.onerror = () => el?.classList.remove('talk');
+    if (!o.queue) speechSynthesis.cancel();
+    speechSynthesis.speak(u);
   } catch (e) {}
+}
+/* turn a question into words a child hears clearly */
+function speakable(h) {
+  return strip(String(h || '').replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' เศษ $1 ส่วน $2 '))
+    .replace(/_{2,}|\?(?=\s|$)/g, m => m[0] === '_' ? ' ช่องว่าง ' : m)
+    .replace(/×/g, ' คูณ ').replace(/÷/g, ' หาร ').replace(/−/g, ' ลบ ').replace(/\+/g, ' บวก ').replace(/=/g, ' เท่ากับ ').replace(/[“”"]/g, ' ');
+}
+function readQ(q) {
+  let t = speakable(q.p);
+  if (q.v && /class="eq"/.test(q.v)) t += ' ' + speakable(q.v).replace(/\?/g, ' เท่าไร ');
+  say(t, /[\u0E00-\u0E7F]/.test(t) ? 'th-TH' : 'en-US');
+  if (q.say && !/passage/.test(q.v || '')) say(q.say.t, q.say.l, { queue: 1 });
 }
 function confetti(n = 60) {
   const box = document.createElement('div'); box.className = 'conf';
@@ -98,14 +146,14 @@ function confetti(n = 60) {
   box.innerHTML = Array.from({ length: n }, () => `<i style="left:${R(0, 100)}%;background:${pick(cols)};animation-delay:${Math.random() * .4}s;animation-duration:${1.2 + Math.random()}s"></i>`).join('');
   document.body.append(box); setTimeout(() => box.remove(), 2600);
 }
-function toast(msg, sym = '⭐') {
-  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<span style="font-size:26px">${sym}</span>${esc(msg)}`;
+function toast(msg, sym = 'star') {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `${ART.ICONS[sym] || sym.startsWith('t:') ? ic(sym, 'ico big') : `<span style="font-size:28px">${sym}</span>`}${esc(msg)}`;
   document.body.append(t); setTimeout(() => t.remove(), 2800);
 }
 
 /* ---------- chrome ---------- */
 function stats() {
-  $('#stats').innerHTML = `<span class="chip" title="ดาว">⭐ ${S.stars}</span><span class="chip" title="เหรียญ">🪙 ${S.coins}</span><span class="chip" title="เรียนติดกัน">🔥 ${streak()}</span><span class="chip">${GN(S.grade)}</span>`;
+  $('#stats').innerHTML = `<span class="chip" title="ดาว">${ic('star')} ${S.stars}</span><span class="chip" title="เหรียญ">${ic('coin')} ${S.coins}</span><span class="chip" title="เรียนติดกัน">${ic('fire')} ${streak()}</span><span class="chip">${GN(S.grade)}</span>`;
   $('#logo-pet').innerHTML = ART.critter(S.pet, { acc: S.care.wear });
 }
 const V = $('#view');
@@ -124,6 +172,8 @@ function route() {
   if (!S.setup) setup();
 }
 addEventListener('hashchange', route);
+{ const NI = { home: 'house', games: 'game', pet: 'paw', rewards: 'trophy', me: 'kid' };
+  document.querySelectorAll('nav.tabs a[data-v]').forEach(a => { const sv = a.querySelector('svg'); if (sv) sv.outerHTML = ic(NI[a.dataset.v] || 'star', 'ico nav-i'); }); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === (location.hash || '#home')) { e.preventDefault(); route(); } });
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 
@@ -136,7 +186,7 @@ function setup() {
   if ($('.modal')) return;
   const m = document.createElement('div'); m.className = 'modal';
   let pet = S.pet, g = S.grade;
-  m.innerHTML = `<div class="card"><h2>ยินดีต้อนรับสู่ Little Wonder World! 🌈</h2>
+  m.innerHTML = `<div class="card"><h2 class="row">${ic('rainbow', 'ico big')} ยินดีต้อนรับสู่ Little Wonder World!</h2>
     <label>ชื่อเล่นของหนู<input type="text" id="setup-name" maxlength="16" placeholder="เช่น น้องข้าวหอม" value="${esc(S.name)}"></label>
     <div><b>เลือกเพื่อนคู่ใจ</b><div class="pets" id="sp">${petPicker(pet)}</div></div>
     <div><b>เรียนชั้นไหน</b><div class="gsel" id="sg">${gradePicker(g)}</div></div>
@@ -149,11 +199,15 @@ function setup() {
 
 /* ---------- home ---------- */
 function islandMini(s) {
-  return `<svg viewBox="-70 -60 140 140" aria-hidden="true"><ellipse cx="0" cy="62" rx="40" ry="6" fill="#0001"/>
-    <path d="M-60 0 Q-50 50 -10 64 Q0 80 10 64 Q50 50 60 0Z" fill="#c79a6c"/><ellipse cx="0" cy="0" rx="62" ry="16" fill="#8fd694"/>
-    <circle cx="-40" cy="-14" r="12" fill="#5cbf6a"/><circle cx="44" cy="-10" r="9" fill="#79d486"/>
-    <rect x="-24" y="-52" width="48" height="44" rx="12" fill="#fff" stroke="var(--${s.id}-i)" stroke-width="4"/>
-    <text x="0" y="-21" text-anchor="middle" font-size="${s.mark.length > 2 ? 17 : 24}" font-weight="700" fill="var(--${s.id}-i)" font-family="Mali,sans-serif">${s.mark}</text></svg>`;
+  const O = ART.OL;
+  return `<svg class="isl" viewBox="-70 -60 140 140" aria-hidden="true"><ellipse cx="0" cy="66" rx="40" ry="6" fill="#0001"/>
+    <path d="M-60 0 Q-50 50 -10 64 Q0 80 10 64 Q50 50 60 0Z" fill="#d7a878" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-40 24 q8 6 16 0M10 34 q8 6 16 0" fill="none" stroke="#b98757" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="62" ry="16" fill="#9ee09f" stroke="${O}" stroke-width="3"/>
+    <circle cx="-42" cy="-12" r="11" fill="#6cc97a" stroke="${O}" stroke-width="3"/><circle cx="46" cy="-8" r="8" fill="#ffd1dc" stroke="${O}" stroke-width="3"/><circle cx="46" cy="-8" r="3" fill="#ffd84d"/>
+    <rect x="-24" y="-52" width="48" height="44" rx="14" fill="#fff" stroke="${O}" stroke-width="3"/>
+    <text x="0" y="-21" text-anchor="middle" font-size="${s.mark.length > 2 ? 17 : 24}" font-weight="700" fill="var(--${s.id}-i)" font-family="Mali,sans-serif">${s.mark}</text>
+    ${ART.sparkle(-56, -40, 7, '#ffd84d')}${ART.sparkle(56, -46, 5, '#fff')}</svg>`;
 }
 const topicsFor = (sid, g) => SUB[sid].topics.filter(t => g >= t.g[0] && g <= t.g[1]);
 const starsIn = (sid, g) => { let got = 0, max = 0; for (const t of topicsFor(sid, g)) for (let d = 1; d <= 3; d++) { max += 3; got += S.lv[`${t.id}:${g}:${d}`] || 0; } return [got, max]; };
@@ -161,31 +215,31 @@ function home() {
   const m = mission(), done = missionsDone(), all = MISSIONS().length;
   V.innerHTML = `
   <section class="hero">${ART.hero(S.pet, S.care.wear)}
-    <div class="hi"><div class="wrap"><div class="bubble"><h1>สวัสดี ${esc(S.name)}! 🌈</h1><p>วันนี้เราจะไปผจญภัยที่ไหนกันดี?</p></div></div></div>
+    <div class="hi"><div class="wrap"><div class="bubble"><h1>สวัสดี ${esc(S.name)}! ${ic('rainbow', 'ico big')}</h1><p>วันนี้เราจะไปผจญภัยที่ไหนกันดี?</p></div></div></div>
   </section>
   <div class="wrap">
     <section class="sec"><div class="card mission">
       <div class="row"><h3 style="flex:1">ภารกิจวันนี้</h3><span class="chip" style="background:var(--okbg);color:var(--ok)">${done}/${all} สำเร็จ</span></div>
       <div class="mbar"><i style="width:${done / all * 100}%"></i></div>
-      <div class="mlist">${MISSIONS().map(([e, t, goal, f]) => { const v = Math.min(goal, f(m)); return `<div class="mitem ${v >= goal ? 'done' : ''}"><span class="tick">${v >= goal ? '✓' : e}</span>${t}<span class="n">${v}/${goal}</span></div>`; }).join('')}</div>
-      ${done === all && !m.claimed ? `<button class="btn" id="chest">🎁 เปิดหีบสมบัติ!</button>` : m.claimed ? `<p class="mute">เปิดหีบสมบัติวันนี้แล้ว พรุ่งนี้มาใหม่นะ ✨</p>` : `<p class="mute">ทำอีก ${all - done} ภารกิจ รับหีบสมบัติ! 🎁</p>`}
+      <div class="mlist">${MISSIONS().map(([e, t, goal, f]) => { const v = Math.min(goal, f(m)); return `<div class="mitem ${v >= goal ? 'done' : ''}"><span class="tick">${ic(v >= goal ? 'check' : e)}</span>${t}<span class="n">${v}/${goal}</span></div>`; }).join('')}</div>
+      ${done === all && !m.claimed ? `<button class="btn chestbtn" id="chest">${ic('chest', 'ico big')} เปิดหีบสมบัติ!</button>` : m.claimed ? `<p class="mute">เปิดหีบสมบัติวันนี้แล้ว พรุ่งนี้มาใหม่นะ ✨</p>` : `<p class="mute row">${ic('chest', 'ico big')} ทำอีก ${all - done} ภารกิจ รับหีบสมบัติ!</p>`}
     </div></section>
     <section class="sec"><h2>เลือกโลกที่อยากสำรวจ</h2>
-      <div class="worlds">${SUBJ.map(s => { const [got, max] = starsIn(s.id, S.grade); return `<a class="world w-${s.id}" href="#${s.id}">${islandMini(s)}<b>${s.name}</b><small>${s.sub}</small><span class="pp">⭐ ${got}/${max}</span></a>`; }).join('')}</div>
+      <div class="worlds">${SUBJ.map(s => { const [got, max] = starsIn(s.id, S.grade); return `<a class="world w-${s.id}" href="#${s.id}"><span class="wpic">${islandMini(s)}<span class="wm">${ART.critter(MASCOT[s.id])}</span></span><b>${s.name}</b><small>${s.sub}</small><span class="pp">⭐ ${got}/${max}</span></a>`; }).join('')}</div>
     </section>
     <section class="sec"><h2>สถานที่พิเศษ</h2>
       <div class="places">
         <a class="place" href="#pet"><span class="pic" style="background:var(--sci)">${ART.critter(S.pet, { mood: petMood(), acc: S.care.wear })}</span>ห้องสัตว์เลี้ยง<small>ให้อาหาร แต่งตัว</small></a>
-        <a class="place" href="#art"><span class="pic" style="background:var(--math)">🖍️</span>ห้องศิลปะ<small>ระบายสี วาดภาพ</small></a>
-        <a class="place" href="#games"><span class="pic" style="background:var(--thai)">🎈</span>มินิเกม<small>เล่นสนุก ได้เหรียญ</small></a>
-        <a class="place" href="#exam"><span class="pic" style="background:var(--eng)">📝</span>ห้องสอบจำลอง<small>ข้อสอบ ${GN(S.grade)}</small></a>
-        <a class="place" href="#parent"><span class="pic" style="background:var(--soc)">👪</span>มุมผู้ปกครอง<small>ดูพัฒนาการ</small></a>
+        <a class="place" href="#art"><span class="pic" style="background:var(--math)">${ic('palette', 'ico pic-i')}</span>ห้องศิลปะ<small>ระบายสี วาดภาพ</small></a>
+        <a class="place" href="#games"><span class="pic" style="background:var(--thai)">${ic('balloon', 'ico pic-i')}</span>มินิเกม<small>เล่นสนุก ได้เหรียญ</small></a>
+        <a class="place" href="#exam"><span class="pic" style="background:var(--eng)">${ic('paper', 'ico pic-i')}</span>ห้องสอบจำลอง<small>ข้อสอบ ${GN(S.grade)}</small></a>
+        <a class="place" href="#parent"><span class="pic" style="background:var(--soc)">${ic('family', 'ico pic-i')}</span>มุมผู้ปกครอง<small>ดูพัฒนาการ</small></a>
       </div>
     </section>
   </div>`;
   $('.hero .critter')?.setAttribute('aria-hidden', 'true');
   const c = $('#chest');
-  if (c) c.onclick = () => { m.claimed = true; S.coins += 30; const s = grantSticker(); save(); SFX.win(); confetti(); toast(s ? `ได้ 30 เหรียญ และสติกเกอร์ ${s[1]}!` : 'ได้ 30 เหรียญ!', s ? s[0] : '🪙'); checkBadges(); home(); stats(); };
+  if (c) c.onclick = () => { m.claimed = true; S.coins += 30; const s = grantSticker(); save(); SFX.win(); confetti(); toast(s ? `ได้ 30 เหรียญ และสติกเกอร์ ${s[1]}!` : 'ได้ 30 เหรียญ!', s ? s[0] : 'coin'); checkBadges(); home(); stats(); };
 }
 
 /* ---------- world ---------- */
@@ -194,23 +248,25 @@ function world(sid) {
   const done = ts.filter(t => S.lv[`${t.id}:${g}:1`]).length, bossOpen = done >= Math.ceil(ts.length / 2), bossSt = S.lv[`boss-${sid}:${g}:3`] || 0;
   const st = n => `<span class="st">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
   V.innerHTML = `
-  <section class="wband" style="background:var(--${sid})"><div class="wrap">
-    <div class="row"><span class="wmark" style="color:var(--${sid}-i)">${s.mark}</span><h1 style="color:var(--${sid}-i)">${s.name}</h1></div>
-    <p style="margin-top:8px">${s.sub} · แต่ละบทมี 3 ด่าน ผ่านด่านง่ายเพื่อเปิดด่านถัดไป</p>
+  <section class="wband deco" style="background:var(--${sid})"><div class="wrap wtop">
+    <div class="wtxt"><div class="row"><span class="wmark" style="color:var(--${sid}-i)">${s.mark}</span><h1 style="color:var(--${sid}-i)">${s.name}</h1></div>
+    <p style="margin-top:8px">${s.sub} · แต่ละบทมี 3 ด่าน ผ่านด่านง่ายเพื่อเปิดด่านถัดไป</p></div>
+    <div class="guide"><div class="gb">${['สวัสดีจ้า! มาเรียนด้วยกันนะ', 'พร้อมลุยหรือยัง?', 'วันนี้ทำได้แน่นอน!', 'เก็บดาวให้ครบเลย!'][R(0, 3)]}</div>${ART.critter(MASCOT[sid], { mood: 'joy' })}</div>
+    </div><div class="wrap">
     <div class="gsel" id="wg">${gradePicker(g)}</div>
   </div></section>
   <div class="wrap">
     <div class="topics">${ts.map(t => { const a = S.stat[t.id], pct = a && a.c + a.w ? Math.round(a.c / (a.c + a.w) * 100) : null;
-      return `<div class="topic"><div class="hd"><span class="ic" style="background:var(--${sid});color:var(--${sid}-i)">${t.icon}</span><div><b>${t.name}</b><span class="acc">${pct === null ? 'ยังไม่เคยฝึก' : `ตอบถูก ${pct}% · ระดับ ${['', 'ง่าย', 'กลาง', 'ยาก'][S.diff[t.id] || 1]}`}</span></div></div>
+      return `<div class="topic"><div class="hd"><span class="ic" style="background:var(--${sid})">${ic(TICON[t.id] || 'star', 'ico tic')}</span><div><b>${t.name}</b><span class="acc">${pct === null ? 'ยังไม่เคยฝึก' : `ตอบถูก ${pct}% · ระดับ ${['', 'ง่าย', 'กลาง', 'ยาก'][S.diff[t.id] || 1]}`}</span></div></div>
       <div class="lvls">${[1, 2, 3].map(d => { const n = S.lv[`${t.id}:${g}:${d}`] || 0, lock = d > 1 && !S.lv[`${t.id}:${g}:${d - 1}`];
-        return `<button class="lvl ${lock ? 'lock' : ''}" data-t="${t.id}" data-d="${d}" ${lock ? 'aria-disabled="true"' : ''}>${lock ? '🔒 ' : ''}${['', 'ง่าย', 'กลาง', 'ยาก'][d]}${st(n)}</button>`; }).join('')}</div></div>`; }).join('')}</div>
-    <div class="boss">${ART.critter('panda', { acc: ['crown'] })}<div style="flex:1"><h3>ด่านบอส: ${s.short} ${GN(g)}</h3><p class="mute">${bossOpen ? `รวมทุกบท 10 ข้อ ระดับยาก ${bossSt ? '· ' + '★'.repeat(bossSt) : ''}` : `ผ่านด่านง่ายให้ได้ ${Math.ceil(ts.length / 2)} บทเพื่อเปิด (ตอนนี้ ${done})`}</p></div>
-      <button class="btn sm" id="boss" ${bossOpen ? '' : 'disabled'}>${bossOpen ? 'ท้าบอส!' : '🔒'}</button></div>
+        return `<button class="lvl ${lock ? 'lock' : ''}" data-t="${t.id}" data-d="${d}" ${lock ? 'aria-disabled="true"' : ''}>${lock ? ic('lock') + ' ' : ''}${['', 'ง่าย', 'กลาง', 'ยาก'][d]}${st(n)}</button>`; }).join('')}</div></div>`; }).join('')}</div>
+    <div class="boss">${ART.critter(MASCOT[sid], { acc: ['crown'] })}<div style="flex:1"><h3>ด่านบอส: ${s.short} ${GN(g)}</h3><p class="mute">${bossOpen ? `รวมทุกบท 10 ข้อ ระดับยาก ${bossSt ? '· ' + '★'.repeat(bossSt) : ''}` : `ผ่านด่านง่ายให้ได้ ${Math.ceil(ts.length / 2)} บทเพื่อเปิด (ตอนนี้ ${done})`}</p></div>
+      <button class="btn sm" id="boss" ${bossOpen ? '' : 'disabled'}>${bossOpen ? 'ท้าบอส!' : ic('lock')}</button></div>
   </div>`;
   $('#wg').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; S.grade = +b.dataset.g; save(); stats(); world(sid); };
   V.querySelector('.topics').onclick = e => {
     const b = e.target.closest('.lvl'); if (!b) return;
-    if (b.classList.contains('lock')) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); toast('ผ่านด่านก่อนหน้าก่อนนะ', '🔒'); return; }
+    if (b.classList.contains('lock')) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); toast('ผ่านด่านก่อนหน้าก่อนนะ', 'lock'); return; }
     startPlay({ mode: 'level', topics: [b.dataset.t], d: +b.dataset.d, n: 8, sid });
   };
   const bb = $('#boss'); if (bb) bb.onclick = () => startPlay({ mode: 'boss', topics: ts.map(t => t.id), d: 3, n: 10, sid });
@@ -250,7 +306,7 @@ function genQ() {
 }
 function examTick() {
   const left = Math.max(0, P.end - Date.now()), el = $('#etime');
-  if (el) el.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+  if (el) el.innerHTML = `${ic('timer')} ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
   if (!left) { clearInterval(P.tick); while (P.log.length < P.n) P.log.push({ q: { p: '(หมดเวลา)', a: '-', tid: 'x' }, ok: false, given: '-' }); finish(); }
 }
 function nextQ() {
@@ -263,15 +319,18 @@ function nextQ() {
   if (q.auto && !canSay) vis = `<div class="word big">${esc(q.say.t)}</div>` + vis;
   PLAY.innerHTML = `
     <div class="ptop"><button class="x" id="px" aria-label="ออก">✕</button><div class="pbar"><i style="width:${P.i / P.n * 100}%"></i></div>
-      <span class="chip">${P.i + 1}/${P.n}</span>${lvTxt}${P.mode === 'exam' && P.timed ? '<span class="chip" id="etime">⏱</span>' : ''}</div>
+      <span class="chip">${P.i + 1}/${P.n}</span>${lvTxt}${P.mode === 'exam' && P.timed ? `<span class="chip" id="etime">${ic('timer')}</span>` : ''}</div>
     <div class="pbody">
-      <div class="tutor">${ART.critter(S.pet, { mood: tutorMood, acc: S.care.wear })}<div class="say">${sayTxt}</div>${q.say && canSay ? `<button class="spk" id="spk" aria-label="ฟังเสียง">🔊</button>` : ''}</div>
-      <div class="qcard">${vis || `<div class="big-emoji" aria-hidden="true">${SUB[TOPICS[q.tid].subj].mark === '⚗' ? '🧪' : TOPICS[q.tid].icon}</div>`}</div>
+      <div class="tutor">${ART.critter(S.pet, { mood: tutorMood, acc: S.care.wear })}<div class="say">${sayTxt}</div>${canSay ? `<button class="spk" id="spk" aria-label="ฟังโจทย์">${ic('speaker')}</button>` : ''}</div>
+      <div class="qcard">${vis || `<div class="qpic" aria-hidden="true">${ic(TICON[q.tid] || 'star', 'ico qbig')}</div>`}</div>
       <div id="ans"></div>
     </div>`;
   $('#px').onclick = () => quitAsk();
-  const spk = $('#spk'); if (spk) spk.onclick = () => say(q.say.t, q.say.l);
-  if (q.auto && canSay) setTimeout(() => say(q.say.t, q.say.l), 350);
+  const spk = $('#spk'); if (spk) spk.onclick = () => q.auto ? say(q.say.t, q.say.l) : readQ(q);
+  if (canSay && P.mode !== 'exam' || q.auto) {
+    if (q.auto) setTimeout(() => say(q.say.t, q.say.l), 350);
+    else if (autoRead()) setTimeout(() => P.q === q && readQ(q), 350);
+  }
   ({ choice: renderChoice, input: renderInput, match: renderMatch, build: renderBuild })[q.k]();
   if (P.mode === 'exam' && P.timed) examTick();
 }
@@ -286,7 +345,7 @@ function quitAsk() {
 function renderChoice() {
   const q = P.q, emo = q.ch.some(c => String(c).includes('class="emo"'));
   $('#ans').innerHTML = `<div class="choices ${q.ch.length === 2 || emo ? 'two' : ''}">${q.ch.map((c, i) => `<button class="ch${strip(c).length <= 2 && !emo ? ' sym' : ''}" data-i="${i}">${c}</button>`).join('')}</div>
-    ${q.ch.length >= 4 && P.mode !== 'exam' ? `<div class="tools"><button class="btn alt sm" id="hint">💡 ตัวช่วย (ตัดตัวเลือก)</button></div>` : ''}`;
+    ${q.ch.length >= 4 && P.mode !== 'exam' ? `<div class="tools"><button class="btn alt sm" id="hint">${ic('bulb')} ตัวช่วย (ตัดตัวเลือก)</button></div>` : ''}`;
   $('#ans .choices').onclick = e => {
     const b = e.target.closest('.ch'); if (!b || P.locked) return;
     const v = q.ch[+b.dataset.i], ok = String(v) === String(q.a);
@@ -368,8 +427,9 @@ function answer(ok, given) {
   SHEET.className = 'sheet on ' + (ok ? 'good' : 'bad');
   SHEET.innerHTML = `<div class="in">${ART.critter(S.pet, { mood: ok ? 'joy' : 'sad', acc: S.care.wear })}<div class="msg"><b>${ok ? pick(praise) : pick(cheer)}</b>
     ${!ok && ansTxt ? `<div>คำตอบคือ <b style="display:inline;font-size:inherit;color:inherit">${ansTxt}</b></div>` : ''}
-    ${q.ex ? `<div class="mute">💡 ${q.ex}</div>` : ''}${note ? `<div><b style="display:inline;font-size:16px;color:var(--soc-i)">${note}</b></div>` : ''}</div>
+    ${q.ex ? `<div class="mute">${ic('bulb')} ${q.ex}</div>` : ''}${note ? `<div><b style="display:inline;font-size:16px;color:var(--soc-i)">${note}</b></div>` : ''}</div>
     <button class="btn" id="next">${P.i + 1 >= P.n ? 'ดูผล' : 'ต่อไป'} →</button></div>`;
+  if (S.voice.cheer) { const w = SHEET.querySelector('.msg b')?.textContent || ''; say(ok ? w : w + (ansTxt && !ok ? ' คำตอบคือ ' + speakable(ansTxt) : ''), 'th-TH'); }
   $('#next').onclick = () => { SHEET.className = 'sheet'; P.i++; nextQ(); };
   $('#next').focus({ preventScroll: true });
 }
@@ -394,7 +454,7 @@ function finish() {
     <h2>${stars === 3 ? 'สุดยอดไปเลย!' : stars === 2 ? 'เก่งมาก!' : stars ? 'ผ่านแล้ว!' : 'เกือบแล้ว ลองอีกครั้งนะ!'}</h2>
     <p class="mute">${esc(t)} · ${GN(P.g)} · ${['', 'ง่าย', 'กลาง', 'ยาก'][P.d0]}</p>
     <div class="bigstars">${[1, 2, 3].map(i => `<span>${i <= stars ? '★' : '<i>★</i>'}</span>`).join('')}</div>
-    <div class="tally"><div><b>${c}/${n}</b>ตอบถูก</div><div><b>+${coins}</b>🪙 เหรียญ</div><div><b>+${gain}</b>⭐ ดาวใหม่</div></div>
+    <div class="tally"><div><b>${c}/${n}</b>ตอบถูก</div><div><b>+${coins}</b>${ic('coin')} เหรียญ</div><div><b>+${gain}</b>${ic('star')} ดาวใหม่</div></div>
     ${stk ? `<div class="card row"><span style="font-size:48px">${stk[0]}</span><div><b>ได้สติกเกอร์ใหม่!</b><p class="mute">${stk[1]} ถูกเก็บไว้ในสมุดสะสมแล้ว</p></div></div>` : ''}
     ${P.log.some(l => !l.ok) ? `<details class="card" style="width:100%;text-align:left"><summary><b>ทบทวนข้อที่ผิด (${P.log.filter(l => !l.ok).length})</b></summary>${P.log.filter(l => !l.ok).map(l => `<p style="margin-top:10px">❓ ${strip(l.q.p)}<br><span class="mute">หนูตอบ: ${esc(l.given)}</span><br>✅ ${l.q.k === 'choice' ? strip(l.q.a) : l.q.k === 'input' ? l.q.a : l.q.k === 'build' ? esc(l.q.a.join(l.q.j || '')) : esc(strip(l.q.ex))}</p>`).join('')}</details>` : ''}
     <div class="row" style="justify-content:center"><button class="btn alt" id="again">↺ เล่นอีกครั้ง</button>${P.mode === 'level' && P.d0 < 3 && stars ? `<button class="btn" id="up">ด่านถัดไป →</button>` : `<button class="btn" id="back">กลับแผนที่</button>`}</div>
@@ -411,17 +471,17 @@ function finish() {
 function games() {
   V.innerHTML = `<section class="wband" style="background:var(--thai)"><div class="wrap"><h1 style="color:var(--thai-i)">มินิเกม</h1><p>เล่นสนุก ฝึกสมอง แล้วรับเหรียญไปซื้อของให้เพื่อนคู่ใจ · เล่นแล้ว ${S.games} ครั้ง</p></div></section>
   <div class="wrap sec"><div class="grid">
-    <button class="gtile" style="background:var(--math)" data-g="race"><span class="pic">⚡</span><span><b>คิดเลขเร็ว</b><span class="mute">ตอบให้ได้มากที่สุดใน 60 วินาที</span></span></button>
-    <button class="gtile" style="background:var(--soc)" data-g="memory"><span class="pic">🃏</span><span><b>จับคู่ความจำ</b><span class="mute">เปิดการ์ดหาคู่ภาพกับคำศัพท์</span></span></button>
-    <button class="gtile" style="background:var(--sci)" data-g="balloon"><span class="pic">🎈</span><span><b>ป๊อปลูกโป่ง</b><span class="mute">แตะเฉพาะลูกโป่งที่ตรงกับโจทย์</span></span></button>
-    <button class="gtile" style="background:var(--eng)" data-g="spell"><span class="pic">🔤</span><span><b>สะกดคำมาราธอน</b><span class="mute">สะกดคำอังกฤษติดต่อกันให้ได้มากที่สุด</span></span></button>
+    <button class="gtile" style="background:var(--math)" data-g="race"><span class="pic">${ic('rocket', 'ico pic-i')}</span><span><b>คิดเลขเร็ว</b><span class="mute">ตอบให้ได้มากที่สุดใน 60 วินาที</span></span></button>
+    <button class="gtile" style="background:var(--soc)" data-g="memory"><span class="pic">${ic('t:?', 'ico pic-i', '#c8b6ff', '#fff')}</span><span><b>จับคู่ความจำ</b><span class="mute">เปิดการ์ดหาคู่ภาพกับคำศัพท์</span></span></button>
+    <button class="gtile" style="background:var(--sci)" data-g="balloon"><span class="pic">${ic('balloon', 'ico pic-i')}</span><span><b>ป๊อปลูกโป่ง</b><span class="mute">แตะเฉพาะลูกโป่งที่ตรงกับโจทย์</span></span></button>
+    <button class="gtile" style="background:var(--eng)" data-g="spell"><span class="pic">${ic('blocks', 'ico pic-i')}</span><span><b>สะกดคำมาราธอน</b><span class="mute">สะกดคำอังกฤษติดต่อกันให้ได้มากที่สุด</span></span></button>
   </div></div>`;
   V.querySelector('.grid').onclick = e => { const b = e.target.closest('[data-g]'); if (b) ({ race, memory, balloon, spell: spellRun })[b.dataset.g](); };
 }
 function gameDone(score, coins, label) {
   S.games++; mission().game++; S.coins += coins; save(); SFX.win(); confetti(); checkBadges(); stats();
   const m = document.createElement('div'); m.className = 'modal';
-  m.innerHTML = `<div class="card" style="text-align:center;justify-items:center">${ART.critter(S.pet, { mood: 'joy', acc: S.care.wear }).replace('class="critter"', 'class="critter" style="width:120px"')}<h2>${label}</h2><div class="tally"><div><b>${score}</b>คะแนน</div><div><b>+${coins}</b>🪙 เหรียญ</div></div><button class="btn" id="gd">เยี่ยม!</button></div>`;
+  m.innerHTML = `<div class="card" style="text-align:center;justify-items:center">${ART.critter(S.pet, { mood: 'joy', acc: S.care.wear }).replace('class="critter"', 'class="critter" style="width:120px"')}<h2>${label}</h2><div class="tally"><div><b>${score}</b>คะแนน</div><div><b>+${coins}</b>${ic('coin')} เหรียญ</div></div><button class="btn" id="gd">เยี่ยม!</button></div>`;
   document.body.append(m); m.querySelector('#gd').onclick = () => { m.remove(); games(); };
 }
 function race() {
@@ -429,7 +489,7 @@ function race() {
   let score = 0, left = 60, inp = '', q;
   const nq = () => { do { q = TOPICS[pick(pool)].gen(S.grade >= 4 ? 2 : 1, Math.min(S.grade, 3)); } while (q.k !== 'input'); inp = ''; draw(); };
   const draw = () => {
-    V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">⚡ คิดเลขเร็ว</span><span class="chip" style="font-size:20px">⏱ ${left}</span><span class="chip" style="font-size:20px">✅ ${score}</span></div>
+    V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">${ic('rocket')} คิดเลขเร็ว</span><span class="chip" style="font-size:20px">${ic('timer')} ${left}</span><span class="chip" style="font-size:20px">${ic('check')} ${score}</span></div>
       <div class="qcard" style="margin-top:14px">${q.v || `<div class="eq" style="font-size:22px">${q.p}</div>`}</div>
       <div class="answer"><span class="box" id="ri">${inp || '&nbsp;'}</span></div>
       <div class="pad">${[7, 8, 9, 4, 5, 6, 1, 2, 3].map(n => `<button data-k="${n}">${n}</button>`).join('')}<button data-k="c">C</button><button data-k="0">0</button><button data-k="b">⌫</button><button class="go" data-k="ok" style="grid-column:span 3">ตอบ ✓</button></div></div>`;
@@ -443,7 +503,7 @@ function race() {
   };
   const kd = e => { if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('b'); else if (e.key === 'Enter') key('ok'); };
   addEventListener('keydown', kd);
-  const tm = setInterval(() => { left--; const c = V.querySelector('.hud .chip'); if (c) c.textContent = `⏱ ${left}`; if (left <= 0) { stop(); gameDone(score, score * 2, score >= 15 ? 'เร็วปานจรวด! 🚀' : 'หมดเวลาแล้ว!'); } }, 1000);
+  const tm = setInterval(() => { left--; const c = V.querySelector('.hud .chip'); if (c) c.innerHTML = `${ic('timer')} ${left}`; if (left <= 0) { stop(); gameDone(score, score * 2, score >= 15 ? 'เร็วปานจรวด! 🚀' : 'หมดเวลาแล้ว!'); } }, 1000);
   const stop = () => { clearInterval(tm); removeEventListener('keydown', kd); cleanup = null; };
   cleanup = stop;
   nq();
@@ -452,7 +512,7 @@ function memory() {
   const pairs = DATA.memoryPairs(S.grade);
   const cards = shuffle(pairs.flatMap((p, i) => [{ i, t: `<span class="emo">${p[0]}</span>` }, { i, t: `<span class="w">${esc(p[1])}</span>` }]));
   let open = [], moves = 0, found = 0, busy = false;
-  V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">🃏 จับคู่ภาพกับคำ</span><span class="chip" id="mv">เปิด 0 ครั้ง</span></div>
+  V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">${ic('t:?', 'ico', '#c8b6ff', '#fff')} จับคู่ภาพกับคำ</span><span class="chip" id="mv">เปิด 0 ครั้ง</span></div>
     <div class="mem">${cards.map((c, k) => `<button data-k="${k}" aria-label="การ์ด ${k + 1}">?</button>`).join('')}</div></div>`;
   V.querySelector('.mem').onclick = e => {
     const b = e.target.closest('[data-k]'); if (!b || busy || b.classList.contains('open') || b.classList.contains('done')) return;
@@ -477,14 +537,14 @@ function balloon() {
   if (g >= 4) rules.push({ t: 'แตะจำนวนที่มากกว่า 0.5', make: () => { const n = R(1, 99) / 100; return [n, n > .5]; } });
   const rule = pick(rules);
   let score = 0, left = 40, alive = true, list = [], last = 0, spawnT = 0;
-  V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">🎈 ${rule.t}</span><span class="chip" id="bt" style="font-size:20px">⏱ 40</span><span class="chip" id="bs" style="font-size:20px">⭐ 0</span></div><div class="sky" id="sky"></div></div>`;
+  V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">${ic('balloon')} ${rule.t}</span><span class="chip" id="bt" style="font-size:20px">${ic('timer')} 40</span><span class="chip" id="bs" style="font-size:20px">${ic('star')} 0</span></div><div class="sky" id="sky"></div></div>`;
   const sky = $('#sky'), cols = ['#ff8fa3', '#ffd84a', '#7cc4ff', '#8fd694', '#c8b6ff', '#ffb86b'];
   const spawn = () => {
     let [label, ok] = rule.make(); if (rule.chk) ok = rule.chk(label);
     const el = document.createElement('button'); el.className = 'bal'; el.style.setProperty('--c', pick(cols));
     el.textContent = label; const W = sky.clientWidth; el.style.left = R(4, Math.max(5, W - 80)) + 'px';
     const b = { el, ok, y: -10, v: 50 + Math.random() * 40 + (40 - left) * 1.2 };
-    el.onclick = () => { if (!alive || b.hit) return; b.hit = 1; if (b.ok) { score++; SFX.pop(); el.classList.add('pop'); setTimeout(() => el.remove(), 250); } else { score = Math.max(0, score - 1); SFX.no(); el.classList.add('shake'); } $('#bs').textContent = `⭐ ${score}`; };
+    el.onclick = () => { if (!alive || b.hit) return; b.hit = 1; if (b.ok) { score++; SFX.pop(); el.classList.add('pop'); setTimeout(() => el.remove(), 250); } else { score = Math.max(0, score - 1); SFX.no(); el.classList.add('shake'); } $('#bs').innerHTML = `${ic('star')} ${score}`; };
     sky.append(el); list.push(b);
   };
   const H = () => sky.clientHeight;
@@ -497,7 +557,7 @@ function balloon() {
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-  const tm = setInterval(() => { left--; $('#bt').textContent = `⏱ ${left}`; if (left <= 0) { stop(); gameDone(score, score * 2 + 4, score >= 15 ? 'นักป๊อปมือทอง! 🎈' : 'หมดเวลาแล้ว!'); } }, 1000);
+  const tm = setInterval(() => { left--; $('#bt').innerHTML = `${ic('timer')} ${left}`; if (left <= 0) { stop(); gameDone(score, score * 2 + 4, score >= 15 ? 'นักป๊อปมือทอง! 🎈' : 'หมดเวลาแล้ว!'); } }, 1000);
   const stop = () => { alive = false; clearInterval(tm); cleanup = null; };
   cleanup = stop;
 }
@@ -509,8 +569,8 @@ function spellRun() {
     if (!alive) return;
     const q = t.gen(score < 4 ? 1 : score < 9 ? 2 : 3, 4); let built = [];
     const draw = () => {
-      V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">🔤 สะกดคำมาราธอน</span><span class="chip" style="font-size:20px">${'❤️'.repeat(lives)}${'🤍'.repeat(3 - lives)}</span><span class="chip" style="font-size:20px">⭐ ${score}</span></div>
-        <div class="qcard" style="margin-top:14px">${q.v}${canSay ? '<button class="spk" id="ss">🔊</button>' : ''}</div>
+      V.innerHTML = `<div class="wrap sec"><div class="hud"><span class="rule">${ic('blocks')} สะกดคำมาราธอน</span><span class="chip" style="font-size:20px">${ic('heart').repeat(lives)}${ic('heart', 'ico off').repeat(3 - lives)}</span><span class="chip" style="font-size:20px">⭐ ${score}</span></div>
+        <div class="qcard" style="margin-top:14px">${q.v}${canSay ? `<button class="spk" id="ss" aria-label="ฟังเสียง">${ic('speaker')}</button>` : ''}</div>
         <div class="slots">${built.map(i => `<span class="tile">${q.tiles[i]}</span>`).join('') || '<span class="mute">แตะตัวอักษร</span>'}</div>
         <div class="tiles">${q.tiles.map((l, i) => `<button class="tile ${built.includes(i) ? 'used' : ''}" data-i="${i}">${l}</button>`).join('')}</div>
         <div class="tools"><button class="btn alt sm" id="sc">↺ ล้าง</button></div></div>`;
@@ -520,7 +580,7 @@ function spellRun() {
         const w = built.map(i => q.tiles[i]).join('');
         if (built.length === q.a.length) {
           if (w === q.a.join('')) { score++; SFX.ok(); confetti(14); setTimeout(nq, 500); draw(); return; }
-          lives--; SFX.no(); toast(`คำที่ถูกคือ ${q.a.join('')}`, '💡');
+          lives--; SFX.no(); toast(`คำที่ถูกคือ ${q.a.join('')}`, 'bulb');
           if (lives <= 0) { alive = false; gameDone(score, score * 3, score >= 8 ? 'แชมป์สะกดคำ! 🏆' : 'จบเกมแล้ว!'); return; }
           setTimeout(nq, 900); built = [];
         }
@@ -535,13 +595,13 @@ function spellRun() {
 }
 
 /* ---------- pet room ---------- */
-const FOOD = [['🍎', 'แอปเปิล', 5, 15, 2], ['🥛', 'นม', 4, 10, 1], ['🐟', 'ปลาย่าง', 8, 25, 3], ['🍰', 'เค้ก', 12, 25, 12]];
+const FOOD = [['apple', 'แอปเปิล', 5, 15, 2], ['milk', 'นม', 4, 10, 1], ['fish', 'ปลาย่าง', 8, 25, 3], ['cake', 'เค้ก', 12, 25, 12]];
 const ACC = [['bow', 'โบว์ชมพู', 30], ['glasses', 'แว่นตา', 40], ['scarf', 'ผ้าพันคอ', 40], ['hat', 'หมวกปาร์ตี้', 50], ['crown', 'มงกุฎ', 120]];
 let playCool = 0;
 function pet() {
   const c = careTick(), mood = petMood(), p = ART.PETS[S.pet];
   V.innerHTML = `<div class="wrap sec">
-    <div class="row" style="margin-bottom:12px"><h1 style="flex:1">บ้านของ${p.name}</h1><span class="chip">🪙 ${S.coins}</span></div>
+    <div class="row" style="margin-bottom:12px"><h1 style="flex:1">บ้านของ${p.name}</h1><span class="chip">${ic('coin')} ${S.coins}</span></div>
     <div class="room" id="room"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="800" height="400" fill="#ffe3ec"/><rect y="0" width="800" height="16" fill="#ffc9da"/>
       ${Array.from({ length: 12 }, (_, i) => `<circle cx="${i * 70 + 20}" cy="${60 + (i % 2) * 50}" r="6" fill="#fff" opacity=".7"/>`).join('')}
@@ -552,27 +612,27 @@ function pet() {
       <ellipse cx="400" cy="360" rx="230" ry="34" fill="#c8b6ff"/><ellipse cx="400" cy="360" rx="190" ry="24" fill="#e0d4ff"/>
     </svg><div class="pet" id="pt" role="button" tabindex="0" aria-label="ลูบหัว">${ART.critter(S.pet, { mood, acc: S.care.wear })}</div></div>
     <div class="card" style="margin-top:14px"><div class="bars">
-      <div class="meter"><span>🍽️ ความอิ่ม ${Math.round(c.full)}%</span><div class="mbar"><i style="width:${c.full}%"></i></div></div>
-      <div class="meter h"><span>💗 ความสุข ${Math.round(c.happy)}%</span><div class="mbar"><i style="width:${c.happy}%"></i></div></div>
+      <div class="meter"><span>${ic('apple')} ความอิ่ม ${Math.round(c.full)}%</span><div class="mbar"><i style="width:${c.full}%"></i></div></div>
+      <div class="meter h"><span>${ic('heart')} ความสุข ${Math.round(c.happy)}%</span><div class="mbar"><i style="width:${c.happy}%"></i></div></div>
     </div><p class="mute" style="margin-top:8px">${mood === 'sad' ? `${p.name}หิวและเหงาแล้ว มาดูแลหน่อยนะ` : mood === 'joy' ? `${p.name}มีความสุขมาก! ขอบคุณที่ตั้งใจเรียน` : `แตะที่${p.name}เพื่อลูบหัว ทำแบบฝึกเพื่อรับเหรียญมาซื้ออาหาร`}</p></div>
-    <section class="sec"><h2>ให้อาหาร</h2><div class="shop" id="food">${FOOD.map(([e, n, cost], i) => `<button class="item" data-f="${i}"><span class="e">${e}</span>${n}<small>🪙 ${cost}</small></button>`).join('')}
-      <button class="item" data-play="1"><span class="e">⚽</span>เล่นด้วยกัน<small>ฟรี</small></button></div></section>
+    <section class="sec"><h2>ให้อาหาร</h2><div class="shop" id="food">${FOOD.map(([e, n, cost], i) => `<button class="item" data-f="${i}">${ic(e, 'ico e')}${n}<small>🪙 ${cost}</small></button>`).join('')}
+      <button class="item" data-play="1">${ic('ball', 'ico e')}เล่นด้วยกัน<small>ฟรี</small></button></div></section>
     <section class="sec"><h2>ร้านแต่งตัว</h2><div class="shop" id="acc">${ACC.map(([k, n, cost]) => { const own = S.care.owned.includes(k), on = S.care.wear.includes(k);
       return `<button class="item ${on ? 'on' : ''}" data-a="${k}">${ART.critter(S.pet, { acc: [k] })}${n}<small>${own ? (on ? 'ใส่อยู่ · แตะเพื่อถอด' : 'แตะเพื่อใส่') : `🪙 ${cost}`}</small></button>`; }).join('')}</div></section>
   </div>`;
-  const heart = (sym = '💗') => { const h = document.createElement('span'); h.className = 'hearts'; h.textContent = sym; h.style.left = (40 + Math.random() * 20) + '%'; h.style.top = '35%'; $('#room').append(h); setTimeout(() => h.remove(), 1000); };
+  const heart = (sym = 'heart') => { const h = document.createElement('span'); h.className = 'hearts'; h.innerHTML = ic(sym, 'ico big'); h.style.left = (40 + Math.random() * 20) + '%'; h.style.top = '35%'; $('#room').append(h); setTimeout(() => h.remove(), 1000); };
   const pt = $('#pt');
   const pat = () => { c.happy = Math.min(100, c.happy + 2); save(); heart(); SFX.pop(); };
   pt.onclick = pat; pt.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pat(); } };
   $('#food').onclick = e => {
     const b = e.target.closest('.item'); if (!b) return;
     if (b.dataset.play) {
-      if (Date.now() < playCool) { toast(`${p.name}ขอพักแป๊บนึงนะ`, '😴'); return; }
-      playCool = Date.now() + 20000; c.happy = Math.min(100, c.happy + 12); c.full = Math.max(0, c.full - 4); save(); heart('⚽'); SFX.win(); setTimeout(pet, 700); return;
+      if (Date.now() < playCool) { toast(`${p.name}ขอพักแป๊บนึงนะ`, 'moon'); return; }
+      playCool = Date.now() + 20000; c.happy = Math.min(100, c.happy + 12); c.full = Math.max(0, c.full - 4); save(); heart('ball'); SFX.win(); setTimeout(pet, 700); return;
     }
     const [e2, n, cost, full, hap] = FOOD[+b.dataset.f];
-    if (S.coins < cost) { toast('เหรียญไม่พอ ไปทำแบบฝึกเพิ่มกันนะ', '🪙'); return; }
-    if (c.full >= 100) { toast(`${p.name}อิ่มแล้ว`, '😋'); return; }
+    if (S.coins < cost) { toast('เหรียญไม่พอ ไปทำแบบฝึกเพิ่มกันนะ', 'coin'); return; }
+    if (c.full >= 100) { toast(`${p.name}อิ่มแล้ว`, 'heart'); return; }
     S.coins -= cost; c.full = Math.min(100, c.full + full); c.happy = Math.min(100, c.happy + hap); c.fed++; mission().fed++; save();
     pt.innerHTML = ART.critter(S.pet, { mood: 'eat', acc: S.care.wear }); heart(e2); SFX.ok(); checkBadges(); stats();
     setTimeout(pet, 900);
@@ -580,7 +640,7 @@ function pet() {
   $('#acc').onclick = e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const k = b.dataset.a, item = ACC.find(a => a[0] === k);
-    if (!S.care.owned.includes(k)) { if (S.coins < item[2]) { toast('เหรียญไม่พอ ไปทำแบบฝึกเพิ่มกันนะ', '🪙'); return; } S.coins -= item[2]; S.care.owned.push(k); SFX.win(); confetti(30); }
+    if (!S.care.owned.includes(k)) { if (S.coins < item[2]) { toast('เหรียญไม่พอ ไปทำแบบฝึกเพิ่มกันนะ', 'coin'); return; } S.coins -= item[2]; S.care.owned.push(k); SFX.win(); confetti(30); }
     S.care.wear = S.care.wear.includes(k) ? S.care.wear.filter(x => x !== k) : [...S.care.wear, k];
     save(); stats(); pet();
   };
@@ -590,7 +650,7 @@ function pet() {
 function rewards() {
   const got = BADGES.filter(b => b[3]()).length;
   V.innerHTML = `<section class="wband" style="background:var(--math)"><div class="wrap"><h1 style="color:var(--math-i)">รางวัลของฉัน</h1>
-    <div class="tally" style="justify-content:flex-start;margin-top:12px"><div><b>⭐ ${S.stars}</b>ดาว</div><div><b>🪙 ${S.coins}</b>เหรียญ</div><div><b>📒 ${S.stickers.length}/${STICKERS.length}</b>สติกเกอร์</div><div><b>🏅 ${got}/${BADGES.length}</b>เหรียญตรา</div></div></div></section>
+    <div class="tally" style="justify-content:flex-start;margin-top:12px"><div><b>${ic('star')} ${S.stars}</b>ดาว</div><div><b>${ic('coin')} ${S.coins}</b>เหรียญ</div><div><b>📒 ${S.stickers.length}/${STICKERS.length}</b>สติกเกอร์</div><div><b>🏅 ${got}/${BADGES.length}</b>เหรียญตรา</div></div></div></section>
   <div class="wrap">
     <section class="sec"><h2>สมุดสะสมสติกเกอร์</h2><p class="mute" style="margin-bottom:12px">ได้สติกเกอร์เมื่อทำด่านได้ 3 ดาวครั้งแรก และเมื่อเปิดหีบสมบัติภารกิจรายวัน</p>
       <div class="album">${STICKERS.map(([e, n]) => S.stickers.includes(e) ? `<div class="stk"><div>${e}<small>${n}</small></div></div>` : `<div class="stk off"><div>❔<small>ยังไม่ได้</small></div></div>`).join('')}</div></section>
@@ -610,31 +670,48 @@ function me() {
       <label>ชื่อเล่น<input type="text" id="me-name" maxlength="16" value="${esc(S.name)}"></label>
       <div><b>ชั้นเรียน</b><div class="gsel" id="mg">${gradePicker(S.grade)}</div></div>
       <div><b>เพื่อนคู่ใจ</b><div class="pets" id="mp">${petPicker(S.pet)}</div></div>
-      <div class="switch"><span>🔊 เสียงเอฟเฟกต์</span><button class="btn sm ${S.sound ? '' : 'alt'}" id="snd">${S.sound ? 'เปิดอยู่' : 'ปิดอยู่'}</button></div>
+      <div class="switch"><span class="row">${ic('music')} เสียงเอฟเฟกต์</span><button class="btn sm ${S.sound ? '' : 'alt'}" id="snd">${S.sound ? 'เปิดอยู่' : 'ปิดอยู่'}</button></div>
     </div></section>
+    ${canSay ? `<section class="sec"><h2>${ic('speaker')} เสียงอ่าน</h2><div class="card" style="display:grid;gap:14px" id="vset">
+      <div><b>แบบเสียง</b><div class="seg" id="vstyle">${Object.entries(VSTYLE).map(([k, v]) => `<button class="${S.voice.style === k ? 'on' : ''}" data-v="${k}">${v.n}</button>`).join('')}</div></div>
+      <div><b>ความเร็ว</b><div class="seg" id="vspeed"><button class="${S.voice.slow ? 'on' : ''}" data-s="1">${ic('turtle')} ช้าๆ</button><button class="${S.voice.slow ? '' : 'on'}" data-s="0">ปกติ</button></div></div>
+      ${[['th', 'เสียงภาษาไทย'], ['en', 'เสียงภาษาอังกฤษ']].map(([lg, n]) => { const vs = voicesFor(lg), cur = pickVoice(lg); return vs.length ? `<label>${n}<select data-lg="${lg}">${vs.map(v => `<option ${cur && cur.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : `<p class="mute">${n}: เครื่องนี้ยังไม่มีเสียงนี้ (ลองติดตั้งเสียงอ่านในการตั้งค่าเครื่อง)</p>`; }).join('')}
+      <div class="switch"><span class="row">${ic('book')} อ่านโจทย์ให้ฟังอัตโนมัติ</span><button class="btn sm ${autoRead() ? '' : 'alt'}" id="vauto">${autoRead() ? 'เปิดอยู่' : 'ปิดอยู่'}</button></div>
+      <div class="switch"><span class="row">${ic('heart')} พูดชมเมื่อตอบ</span><button class="btn sm ${S.voice.cheer ? '' : 'alt'}" id="vcheer">${S.voice.cheer ? 'เปิดอยู่' : 'ปิดอยู่'}</button></div>
+      <div class="row"><button class="btn" id="vtest">${ic('speaker')} ลองฟัง</button></div>
+    </div></section>` : ''}
     <section class="sec"><h2>ผลงานศิลปะของฉัน</h2>${S.gallery.length ? `<div class="gal">${S.gallery.map((g, i) => `<figure><img src="${g.img}" alt="ภาพวาดที่ ${i + 1}"></figure>`).join('')}</div>` : `<p class="mute">ยังไม่มีภาพวาด ไปที่ <a href="#art">ห้องศิลปะ</a> เพื่อวาดภาพแรกกัน!</p>`}</section>
-    <section class="sec"><a class="btn alt" href="#parent">👪 มุมผู้ปกครอง</a></section>
+    <section class="sec"><a class="btn alt" href="#parent">${ic('family')} มุมผู้ปกครอง</a></section>
   </div>`;
   $('#me-name').onchange = e => { S.name = e.target.value.trim() || 'นักผจญภัย'; save(); };
   $('#mg').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; S.grade = +b.dataset.g; save(); stats(); me(); };
   $('#mp').onclick = e => { const b = e.target.closest('[data-pet]'); if (!b) return; S.pet = b.dataset.pet; save(); stats(); me(); };
   $('#snd').onclick = () => { S.sound = !S.sound; save(); me(); };
+  if (!canSay) return;
+  const test = () => { say(`สวัสดีจ้า ${S.name || ''} มาเรียนสนุกๆ ด้วยกันนะ`, 'th-TH'); say('Hello! Let\'s learn together!', 'en-US', { queue: 1 }); };
+  $('#vstyle').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; S.voice.style = b.dataset.v; save(); me(); test(); };
+  $('#vspeed').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; S.voice.slow = b.dataset.s === '1'; save(); me(); test(); };
+  $('#vset').querySelectorAll('select').forEach(el => el.onchange = () => { S.voice[el.dataset.lg] = el.value; save(); el.dataset.lg === 'th' ? say('สวัสดีจ้า หนูชื่อ' + ART.PETS[S.pet].name, 'th-TH') : say('Hi! Nice to meet you!', 'en-US'); });
+  $('#vauto').onclick = () => { S.voice.auto = !autoRead(); save(); me(); };
+  $('#vcheer').onclick = () => { S.voice.cheer = !S.voice.cheer; save(); me(); };
+  $('#vtest').onclick = test;
 }
+if (canSay) try { speechSynthesis.addEventListener('voiceschanged', () => { if (location.hash === '#me' && !document.activeElement?.closest?.('#vset')) me(); }); } catch (e) {}
 
 /* ---------- art room ---------- */
 function art() {
   const COLS = ['#e5484d', '#ff7a59', '#ffb800', '#ffe14d', '#8fd694', '#2fa866', '#7cc4ff', '#2f6fd1', '#c8b6ff', '#8e44ad', '#ff8fa3', '#8d5a3b', '#ffffff', '#c9c4d3', '#3a2f4f', '#f6d3a8', '#b6f0e6', '#000000'];
   const STAMPS = ['⭐', '🌸', '❤️', '🌈', '🐱', '🦋', '🍓', '☁️'];
   let tool = 'brush', col = COLS[0], size = 14, stamp = STAMPS[0], tpl = null;
-  V.innerHTML = `<div class="wrap sec"><div class="row" style="margin-bottom:12px"><h1 style="flex:1">ห้องศิลปะ</h1><button class="btn sm" id="asave">💾 เก็บภาพ</button></div>
+  V.innerHTML = `<div class="wrap sec"><div class="row" style="margin-bottom:12px"><h1 style="flex:1">ห้องศิลปะ</h1><button class="btn sm" id="asave">${ic('save')} เก็บภาพ</button></div>
     <div class="art"><div class="canvas"><canvas id="cv" width="800" height="600" aria-label="กระดานวาดภาพ"></canvas></div>
     <div class="panel card">
-      <div><b>ภาพระบายสี</b><div class="tpl" id="tpl"><button data-t="" aria-label="กระดาษเปล่า" style="font-size:26px">📄</button>${Object.keys(ART.TEMPLATES).map(k => `<button data-t="${k}" aria-label="${k}">${ART.TEMPLATES[k]()}</button>`).join('')}</div></div>
-      <div class="toolset" id="tools"><button data-tool="brush" class="on" aria-label="พู่กัน">🖌️</button><button data-tool="fill" aria-label="เทสี">🪣</button><button data-tool="stamp" aria-label="ตัวปั๊ม">⭐</button><button data-tool="erase" aria-label="ยางลบ">🧽</button></div>
+      <div><b>ภาพระบายสี</b><div class="tpl" id="tpl"><button data-t="" aria-label="กระดาษเปล่า">${ic('paper')}</button>${Object.keys(ART.TEMPLATES).map(k => `<button data-t="${k}" aria-label="${k}">${ART.TEMPLATES[k]()}</button>`).join('')}</div></div>
+      <div class="toolset" id="tools"><button data-tool="brush" class="on" aria-label="พู่กัน">${ic('brush')}</button><button data-tool="fill" aria-label="เทสี">${ic('bucket')}</button><button data-tool="stamp" aria-label="ตัวปั๊ม">${ic('stamp')}</button><button data-tool="erase" aria-label="ยางลบ">${ic('eraser')}</button></div>
       <div class="colors" id="cols">${COLS.map((c, i) => `<button style="--c:${c}" data-c="${c}" class="${i ? '' : 'on'}" aria-label="สี ${c}"></button>`).join('')}</div>
       <div class="toolset" id="sizes">${[6, 14, 28, 48].map(s => `<button data-s="${s}" class="${s === 14 ? 'on' : ''}" aria-label="ขนาด ${s}"><span style="display:inline-block;width:${Math.max(6, s / 2)}px;height:${Math.max(6, s / 2)}px;border-radius:50%;background:currentColor"></span></button>`).join('')}</div>
       <div class="toolset" id="stamps" style="grid-template-columns:repeat(4,1fr)">${STAMPS.map((s, i) => `<button data-st="${s}" class="${i ? '' : 'on'}">${s}</button>`).join('')}</div>
-      <div class="row"><button class="btn alt sm" id="undo" style="flex:1">↶ ย้อน</button><button class="btn alt sm" id="clr" style="flex:1">🗑 ล้าง</button></div>
+      <div class="row"><button class="btn alt sm" id="undo" style="flex:1">${ic('undo')} ย้อน</button><button class="btn alt sm" id="clr" style="flex:1">${ic('trash')} ล้าง</button></div>
     </div></div>
     <section class="sec"><h2>แกลเลอรี</h2><div class="gal" id="gal"></div></section></div>`;
   const cv = $('#cv'), x = cv.getContext('2d', { willReadFrequently: true });
@@ -692,7 +769,7 @@ function art() {
   $('#gal').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; S.gallery.splice(+b.dataset.del, 1); save(); gal(); };
   $('#asave').onclick = () => {
     const t = document.createElement('canvas'); t.width = 320; t.height = 240; t.getContext('2d').drawImage(cv, 0, 0, 320, 240);
-    S.gallery.unshift({ img: t.toDataURL('image/jpeg', .7), d: dkey() }); S.gallery = S.gallery.slice(0, 12); save(); gal(); SFX.win(); confetti(30); toast('เก็บภาพลงแกลเลอรีแล้ว!', '🎨'); checkBadges();
+    S.gallery.unshift({ img: t.toDataURL('image/jpeg', .7), d: dkey() }); S.gallery = S.gallery.slice(0, 12); save(); gal(); SFX.win(); confetti(30); toast('เก็บภาพลงแกลเลอรีแล้ว!', 'palette'); checkBadges();
   };
 }
 
@@ -701,8 +778,8 @@ function exam() {
   V.innerHTML = `<section class="wband" style="background:var(--eng)"><div class="wrap"><h1 style="color:var(--eng-i)">ห้องสอบจำลอง</h1><p>ข้อสอบรวม 5 วิชา 20 ข้อ (วิชาละ 4 ข้อ) แยกตามชั้น ไม่มีเฉลยระหว่างทำ ดูเฉลยละเอียดตอนจบ</p>
     <div class="gsel" id="eg">${gradePicker(S.grade)}</div></div></section>
   <div class="wrap sec"><div class="grid">
-    <div class="card" style="display:grid;gap:10px"><h3>🐢 โหมดฝึก (ไม่จับเวลา)</h3><p class="mute">ค่อยๆ คิด เหมาะกับเด็กที่ยังไม่มั่นใจ</p><button class="btn" id="e1">เริ่มทำข้อสอบ</button></div>
-    <div class="card" style="display:grid;gap:10px"><h3>⏱ โหมดจับเวลา 20 นาที</h3><p class="mute">ฝึกบริหารเวลาเหมือนสอบจริง${S.grade === 6 ? ' เตรียมสอบเข้า ม.1' : ''}</p><button class="btn" id="e2">เริ่มจับเวลา</button></div>
+    <div class="card" style="display:grid;gap:10px"><h3 class="row">${ic('turtle', 'ico big')} โหมดฝึก (ไม่จับเวลา)</h3><p class="mute">ค่อยๆ คิด เหมาะกับเด็กที่ยังไม่มั่นใจ</p><button class="btn" id="e1">เริ่มทำข้อสอบ</button></div>
+    <div class="card" style="display:grid;gap:10px"><h3 class="row">${ic('timer', 'ico big')} โหมดจับเวลา 20 นาที</h3><p class="mute">ฝึกบริหารเวลาเหมือนสอบจริง${S.grade === 6 ? ' เตรียมสอบเข้า ม.1' : ''}</p><button class="btn" id="e2">เริ่มจับเวลา</button></div>
   </div>
   ${S.exams.length ? `<section class="sec"><h2>ประวัติการสอบ</h2><div class="card scroll"><table><thead><tr><th>วันที่</th><th>ชั้น</th><th>คะแนน</th><th>โหมด</th></tr></thead><tbody>${S.exams.slice(-8).reverse().map(e => `<tr><td>${e.d}</td><td>${GN(e.g)}</td><td><b>${e.s}/${e.n}</b></td><td>${e.timed ? 'จับเวลา' : 'ฝึก'}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 </div>`;
@@ -722,7 +799,7 @@ function examResult() {
   PLAY.innerHTML = `<div class="ptop"><button class="x" id="px" aria-label="ปิด">✕</button></div><div class="pbody"><div class="result">
     ${ART.critter(S.pet, { mood: pct >= 60 ? 'joy' : 'happy', acc: S.care.wear })}
     <h2>${pct >= 80 ? 'ยอดเยี่ยม! พร้อมสอบแล้ว' : pct >= 60 ? 'ทำได้ดีมาก!' : 'ฝึกอีกนิด เก่งขึ้นแน่นอน!'}</h2>
-    <div class="tally"><div><b>${c}/${n}</b>คะแนน</div><div><b>${pct}%</b>ถูกต้อง</div><div><b>+${c * 2}</b>🪙 เหรียญ</div></div>
+    <div class="tally"><div><b>${c}/${n}</b>คะแนน</div><div><b>${pct}%</b>ถูกต้อง</div><div><b>+${c * 2}</b>${ic('coin')} เหรียญ</div></div>
     <div class="card" style="width:100%;text-align:left">${SUBJ.map(s => { const [a, b] = bySub[s.id] || [0, 0]; return `<div class="prow"><span>${s.short}</span><div class="mbar"><i class="s-${s.id}" style="width:${b ? a / b * 100 : 0}%"></i></div><b>${a}/${b}</b></div>`; }).join('')}</div>
     <details class="card" style="width:100%;text-align:left" open><summary><b>เฉลยทุกข้อ</b></summary>${P.log.map((l, i) => `<p style="margin-top:10px">${l.ok ? '✅' : '❌'} ${i + 1}. ${strip(l.q.p)}${l.q.v && /passage|eq|word/.test(l.q.v) ? ` <span class="mute">(${strip(l.q.v).slice(0, 90)})</span>` : ''}<br><span class="mute">ตอบ: ${esc(l.given)} · เฉลย: ${l.q.k === 'input' ? l.q.a + (l.q.u ? ' ' + l.q.u : '') : strip(l.q.a)}</span>${l.q.ex && !l.ok ? `<br><span class="mute">💡 ${strip(l.q.ex)}</span>` : ''}</p>`).join('')}</details>
     <button class="btn" id="back">กลับ</button></div></div>`;
@@ -735,7 +812,7 @@ let parentOK = false;
 function parent() {
   if (!parentOK) {
     const a = R(12, 19), b = R(3, 9);
-    V.innerHTML = `<div class="wrap sec"><div class="card" style="max-width:520px;margin:0 auto;display:grid;gap:14px"><h2>👪 มุมผู้ปกครอง</h2><p class="mute">ตอบคำถามนี้เพื่อเข้าสู่หน้าผู้ปกครอง</p>
+    V.innerHTML = `<div class="wrap sec"><div class="card" style="max-width:520px;margin:0 auto;display:grid;gap:14px"><h2 class="row">${ic('family', 'ico big')} มุมผู้ปกครอง</h2><p class="mute">ตอบคำถามนี้เพื่อเข้าสู่หน้าผู้ปกครอง</p>
       <div class="eq">${a} × ${b} = ?</div><input type="number" id="pg" inputmode="numeric" aria-label="คำตอบ"><button class="btn" id="pgo">เข้าสู่หน้าผู้ปกครอง</button><p id="perr" class="mute"></p></div></div>`;
     const chk = () => { if (+$('#pg').value === a * b) { parentOK = true; parent(); } else { $('#perr').textContent = 'ยังไม่ถูกต้อง ลองอีกครั้ง'; } };
     $('#pgo').onclick = chk; $('#pg').onkeydown = e => { if (e.key === 'Enter') chk(); };
