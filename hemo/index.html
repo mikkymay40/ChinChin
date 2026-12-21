@@ -115,6 +115,7 @@ table.vt input.alert{border-color:var(--bad);color:var(--bad);font-weight:700;ba
 .sheet table.vit th{font-weight:400;font-size:8pt;line-height:1.1}
 .sheet .cols3{columns:3;column-gap:3mm}
 .sheet .cols2{columns:2;column-gap:3mm}
+.sheet .sticker{height:100%;min-height:20mm;border:.8pt dashed #888;border-radius:1.5mm;display:flex;align-items:center;justify-content:center;color:#999;font-size:8pt}
 .sheet .ln{min-height:4.3mm;border-bottom:.5pt dotted #000}
 .sheet .foot{display:flex;gap:4mm;font-size:8pt;margin-top:auto;padding-top:1mm}
 .sheet .flex1{flex:1}
@@ -192,7 +193,7 @@ const DB={
   clear(s){return this.tx(s,'readwrite',st=>st.clear())},
   by(s,idx,v){return this.tx(s,'readonly',st=>st.index(idx).getAll(v))},
 };
-const DEFAULT_SETTINGS={clinicName:'คลินิกไตเทียม',formCode:'FM-HD-03',nephrologist:'',printRows:15,colorPrint:false,lastBackup:0,
+const DEFAULT_SETTINGS={clinicName:'คลินิกไตเทียม',formCode:'FM-HD-03',nephrologist:'',printRows:13,stickerBox:true,stickerW:60,stickerH:25,sticker2:false,sticker2Label:'ติดสติกเกอร์ IV Iron',colorPrint:false,lastBackup:0,
   rxDefaults:{machineNo:'',dialyzer:'',K:'2',Ca:'2.5',Na:'138',HCO3:'32',temp:'36.5',conductivity:'14.0',qd:'500',duration:'4',heparin:'',loading:'',maintenance:'',naVariation:false,ufProfile:false,noHeparin:false,nssFlush:'',medication:'',epo:''}};
 let SETTINGS=clone(DEFAULT_SETTINGS);
 async function loadSettings(){const m=await DB.get('meta','settings');SETTINGS=Object.assign(clone(DEFAULT_SETTINGS),m?.value||{});SETTINGS.rxDefaults=Object.assign(clone(DEFAULT_SETTINGS.rxDefaults),SETTINGS.rxDefaults||{})}
@@ -475,7 +476,7 @@ async function viewSession(app,id){
 
   <div class="grid2">
    <div class="card"><h2>ยา / Lab</h2><div class="row">
-     ${F('epo','EPO',{w:'w3'})}${F('epoRoute','Route',{type:'select',opts:['','iv','sc'],w:'w1'})}${F('iron','IV Iron (mg)',{w:'w2'})}
+     ${F('epo','EPO',{w:'w3'})}${F('epoRoute','Route',{type:'select',opts:['','iv','sc'],w:'w1'})}${F('epoLot','EPO Lot / Exp',{w:'w3'})}${F('iron','IV Iron (mg)',{w:'w2'})}
      ${F('hct','Hct %',{w:'w1',type:'number'})}${F('hb','Hb g/dl',{w:'w1',type:'number',step:'0.1'})}</div></div>
    <div class="card"><h2>สารน้ำ (ml)</h2><div class="row">
      ${F('nss','NSS',{w:'w1',type:'number'})}${F('glucose','50% glucose',{w:'w1',type:'number'})}${F('extraFluid','Extra-fluid',{w:'w1',type:'number'})}
@@ -528,7 +529,7 @@ function sheetHTML(s,p){
   const has=(k,v)=>(s[k]||[]).includes(v);
   const th=thDate(s.date),dob=thDate(p.dob);
   const qd=['300','500','700'].map(x=>String(s.qd)===x?`<span class="circ">${x}</span>`:x).join('&nbsp;&nbsp;&nbsp;')+(s.qd&&!['300','500','700'].includes(String(s.qd))?` (${V(s.qd)})`:'');
-  const vit=s.vitals||[];const rows=Math.max(+SETTINGS.printRows||15,vit.length);
+  const vit=s.vitals||[];const rows=Math.max(+SETTINGS.printRows||13,vit.length);
   const al=ASSESS.reduce((o,a)=>(o[a[0]]=a,o),{});
   const sym=k=>{const [,l,u]=al[k];return `${l}${u?` ${D(s.assess?.[k+'Val'],7)}${u}`:''}`};
   const symRow=(a,b,wl,wv)=>`<tr><td>${sym(a)}</td><td class="bx" style="text-align:center;white-space:nowrap">${YN(a)}</td><td>${b?sym(b):''}</td><td class="bx" style="text-align:center;white-space:nowrap">${b?YN(b):''}</td><td style="white-space:nowrap">${wl} ${D(wv,13)} Kgs.</td></tr>`;
@@ -579,8 +580,13 @@ function sheetHTML(s,p){
 
   <table class="vit" style="margin-top:-.6pt"><thead><tr><th style="width:11mm">Time</th><th style="width:9mm">PR<br>/min</th><th style="width:9mm">RR<br>/min</th><th style="width:16mm">BP<br>mmHg</th><th style="width:12mm">BFR<br>ml/min</th><th style="width:10mm">AP<br>mmHg</th><th style="width:10mm">VP<br>mmHg</th><th style="width:10mm">TMP<br>mmHg</th><th style="width:11mm">UFR<br>ml/hr</th><th style="width:12mm">Volume<br>remove</th><th>Intradialytic Symptoms</th><th style="width:17mm">signature</th></tr></thead><tbody>
    ${Array.from({length:rows},(_,i)=>{const v=vit[i]||{};return `<tr>${['time','pr','rr','bp','bfr','ap','vp','tmp','ufr','vol'].map(c=>`<td>${V(v[c])}</td>`).join('')}<td class="sym">${V(v.symptom)}</td><td style="font-size:7.5pt">${V(v.sign)}</td></tr>`}).join('')}
-   <tr><td colspan="10" style="text-align:left;height:auto">EPO ${D(s.epo,30,1)} Unit ${B(s.epoRoute==='iv')} iv ${B(s.epoRoute==='sc')} sc &nbsp;&nbsp; IV Iron ${D(s.iron,14)} mg. iv</td><td colspan="2" style="text-align:left">Hct ${D(s.hct,8)} % &nbsp;Hb ${D(s.hb,8)} g/dl</td></tr>
   </tbody></table>
+
+  <table style="margin-top:-.6pt"><tr>
+   ${SETTINGS.stickerBox!==false?`<td style="width:${+SETTINGS.stickerW||60}mm;height:${+SETTINGS.stickerH||25}mm;padding:1.2mm"><div class="sticker">ติดสติกเกอร์ EPO</div></td>`:''}
+   ${SETTINGS.stickerBox!==false&&SETTINGS.sticker2?`<td style="width:${+SETTINGS.stickerW||60}mm;padding:1.2mm"><div class="sticker">${esc(SETTINGS.sticker2Label||'ติดสติกเกอร์ยา')}</div></td>`:''}
+   <td style="vertical-align:top;line-height:1.75">EPO ${D(s.epo,30,1)} Unit ${B(s.epoRoute==='iv')} iv ${B(s.epoRoute==='sc')} sc<br>
+    Lot / Exp ${D(s.epoLot,34,1)}<br>IV Iron ${D(s.iron,14)} mg. iv<br>Hct ${D(s.hct,9)} % &nbsp; Hb ${D(s.hb,9)} g/dl</td></tr></table>
 
   <table style="margin-top:-.6pt"><tr><th>NSS</th><th>50% glucose</th><th>Extra-fluid</th><th>Total UF</th><th>Net fluid balance</th></tr>
    <tr><td style="text-align:center">${D(s.nss,20)} ml.</td><td style="text-align:center">${D(s.glucose,20)} ml.</td><td style="text-align:center">${D(s.extraFluid,20)} ml.</td><td style="text-align:center">${D(s.totalUF,20)} ml.</td><td style="text-align:center">${D(s.netBalance,20)} ml.</td></tr></table>
@@ -644,6 +650,10 @@ async function viewSettings(app){
   <div class="card" id="setf"><h2>ข้อมูลศูนย์ (แสดงบนใบพิมพ์)</h2><div class="row">
     ${F('clinicName','ชื่อศูนย์/คลินิก',{w:'w5'})}${F('formCode','รหัสฟอร์ม (มุมล่างซ้าย)',{w:'w3'})}${F('nephrologist','Nephrologist ประจำศูนย์',{w:'w4'})}
     ${F('printRows','จำนวนแถว vital signs บนใบพิมพ์',{type:'number',w:'w3'})}</div>
+   <h2 style="margin-top:16px">ช่องติดสติกเกอร์ยา (บนใบพิมพ์)</h2><div class="row">${C('stickerBox','แสดงช่องติดสติกเกอร์ EPO')}
+    ${F('stickerW','กว้าง (มม.)',{type:'number',w:'w1'})}${F('stickerH','สูง (มม.)',{type:'number',w:'w1'})}
+    ${C('sticker2','เพิ่มช่องที่ 2')}${F('sticker2Label','ชื่อช่องที่ 2',{w:'w3'})}</div>
+   <p class="note">ถ้าเพิ่มความสูงช่องสติกเกอร์ อาจต้องลดจำนวนแถว vital signs เพื่อให้พอดี 1 หน้า A4</p>
    <h2 style="margin-top:16px">Prescription ตั้งต้นสำหรับผู้ป่วยใหม่</h2>${rxFields('rxDefaults')}</div>
   <div class="card"><h2>สำรอง / ย้ายข้อมูล</h2>
    <p class="note" style="margin-top:0">ข้อมูลทั้งหมด (${pc} ผู้ป่วย, ${sc} ใบฟอก) เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นอินเทอร์เน็ต — ถ้าล้างประวัติเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย จึงควรกด “สำรองข้อมูล” เก็บไฟล์ไว้ทุกสัปดาห์ (เก็บไฟล์ในที่ปลอดภัย เพราะมีข้อมูลผู้ป่วย)</p>
